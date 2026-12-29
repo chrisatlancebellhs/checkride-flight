@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Checkride Flight",
+  "short_name": "Checkride",
+  "description": "Short practice flights for the Private Pilot oral exam.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#BDE3F4",
+  "theme_color": "#BDE3F4",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
