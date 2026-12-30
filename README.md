@@ -1,6 +1,6 @@
-# Checkride Flight
+# Checkride Cases
 
-Short practice flights for the oral part of the Private Pilot Airplane (single-engine land) checkride.
+Solve cases to get ready for the oral part of the Private Pilot Airplane (single-engine land) checkride.
 It is a study aid. Your instructor, your POH and the current regulations always win.
 
 ## Put it online for free (GitHub Pages)
@@ -22,13 +22,13 @@ Keep using the same web address. Your saved progress belongs to it.
 
 Everything is in `questions.js`, with instructions at the top.
 On github.com, open the file, tap the pencil, make the change, then tap **Commit changes**.
-Open the app once to fetch the update, then close and reopen it to see it.
+Open the app with signal and wait a few seconds on the first screen. It updates itself.
 
 ## Files
 
 | File | What it is |
 | --- | --- |
-| `questions.js` | Every fact, question, answer and source |
+| `questions.js` | Every fact, question, case, answer and source |
 | `app.js` | The game |
 | `style.css` | The look |
 | `sw.js` | Offline support |

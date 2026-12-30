@@ -1,5 +1,5 @@
 /* ============================================================
-   CHECKRIDE FLIGHT: ALL QUESTIONS LIVE IN THIS FILE
+   CHECKRIDE CASES: ALL QUESTIONS LIVE IN THIS FILE
 
    HOW TO EDIT
    - Change only the words between "quotation marks".
@@ -11,7 +11,8 @@
      id     short permanent name
      acs    the ACS code it covers (FAA-S-ACS-6C)
      weak   true = shows up more often
-     learn  the one line shown the first time you meet the fact
+     name   two or three words shown on the progress board
+     learn  the fact in one line, shown if your first guess is wrong
      src    official source, shown small after you answer
      watch  optional note about a coming rule change
      items  different ways of asking the same fact
@@ -24,6 +25,12 @@
      gonogo  swipe go or no-go      (level 3, use it)
      oral    answer the examiner    (level 4, say it out loud)
 
+   CHANGING NUMBERS
+     A gonogo with "nums" puts a new random number in place of {n}
+     each time: go: [lowest, highest] and nogo: [lowest, highest].
+
+   CASES are at the bottom of this file, with their own notes.
+
    Every fact below was read in its official source on 2026-12-29.
    eCFR text was current as of 2026-12-23.
    ============================================================ */
@@ -31,26 +38,26 @@
 window.CONTENT = {
   checked: "2026-12-29",
 
-  /* The very first flight is hand-picked so it shows all six types. */
-  firstFlight: ["xpdr-pic", "arrow-b1", "xpdr-dial", "arrow-reg", "inop-sort", "inop-oral1"],
+  /* The very first round is hand-picked. The examiner question is last. */
+  firstFlight: ["xpdr-dial", "arrow-b1", "xpdr-no", "arrow-reg", "inop-sort", "inop-oral1"],
 
   facts: [
 
     /* ---------- INSPECTIONS ---------- */
     {
-      id: "xpdr", acs: "PA.I.B.K1b", weak: true,
+      id: "xpdr", name: "Transponder", acs: "PA.I.B.K1b", weak: true,
       learn: "The transponder must be tested every 24 calendar months.",
       src: "14 CFR 91.413(a)",
       items: [
         { id: "xpdr-pic", type: "pic", picture: "panel", target: "xpdr",
-          q: "Tap the transponder. It needs a test every 24 calendar months.",
+          q: "VFR or IFR, this one needs a test every 24 calendar months.",
           why: "That box is the transponder: tested every 24 calendar months." },
         { id: "xpdr-dial", type: "dial", values: [3, 6, 12, 18, 24, 30, 36, 48], answer: 24, unit: "calendar months",
           q: "How long is a transponder test good for?",
           why: "24 calendar months, or you may not use the transponder." },
-        { id: "xpdr-no", type: "gonogo", answer: "nogo",
-          q: "Transponder tested 26 months ago. You'll need to use it today.",
-          why: "Past 24 calendar months, you may not use that transponder." },
+        { id: "xpdr-no", type: "gonogo", nums: { go: [13, 23], nogo: [26, 36] },
+          q: "Transponder tested {n} months ago. You'll need to use it today.",
+          why: "A transponder test is good for 24 calendar months." },
         { id: "xpdr-go", type: "gonogo", answer: "go",
           q: "VFR trip. Transponder tested 20 months ago. Everything else is current.",
           why: "20 is inside the 24 calendar month limit." },
@@ -63,12 +70,12 @@ window.CONTENT = {
       ]
     },
     {
-      id: "altim", acs: "PA.I.B.K1b", weak: true,
+      id: "altim", name: "Altimeter test", acs: "PA.I.B.K1b", weak: true,
       learn: "IFR needs the altimeter and static system tested every 24 calendar months.",
       src: "14 CFR 91.411(a)",
       items: [
         { id: "altim-pic", type: "pic", picture: "panel", target: "alt",
-          q: "Tap the altimeter. For IFR, it's tested every 24 calendar months.",
+          q: "IFR only: which instrument gets tested every 24 calendar months?",
           why: "The altimeter and static system are tested together for IFR." },
         { id: "altim-dial", type: "dial", values: [6, 12, 18, 24, 30, 36, 48, 60], answer: 24, unit: "calendar months",
           q: "For IFR, how long is the altimeter and static test good for?",
@@ -76,8 +83,8 @@ window.CONTENT = {
         { id: "altim-go", type: "gonogo", answer: "go",
           q: "Day VFR. The altimeter and static test just expired. Everything else is current.",
           why: "91.411 applies to IFR in controlled airspace, not VFR." },
-        { id: "altim-no", type: "gonogo", answer: "nogo",
-          q: "IFR in controlled airspace. Static system last tested 26 months ago.",
+        { id: "altim-no", type: "gonogo", nums: { go: [13, 23], nogo: [26, 36] },
+          q: "IFR in controlled airspace. Altimeter and static system last tested {n} months ago.",
           why: "IFR there needs that test within 24 calendar months." },
         { id: "altim-oral1", type: "oral",
           q: "Your static system test expired last month. Can you still fly VFR?",
@@ -88,7 +95,7 @@ window.CONTENT = {
       ]
     },
     {
-      id: "annual", acs: "PA.I.B.K1b", weak: true,
+      id: "annual", name: "Annual", acs: "PA.I.B.K1b", weak: true,
       learn: "An annual is good for 12 calendar months.",
       src: "14 CFR 91.409(a); PHAK Ch. 9",
       watch: "91.409 was reworded effective January 11, 2027. The 12 calendar month limit did not change.",
@@ -104,8 +111,8 @@ window.CONTENT = {
         { id: "annual-go", type: "gonogo", answer: "go",
           q: "Annual signed off March 3 last year. Today is March 30.",
           why: "Calendar months run to month's end: good through March 31." },
-        { id: "annual-no", type: "gonogo", answer: "nogo",
-          q: "Annual was 14 months ago. The airplane runs great.",
+        { id: "annual-no", type: "gonogo", nums: { go: [7, 11], nogo: [14, 20] },
+          q: "Annual was {n} months ago. The airplane runs great.",
           why: "Running great doesn't matter. The limit is 12 calendar months." },
         { id: "annual-oral1", type: "oral",
           q: "Your annual was done March 3 this year. When does it expire?",
@@ -116,7 +123,7 @@ window.CONTENT = {
       ]
     },
     {
-      id: "hundred", acs: "PA.I.B.K1b", weak: true,
+      id: "hundred", name: "100-hour", acs: "PA.I.B.K1b", weak: true,
       learn: "Flying for hire, or a rented trainer with instructor, needs 100-hour inspections.",
       src: "14 CFR 91.409(b)",
       watch: "91.409 was reworded effective January 11, 2027. The 100-hour rule for these flights did not change.",
@@ -143,7 +150,7 @@ window.CONTENT = {
       ]
     },
     {
-      id: "elt", acs: "PA.I.B.K1b", weak: true,
+      id: "elt", name: "ELT check", acs: "PA.I.B.K1b", weak: true,
       learn: "The ELT must be inspected every 12 calendar months.",
       src: "14 CFR 91.207(d)",
       items: [
@@ -155,8 +162,8 @@ window.CONTENT = {
         { id: "elt-dial", type: "dial", values: [1, 3, 6, 12, 18, 24, 36], answer: 12, unit: "calendar months",
           q: "How often must the ELT be inspected?",
           why: "Every 12 calendar months." },
-        { id: "elt-no", type: "gonogo", answer: "nogo",
-          q: "Cross-country to Dallas. The ELT was last inspected 15 months ago.",
+        { id: "elt-no", type: "gonogo", nums: { go: [7, 11], nogo: [14, 22] },
+          q: "Cross-country to Dallas. The ELT was last inspected {n} months ago.",
           why: "The ELT inspection is good for 12 calendar months." },
         { id: "elt-oral1", type: "oral",
           q: "What gets checked at the ELT inspection, and how often?",
@@ -167,7 +174,7 @@ window.CONTENT = {
       ]
     },
     {
-      id: "eltbat", acs: "PA.I.B.K1b", weak: true,
+      id: "eltbat", name: "ELT battery", acs: "PA.I.B.K1b", weak: true,
       learn: "Replace the ELT battery after 1 hour's use or half its life.",
       src: "14 CFR 91.207(c)",
       items: [
@@ -186,7 +193,7 @@ window.CONTENT = {
       ]
     },
     {
-      id: "aviate", acs: "PA.I.B.K1b", weak: true,
+      id: "aviate", name: "AV1ATE", acs: "PA.I.B.K1b", weak: true,
       learn: "AV1ATE lists the inspections: Annual, VOR, 100-hour, Altimeter, Transponder, ELT.",
       src: "14 CFR 91.171, 91.207, 91.409, 91.411, 91.413",
       items: [
@@ -214,7 +221,7 @@ window.CONTENT = {
 
     /* ---------- INOPERATIVE EQUIPMENT ---------- */
     {
-      id: "inop", acs: "PA.I.B.K3a", weak: true,
+      id: "inop", name: "Broken items", acs: "PA.I.B.K3a", weak: true,
       learn: "Something's broken? First ask: does any rule require it for this flight?",
       src: "14 CFR 91.213(d), 91.205(b)-(c)",
       items: [
@@ -250,7 +257,7 @@ window.CONTENT = {
       ]
     },
     {
-      id: "equip", acs: "PA.I.B.K3", weak: true,
+      id: "equip", name: "VFR equipment", acs: "PA.I.B.K3", weak: true,
       learn: "91.205 lists required VFR equipment. Night adds more to the day list.",
       src: "14 CFR 91.205(b)-(c)",
       items: [
@@ -275,7 +282,7 @@ window.CONTENT = {
       ]
     },
     {
-      id: "flaps", acs: "PA.I.B.K3", weak: false,
+      id: "flaps", name: "FLAPS", acs: "PA.I.B.K3", weak: false,
       learn: "Night adds FLAPS: Fuses, Landing light, Anticollision, Position lights, Source of power.",
       src: "14 CFR 91.205(c)",
       items: [
@@ -300,7 +307,7 @@ window.CONTENT = {
       ]
     },
     {
-      id: "tomato", acs: "PA.I.B.K3", weak: false,
+      id: "tomato", name: "TOMATO FLAMES", acs: "PA.I.B.K3", weak: false,
       learn: "A TOMATO FLAMES covers the main day VFR equipment. Learn it in chunks.",
       src: "14 CFR 91.205(b)",
       items: [
@@ -343,7 +350,7 @@ window.CONTENT = {
 
     /* ---------- DOCUMENTS ---------- */
     {
-      id: "arrow", acs: "PA.I.B.K1a", weak: false,
+      id: "arrow", name: "ARROW", acs: "PA.I.B.K1a", weak: false,
       learn: "ARROW lists the papers that go with the airplane.",
       src: "14 CFR 91.203, 91.9; 47 CFR 87.18; AFH Ch. 2",
       items: [
@@ -371,7 +378,7 @@ window.CONTENT = {
       ]
     },
     {
-      id: "certloc", acs: "PA.I.B.S1", weak: false,
+      id: "certloc", name: "Certificate spot", acs: "PA.I.B.S1", weak: false,
       learn: "Display the airworthiness certificate at the cabin or cockpit entrance.",
       src: "14 CFR 91.203(b)",
       items: [
@@ -387,7 +394,7 @@ window.CONTENT = {
       ]
     },
     {
-      id: "expire", acs: "PA.I.B.K1a", weak: false,
+      id: "expire", name: "Registration", acs: "PA.I.B.K1a", weak: false,
       learn: "Registration lasts seven years. A standard airworthiness certificate has no set date.",
       src: "14 CFR 47.40(a), 21.181(a)",
       items: [
@@ -398,9 +405,9 @@ window.CONTENT = {
         { id: "expire-dial", type: "dial", values: [1, 2, 3, 5, 7, 10, 15], answer: 7, unit: "years",
           q: "How long does an aircraft registration last?",
           why: "Seven years, to the end of the month issued." },
-        { id: "expire-no", type: "gonogo", answer: "nogo",
-          q: "Registration was issued eight years ago and never renewed.",
-          why: "Registration expires after seven years." },
+        { id: "expire-no", type: "gonogo", nums: { go: [3, 6], nogo: [8, 11] },
+          q: "Registration was issued {n} years ago and never renewed.",
+          why: "Registration is good for seven years." },
         { id: "expire-oral", type: "oral",
           q: "When do your registration and airworthiness certificates expire?",
           a: "Registration expires seven years after the last day of the month it was issued. The standard airworthiness certificate has no set date. It stays effective while the airplane is maintained under Parts 43 and 91 and registered in the U.S." }
@@ -409,7 +416,7 @@ window.CONTENT = {
 
     /* ---------- WHO, ADs, PERMITS, MAINTENANCE ---------- */
     {
-      id: "who", acs: "PA.I.B.K1e", weak: false,
+      id: "who", name: "Who decides", acs: "PA.I.B.K1e", weak: false,
       learn: "Owner or operator keeps it airworthy. The PIC decides if it's safe today.",
       src: "14 CFR 91.403(a), 91.7(b)",
       watch: "Other paragraphs of 91.403 were reworded effective January 11, 2027. Paragraph (a) did not change.",
@@ -430,7 +437,7 @@ window.CONTENT = {
       ]
     },
     {
-      id: "ad", acs: "PA.I.B.K1c", weak: false,
+      id: "ad", name: "ADs", acs: "PA.I.B.K1c", weak: false,
       learn: "An Airworthiness Directive is a legal rule. You must comply.",
       src: "14 CFR 39.3, 39.7; FAA SAIB page",
       items: [
@@ -450,7 +457,7 @@ window.CONTENT = {
       ]
     },
     {
-      id: "permit", acs: "PA.I.B.K1d", weak: false,
+      id: "permit", name: "Ferry permit", acs: "PA.I.B.K1d", weak: false,
       learn: "A special flight permit covers an unairworthy plane that can fly safely.",
       src: "14 CFR 21.197(a)",
       items: [
@@ -470,7 +477,7 @@ window.CONTENT = {
       ]
     },
     {
-      id: "prevent", acs: "PA.I.B.K2", weak: false,
+      id: "prevent", name: "DIY upkeep", acs: "PA.I.B.K2", weak: false,
       learn: "You may do listed preventive maintenance on a plane you own or operate.",
       src: "14 CFR 43.3(g), 43.7(f), Part 43 App. A(c)",
       items: [
@@ -489,5 +496,94 @@ window.CONTENT = {
           a: "What I did, the date I finished, and my signature, certificate number, and kind of certificate. My signature approves it for return to service." }
       ]
     }
-  ]
+  ],
+
+  /* ============================================================
+     CASES: "Can this airplane go?"
+
+     The game picks a mission, then builds an airplane out of these
+     files. At most one file is a real problem. Some files are TRAPS:
+     they look bad but are legal for that mission.
+
+       ok     text when the file is fine
+       bad    text when it grounds the airplane
+       trap   text when it looks bad but is legal, plus why
+       on     which missions that bad or trap version works for
+       n      lowest and highest random number used for {n}
+     ============================================================ */
+  cases: {
+    missions: [
+      { id: "day", text: "Day VFR. Personal trip to Dallas." },
+      { id: "night", text: "Night VFR. Personal trip to Dallas." },
+      { id: "ifr", text: "Day IFR in controlled airspace. Personal trip." },
+      { id: "lesson", text: "Day VFR. Paid 90-mile lesson in the school's plane." }
+    ],
+    files: [
+      { id: "annual", fact: "annual", label: "Annual inspection", src: "14 CFR 91.409(a)",
+        ok: { text: "{n} months ago", n: [2, 11] },
+        bad: { text: "{n} months ago", n: [14, 20], on: ["day", "night", "ifr", "lesson"], why: "An annual is good for 12 calendar months." } },
+      { id: "xpdr", fact: "xpdr", label: "Transponder test (using it today)", src: "14 CFR 91.413(a)",
+        ok: { text: "{n} months ago", n: [13, 23] },
+        bad: { text: "{n} months ago", n: [26, 34], on: ["day", "night", "ifr", "lesson"], why: "A transponder test is good for 24 calendar months, VFR included." } },
+      { id: "static", fact: "altim", label: "Altimeter and static test", src: "14 CFR 91.411(a)",
+        ok: { text: "{n} months ago", n: [13, 23] },
+        bad: { text: "{n} months ago", n: [26, 34], on: ["ifr"], why: "IFR in controlled airspace needs it within 24 calendar months." },
+        trap: { text: "{n} months ago", n: [26, 34], on: ["day", "night", "lesson"], why: "That test is only required for IFR in controlled airspace." } },
+      { id: "vor", fact: "aviate", label: "VOR check (using VOR today)", src: "14 CFR 91.171(a)",
+        ok: { text: "{n} days ago", n: [6, 27] },
+        bad: { text: "{n} days ago, no other program", n: [38, 70], on: ["ifr"], why: "IFR using VOR needs a check within 30 days." },
+        trap: { text: "{n} days ago", n: [38, 90], on: ["day", "night", "lesson"], why: "The 30-day VOR check is only for IFR." } },
+      { id: "elt", fact: "elt", label: "ELT inspection", src: "14 CFR 91.207(d)",
+        ok: { text: "{n} months ago", n: [2, 11] },
+        bad: { text: "{n} months ago", n: [14, 20], on: ["day", "night", "ifr", "lesson"], why: "The ELT needs inspection every 12 calendar months." } },
+      { id: "eltbat", fact: "eltbat", label: "ELT battery", src: "14 CFR 91.207(c)",
+        ok: { text: "{n} percent of its life used", n: [10, 44] },
+        bad: { text: "{n} percent of its life used", n: [55, 85], on: ["day", "night", "ifr", "lesson"], why: "Replace the ELT battery at 50 percent of its useful life." } },
+      { id: "hours", fact: "hundred", label: "Since last annual or 100-hour", src: "14 CFR 91.409(b)",
+        ok: { text: "{n} flight hours", n: [12, 85] },
+        bad: { text: "{n} flight hours", n: [114, 140], on: ["lesson"], why: "Paid lessons in the school's plane need inspection every 100 hours." },
+        trap: { text: "{n} flight hours", n: [114, 180], on: ["day", "night", "ifr"], why: "Personal flights don't need 100-hour inspections." } },
+      { id: "reg", fact: "expire", label: "Registration", src: "14 CFR 47.40(a)", group: "reg",
+        ok: { text: "Aboard, issued {n} years ago", n: [2, 6] },
+        bad: { text: "Aboard, issued {n} years ago, never renewed", n: [8, 11], on: ["day", "night", "ifr", "lesson"], why: "Registration expires after seven years." } },
+      { id: "regdesk", fact: "arrow", label: "Registration", src: "14 CFR 91.203(a)(2)", group: "reg",
+        ok: { text: "Aboard and current" },
+        bad: { text: "Current, but at home on a desk", on: ["day", "night", "ifr", "lesson"], why: "The registration must be inside the airplane." } },
+      { id: "radio", fact: "arrow", label: "Radio station license", src: "47 CFR 87.18(b)",
+        ok: { text: "Aboard" },
+        trap: { text: "None. The flight stays in Texas", on: ["day", "night", "ifr", "lesson"], why: "The radio license is only for international flights." } },
+      { id: "cert", fact: "certloc", label: "Airworthiness certificate", src: "14 CFR 91.203(b)",
+        ok: { text: "Displayed at the cabin entrance" },
+        bad: { text: "In a box in the baggage area", on: ["day", "night", "ifr", "lesson"], why: "It must be displayed at the cabin or cockpit entrance." } },
+      { id: "ad", fact: "ad", label: "Airworthiness Directives", src: "14 CFR 39.7",
+        ok: { text: "All complied with" },
+        bad: { text: "One overdue. It's a small one", on: ["day", "night", "ifr", "lesson"], why: "Every applicable AD is mandatory, small or not." } },
+      { id: "saib", fact: "ad", label: "Special info bulletin (SAIB)", src: "FAA SAIB page",
+        ok: { text: "None apply" },
+        trap: { text: "One not followed", on: ["day", "night", "ifr", "lesson"], why: "SAIBs are advice. Only ADs are mandatory." } },
+      { id: "oil", fact: "inop", label: "Oil pressure gauge", src: "14 CFR 91.205(b)(5)",
+        ok: { text: "Works" },
+        bad: { text: "Dead. Placarded INOPERATIVE", on: ["day", "night", "ifr", "lesson"], why: "Oil pressure is required for VFR and IFR. A placard can't fix that." } },
+      { id: "fuel", fact: "equip", label: "Fuel gauges", src: "14 CFR 91.205(b)(9)",
+        ok: { text: "All work" },
+        bad: { text: "Left one dead. Tank was dipped", on: ["day", "night", "ifr", "lesson"], why: "A working gauge is required for each tank." } },
+      { id: "oiltemp", fact: "tomato", label: "Oil temp gauge (air-cooled engine)", src: "14 CFR 91.205(b)(7)",
+        ok: { text: "Works" },
+        bad: { text: "Dead", on: ["day", "night", "ifr", "lesson"], why: "Air-cooled engines need a working oil temperature gauge." } },
+      { id: "pos", fact: "inop", label: "Position lights", src: "14 CFR 91.205(c)(2), 91.213(d)",
+        ok: { text: "Work" },
+        bad: { text: "Dead. Deactivated and placarded", on: ["night"], why: "Night flight requires position lights. A placard can't fix that." },
+        trap: { text: "Dead. Deactivated, placarded, safe", on: ["day", "ifr", "lesson"], why: "Position lights are on the night list, not the day list." } },
+      { id: "ldg", fact: "flaps", label: "Landing light (not on equipment list)", src: "14 CFR 91.205(c)(4), 91.213(d)",
+        ok: { text: "Works" },
+        trap: { text: "Dead. Deactivated, placarded, safe", on: ["night"], why: "At night, a landing light is required only for hire." } },
+      { id: "fuses", fact: "flaps", label: "Spare fuses (this plane uses fuses)", src: "14 CFR 91.205(c)(6)",
+        ok: { text: "Within reach" },
+        bad: { text: "None aboard", on: ["night"], why: "Night flight requires spare fuses the pilot can reach." },
+        trap: { text: "None aboard", on: ["day", "ifr", "lesson"], why: "Spare fuses are on the night list only." } },
+      { id: "tire", fact: "prevent", label: "Owner changed a tire", src: "14 CFR 91.407(a), 43.9(a)",
+        ok: { text: "Logged and signed" },
+        bad: { text: "Good job, but never logged", on: ["day", "night", "ifr", "lesson"], why: "No flying until the maintenance entry is made." } }
+    ]
+  }
 };
