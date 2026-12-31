@@ -12,16 +12,18 @@
      facts    the topics, plus the out-loud examiner questions
      trips    the kinds of rentals and lessons
      papers   everything on an airplane that can expire or break
+     rentals  renters who walk in, and "pilots", what to check on them
      events   surprises where you pick what to do
      goals    what you save up for
 
    Dollar amounts are made up for the game. The rules are real.
-   Every fact was read in its official source on 2026-12-29.
-   eCFR text was current as of 2026-12-23.
+   Airworthiness facts were read in their official sources on 2026-12-29
+   (eCFR current as of 2026-12-23). Pilot Qualifications facts were read
+   on 2026-12-31 (eCFR current as of 2026-12-28).
    ============================================================ */
 
 window.CONTENT = {
-  checked: "2026-12-29",
+  checked: "2026-12-31",
 
   facts: [
     { id: "xpdr", name: "Transponder", acs: "PA.I.B.K1b", weak: true,
@@ -199,7 +201,135 @@ window.CONTENT = {
           a: "Preventive maintenance listed in Part 43 Appendix A, paragraph (c), on an airplane I own or operate. Examples are tires, batteries, spark plugs, and light bulbs." },
         { id: "prevent-oral2", src: "14 CFR 43.9(a)",
           q: "You changed the battery yourself. What goes in the logbook?",
-          a: "What I did, the date I finished, and my signature, certificate number, and kind of certificate. My signature approves it for return to service." } ] }
+          a: "What I did, the date I finished, and my signature, certificate number, and kind of certificate. My signature approves it for return to service." } ] },
+
+    /* ---------- Pilot Qualifications (ACS Area I, Task A) ---------- */
+    { id: "review", name: "Flight review", acs: "PA.I.A.K1", weak: false,
+      learn: "You need a flight review every 24 calendar months to act as PIC.",
+      src: "14 CFR 61.56(c)",
+      oral: [
+        { id: "review-oral1", src: "14 CFR 61.56(a), (c)",
+          q: "What does a flight review involve, and how often do you need one?",
+          a: "Every 24 calendar months. At least 1 hour of ground training and 1 hour of flight training with an authorized instructor, who then endorses my logbook." },
+        { id: "review-oral2", src: "14 CFR 61.56(d), (e)",
+          q: "Is there any way to skip the flight review?",
+          a: "Yes. Passing a checkride for a certificate or rating counts. So does finishing a phase of an FAA-sponsored pilot proficiency program. Either one has to be within the same 24 calendar months." } ] },
+
+    { id: "med", name: "Medical", acs: "PA.I.A.K3", weak: true,
+      learn: "A third-class medical lasts 60 calendar months, or 24 from age 40.",
+      src: "14 CFR 61.23(d)(3)",
+      oral: [
+        { id: "med-oral1",
+          q: "How long is your third-class medical good for?",
+          a: "It depends on my age on the day of the exam. Under 40, it lasts 60 calendar months. At 40 or older, 24 calendar months. It runs through the last day of that month." },
+        { id: "med-oral2", src: "14 CFR 61.23(a)(3), 61.23(d)",
+          q: "What class of medical does a private pilot need?",
+          a: "At least a third-class, unless I'm flying under BasicMed. A first-class or second-class works too. For private flying they last just as long as a third-class." } ] },
+
+    { id: "pax", name: "Passengers", acs: "PA.I.A.K1", weak: false,
+      learn: "Passengers need you to have 3 takeoffs and landings in 90 days.",
+      src: "14 CFR 61.57(a)",
+      oral: [
+        { id: "pax-oral1",
+          q: "What do you need before you can carry passengers during the day?",
+          a: "Three takeoffs and three landings in the last 90 days, with me as the only one on the controls. They must be in the same category and class, and the same type if a type rating is required. In a tailwheel airplane, they must be to a full stop." },
+        { id: "pax-oral2", src: "14 CFR 61.57(a)(1), (a)(2)",
+          q: "You haven't flown in four months. Can you go fly alone?",
+          a: "Yes, as long as my flight review and medical are good. The 90-day rule is about carrying people. I can go alone in the daytime and get my three takeoffs and landings." } ] },
+
+    { id: "nightpax", name: "Night landings", acs: "PA.I.A.K1", weak: true,
+      learn: "Night passengers need 3 takeoffs and 3 full-stop landings at night.",
+      src: "14 CFR 61.57(b)",
+      oral: [
+        { id: "nightpax-oral1",
+          q: "What does it take to carry passengers at night?",
+          a: "Three takeoffs and three landings to a full stop in the last 90 days, done at night. Here night means from 1 hour after sunset to 1 hour before sunrise." },
+        { id: "nightpax-oral2",
+          q: "You did three night touch-and-goes last week. Are you night current?",
+          a: "No. For night passengers, the landings must be to a full stop." } ] },
+
+    { id: "docs", name: "What to carry", acs: "PA.I.A.K4", weak: false,
+      learn: "Carry your pilot certificate, photo ID, and medical on every flight.",
+      src: "14 CFR 61.3(a), (c)",
+      oral: [
+        { id: "docs-oral1",
+          q: "Which documents must you have with you to fly as pilot in command?",
+          a: "My pilot certificate, a government photo ID, and my medical certificate. If I'm using BasicMed, my U.S. driver's license takes the place of the medical." },
+        { id: "docs-oral2", src: "14 CFR 61.51(i)(1), 61.3(l)",
+          q: "Who can ask to see your pilot certificate?",
+          a: "The FAA, the NTSB, any federal, state, or local law enforcement officer, and the TSA." },
+        { id: "docs-oral3", src: "14 CFR 61.60",
+          q: "You moved. What do you owe the FAA?",
+          a: "My new permanent mailing address, in writing, within 30 days. After 30 days I can't use my certificate until I've told them." } ] },
+
+    { id: "pay", name: "Sharing costs", acs: "PA.I.A.K2", weak: false,
+      learn: "A private pilot can't fly for pay, and must cover a full share.",
+      src: "14 CFR 61.113(a), (c)",
+      oral: [
+        { id: "pay-oral1",
+          q: "Can your passengers chip in for the flight?",
+          a: "Yes, but I have to pay at least my equal share. We can only split fuel, oil, airport fees, and rental fees." },
+        { id: "pay-oral2", src: "14 CFR 61.113(b)",
+          q: "Can you ever be paid for a flight as a private pilot?",
+          a: "Only in narrow cases. One is a business trip, if the flying is only incidental to my job and I'm not carrying passengers or property for pay." } ] },
+
+    { id: "endorse", name: "Endorsements", acs: "PA.I.A.K2", weak: false,
+      learn: "Over 200 horsepower needs a one-time high-performance endorsement.",
+      src: "14 CFR 61.31(f)",
+      oral: [
+        { id: "endorse-oral1",
+          q: "What makes an airplane high performance, and what do you need to fly it?",
+          a: "An engine of more than 200 horsepower. I need ground and flight training and a one-time logbook endorsement from an instructor." },
+        { id: "endorse-oral2", src: "14 CFR 61.1(b), 61.31(e)",
+          q: "What is a complex airplane?",
+          a: "For land airplanes: retractable landing gear, flaps, and a controllable pitch propeller. It also takes training and a one-time endorsement." } ] },
+
+    { id: "sick", name: "Fit to fly", acs: "PA.I.A.K3", weak: false,
+      learn: "A medical condition can ground you even with a current medical certificate.",
+      src: "14 CFR 61.53(a)",
+      oral: [
+        { id: "sick-oral",
+          q: "Your medical is current, but you start a new medicine. Can you fly?",
+          a: "Not until I know. If the condition or the medicine means I couldn't meet the medical standards, I can't act as pilot in command, no matter what date is on the certificate. I'd ask my aviation medical examiner." } ] },
+
+    { id: "basic", name: "BasicMed", acs: "PA.I.A.K5", weak: false,
+      learn: "BasicMed needs a course every 24 calendar months, an exam every 48.",
+      src: "14 CFR 61.23(c)(3)",
+      oral: [
+        { id: "basic-oral1",
+          q: "What does it take to fly under BasicMed?",
+          a: "A U.S. driver's license, and an FAA medical held at some point after July 14, 2006. Then an online medical course every 24 calendar months, and an exam by a state-licensed physician every 48 calendar months." },
+        { id: "basic-oral2", src: "14 CFR 61.113(i)",
+          q: "What are the limits when you fly under BasicMed?",
+          a: "An airplane authorized for no more than 7 occupants and 12,500 pounds, with no more than 6 passengers. No higher than 18,000 feet MSL, no faster than 250 knots indicated, and inside the United States unless the other country allows it." } ] },
+
+    { id: "logbook", name: "Logbook", acs: "PA.I.A.K1", weak: false,
+      learn: "Log the training and currency you need. You needn't carry your logbook.",
+      src: "14 CFR 61.51(a), (i)",
+      watch: "The FAA has a published future change to 61.51. Recheck this one before your checkride.",
+      oral: [
+        { id: "logbook-oral1",
+          q: "Do you have to log every flight?",
+          a: "No. I have to log the training and experience I use for a certificate, rating, or flight review, and the flights that keep me current." },
+        { id: "logbook-oral2", src: "14 CFR 61.19(c)",
+          q: "When does your pilot certificate expire?",
+          a: "It doesn't. It stays valid unless it's surrendered, suspended, or revoked. What runs out is my medical, my flight review, and my recent experience." } ] },
+
+    { id: "ready", name: "Legal vs ready", acs: "PA.I.A.R1", weak: false,
+      learn: "Current means legal. Proficient means you can handle today's flight.",
+      src: "FAA-H-8083-2A Ch. 3",
+      oral: [
+        { id: "ready-oral",
+          q: "What's the difference between being current and being proficient?",
+          a: "Current means I've met the FAA's minimums, like three landings in 90 days. Proficient means I can really handle the conditions I expect today. I can be current and still not be ready." } ] },
+
+    { id: "newplane", name: "New airplane", acs: "PA.I.A.R2", weak: false,
+      learn: "Unfamiliar airplanes and avionics are a risk, even when you're legal.",
+      src: "FAA-H-8083-2A Ch. 2, 3",
+      oral: [
+        { id: "newplane-oral",
+          q: "You're about to rent an airplane with avionics you've never used. What do you do?",
+          a: "I treat it as a real risk. I'd study the handbook and avionics guide, fly with an instructor who knows it, and stick to easy conditions until I can use it without staring inside." } ] }
   ],
 
   /* ============================================================
@@ -297,10 +427,81 @@ window.CONTENT = {
   ],
 
   /* ============================================================
+     RENTERS: {name} and {city} are filled in at random.
+     ============================================================ */
+  names: ["Alex", "Jordan", "Sam", "Casey", "Riley", "Morgan", "Taylor", "Jamie", "Avery", "Quinn", "Drew", "Robin"],
+  rentals: [
+    { id: "rday", when: "DAY VFR", text: "{name} flies alone to {city}.", pay: [220, 340] },
+    { id: "rpax", when: "DAY VFR", text: "{name} takes two friends to {city}.", pay: [300, 420] },
+    { id: "rnsolo", when: "NIGHT VFR", needs: "night", text: "{name} flies alone to {city} at 10 PM.", pay: [380, 520] },
+    { id: "rnight", when: "NIGHT VFR", needs: "night", text: "{name} takes two friends to {city} at 10 PM.", pay: [440, 600] }
+  ],
+
+  /* ============================================================
+     PILOT PAPERS: same layout as PAPERS above. Every renter is a
+     private pilot. Extra words:
+       trap     more months than this looks expired but isn't
+       hide     trips where this line would make no sense
+       without  hidden when that other line is a problem
+       med, hp  only for renters with that medical or that airplane
+     ============================================================ */
+  pilots: [
+    { id: "p-review", fact: "review", label: "Flight review", src: "14 CFR 61.56(c)",
+      months: { limit: 24 }, on: ["rday", "rpax", "rnsolo", "rnight"],
+      why: "A flight review is good for 24 calendar months, even flying alone.", fix: { say: "Set up a flight review", cost: 90 } },
+    { id: "p-med40", fact: "med", med: "old", label: "Third-class medical (age 46 at exam)", src: "14 CFR 61.23(d)(3)(ii)",
+      months: { limit: 24 }, on: ["rday", "rpax", "rnsolo", "rnight"],
+      why: "At 40 or older, a third-class medical lasts 24 calendar months.", fix: { say: "Rebook after a new medical", cost: 60 } },
+    { id: "p-land", fact: "pax", label: "Takeoffs and landings, last 90 days", src: "14 CFR 61.57(a)(1)",
+      good: "3 of each", off: "2 of each", on: ["rpax"], hide: ["rnsolo", "rnight"],
+      why: "Carrying people takes 3 takeoffs and 3 landings within 90 days.",
+      legal: "The 90-day landing rule only applies when carrying people.", fix: { say: "Get landings with an instructor", cost: 50 } },
+    { id: "p-cert", fact: "docs", label: "Pilot certificate", src: "14 CFR 61.3(a)(1)",
+      good: "In their wallet", off: "Home on the dresser", on: ["rday", "rpax", "rnsolo", "rnight"],
+      why: "The pilot certificate must be with them or in the airplane.", fix: { say: "Send them home to get it", cost: 15 } },
+    { id: "p-night", fact: "nightpax", needs: "night", without: "p-land", label: "After-dark landings, last 90 days", src: "14 CFR 61.57(b)(1)",
+      good: "3 full stops, 3 takeoffs", off: "3 touch-and-goes", on: ["rnight"],
+      why: "Night passengers need 3 takeoffs and 3 full-stop landings after dark.",
+      legal: "The night landing rule only applies when carrying people after dark.", fix: { say: "Night landings with an instructor", cost: 70 } },
+    { id: "p-pay", fact: "pay", label: "Who pays for the flight", src: "14 CFR 61.113(c)",
+      good: "Three people, split evenly", off: "The two friends pay it all", on: ["rpax", "rnight"], hide: ["rday", "rnsolo"],
+      why: "A private pilot must pay at least an equal share.", fix: { say: "Make the pilot pay a third", cost: 10 } },
+    { id: "p-med39", fact: "med", med: "young", label: "Third-class medical (age 31 at exam)", src: "14 CFR 61.23(d)(3)(i)",
+      months: { limit: 60, trap: 24 }, on: ["rday", "rpax", "rnsolo", "rnight"],
+      why: "Under 40 at the exam, a third-class medical lasts 60 calendar months.",
+      legal: "Under 40 at the exam, a third-class medical lasts 60 calendar months.", fix: { say: "Rebook after a new medical", cost: 60 } },
+    { id: "p-hp", fact: "endorse", hp: "big", label: "High-performance sign-off (235 hp)", src: "14 CFR 61.31(f)",
+      good: "In the logbook", off: "None. Learned to fly in 2024", on: ["rday", "rpax", "rnsolo", "rnight"],
+      why: "More than 200 horsepower requires a high-performance endorsement.", fix: { say: "Get trained and endorsed", cost: 120 } },
+    { id: "p-sick", fact: "sick", label: "Health today", src: "14 CFR 61.53(a)",
+      good: "Healthy. No new medicine", off: "New medicine their FAA doctor says grounds them", on: ["rday", "rpax", "rnsolo", "rnight"],
+      why: "A disqualifying medicine grounds the pilot. A current medical doesn't fix that.", fix: { say: "Rebook once they're cleared", cost: 40 } },
+    { id: "p-hp200", fact: "endorse", hp: "small", label: "High-performance sign-off (200 hp)", src: "14 CFR 61.31(f)",
+      good: "In the logbook", off: "None. Learned to fly in 2024", on: [],
+      why: "", legal: "High performance means more than 200 horsepower. Exactly 200 isn't.", fix: { say: "Get trained and endorsed", cost: 120 } },
+    { id: "p-course", fact: "basic", med: "basic", label: "BasicMed online course", src: "14 CFR 61.23(c)(3)(i)(C)",
+      months: { limit: 24, noEdge: true }, on: ["rday", "rpax", "rnsolo", "rnight"],
+      why: "The BasicMed course must be redone every 24 calendar months.", fix: { say: "Retake the online course", cost: 10 } },
+    { id: "p-exam", fact: "basic", med: "basic", label: "BasicMed doctor's exam", src: "14 CFR 61.23(c)(3)(i)(D)",
+      months: { limit: 48, trap: 24, noEdge: true }, on: ["rday", "rpax", "rnsolo", "rnight"],
+      why: "BasicMed needs a doctor's exam every 48 calendar months.",
+      legal: "The BasicMed exam lasts 48 calendar months. The course is every 24.", fix: { say: "Rebook after a doctor's exam", cost: 60 } },
+    { id: "p-book", fact: "logbook", label: "Logbook", src: "14 CFR 61.51(i)", notMed: "basic",
+      good: "In their flight bag", off: "Up to date, but at home", on: [],
+      why: "", legal: "Private pilots don't have to carry their logbook.", fix: { say: "Send them home to get it", cost: 15 } },
+    { id: "p-id", fact: "docs", label: "Photo ID", src: "14 CFR 61.3(a)(2)", notMed: "basic",
+      good: "Driver's license, on them", off: "Left at home", on: ["rday", "rpax", "rnsolo", "rnight"],
+      why: "Pilots must have a photo ID with them or in the airplane.", fix: { say: "Send them home to get it", cost: 15 } },
+    { id: "p-issued", fact: "logbook", label: "Plastic pilot certificate issued", src: "14 CFR 61.19(c)(1)", without: "p-cert",
+      good: "Last year", off: "14 years ago, never renewed", on: [],
+      why: "", legal: "Pilot certificates have no expiration date.", fix: { say: "Order a new card", cost: 10 } }
+  ],
+
+  /* ============================================================
      EVENTS: pick what to do.
        how   best    legal and smart
              costly  legal, but you spent more than you had to
-             bad     not legal
+             bad     not legal (add "risky: true" if it is legal but unwise)
      ============================================================ */
   events: [
     { id: "ev-permit", fact: "permit", src: "14 CFR 21.197(a); PHAK Ch. 9",
@@ -399,7 +600,114 @@ window.CONTENT = {
       q: "Someone bumped the ELT on. It transmitted for two hours.",
       picks: [
         { say: "Replace the battery", how: "best", cash: -60, then: "Past 1 total hour of use, the battery must be replaced." },
-        { say: "Switch it off and go", how: "bad", cash: -250, then: "After more than 1 total hour of use, replace the battery." } ] }
+        { say: "Switch it off and go", how: "bad", cash: -250, then: "After more than 1 total hour of use, replace the battery." } ] },
+
+    /* ---------- Pilot Qualifications ---------- */
+    { id: "ev-age", fact: "med", src: "14 CFR 61.23(d)(3)(i)",
+      q: "Medical exam at age 39, thirty months ago. The renter is 41 now.",
+      picks: [
+        { say: "Still good. Hand over the keys", how: "best", cash: 230, then: "Age on exam day counts. Under 40 means 60 calendar months." },
+        { say: "Expired. Send them home", how: "costly", cash: -90, then: "It was good. Age on exam day counts, not age today." } ] },
+    { id: "ev-class", fact: "med", src: "14 CFR 61.23(d)(1)(iv)",
+      q: "Renter, 30, has a first-class medical from two years ago. Private flight.",
+      picks: [
+        { say: "Good. It still works for this", how: "best", cash: 220, then: "For private flying, under 40, it lasts 60 calendar months." },
+        { say: "Expired. First-class is 12 months", how: "costly", cash: -90, then: "That's for airline captains. For private flying it lasts 60 calendar months." } ] },
+    { id: "ev-ride", fact: "review", src: "14 CFR 61.56(d)(1)",
+      q: "No flight review in three years. Passed an instrument checkride last year.",
+      picks: [
+        { say: "Good to go", how: "best", cash: 220, then: "A checkride for a rating takes the place of a flight review." },
+        { say: "Make them get a flight review", how: "costly", cash: -90, then: "Not needed. The checkride within 24 calendar months counts." } ] },
+    { id: "ev-tng", fact: "nightpax", src: "14 CFR 61.57(b)(1)",
+      q: "Night flight with friends. Their three night landings were all touch-and-goes.",
+      picks: [
+        { say: "Three full stops first", how: "best", cash: 60, then: "Night passengers require landings to a full stop." },
+        { say: "Three is three. Go", how: "bad", cash: -300, then: "Touch-and-goes don't count for carrying passengers at night." } ] },
+    { id: "ev-dusk", fact: "nightpax", src: "14 CFR 61.57(b)(1)",
+      q: "Friends aboard. Current for day, not night. Landing 30 minutes after sunset.",
+      picks: [
+        { say: "Legal. Don't be late", how: "best", cash: 230, then: "This rule starts 1 hour after sunset, not at sunset." },
+        { say: "Cancel. That's night", how: "costly", cash: -90, then: "Legal. The night passenger rule starts 1 hour after sunset." } ] },
+    { id: "ev-tail", fact: "pax", src: "14 CFR 61.57(a)(1)(ii)",
+      q: "Tailwheel airplane, daytime, one passenger. All three recent landings were touch-and-goes.",
+      picks: [
+        { say: "Three full stops first", how: "best", cash: 60, then: "Tailwheel landings must be to a full stop, even for day passengers." },
+        { say: "Fine for daytime. Go", how: "bad", cash: -300, then: "True for nosewheel airplanes. Tailwheel landings must be to a full stop." } ] },
+    { id: "ev-solo", fact: "pax", src: "14 CFR 61.57(a)",
+      q: "No landings in five months. Everything else is current. Daytime, alone.",
+      picks: [
+        { say: "Legal. Go get three landings", how: "best", cash: 200, then: "The 90-day rule only applies when carrying people." },
+        { say: "Not legal. Send them home", how: "costly", cash: -90, then: "Alone in the daytime is legal. That's how you get current." } ] },
+    { id: "ev-friends", fact: "pay", src: "14 CFR 61.113(c)",
+      q: "Friends offer to pay for the renter's whole flight as a thank-you.",
+      picks: [
+        { say: "The pilot still pays a full share", how: "best", cash: 80, then: "A private pilot can't pay less than an equal share." },
+        { say: "A gift is a gift. Take it", how: "bad", cash: -300, then: "Then the pilot pays less than an equal share. Not allowed." } ] },
+    { id: "ev-boss", fact: "pay", src: "14 CFR 61.113(b)",
+      q: "A renter flies alone to a work meeting. The boss will repay the cost.",
+      picks: [
+        { say: "Legal. Have a good meeting", how: "best", cash: 230, then: "The flying is only incidental to the job, with nothing carried for pay." },
+        { say: "Not legal. Turn it down", how: "costly", cash: -90, then: "It was legal. The flying is only incidental to the job." } ] },
+    { id: "ev-deliver", fact: "pay", src: "14 CFR 61.113(a)",
+      q: "A shop offers your private-pilot renter $200 to fly parts to Waco.",
+      picks: [
+        { say: "No. That's flying for pay", how: "best", cash: 60, then: "Private pilots can't carry property for pay." },
+        { say: "Sure. It's only parts", how: "bad", cash: -350, then: "Carrying people or property for pay takes more than a private certificate." } ] },
+    { id: "ev-noid", fact: "docs", src: "14 CFR 61.3(a)(2)",
+      q: "Renter has a pilot certificate and medical, but no photo ID.",
+      picks: [
+        { say: "Go get the ID first", how: "best", cash: 60, then: "All three must be with the pilot or in the airplane." },
+        { say: "Two out of three is fine", how: "bad", cash: -200, then: "Photo ID is required too." } ] },
+    { id: "ev-moved", fact: "docs", src: "14 CFR 61.60",
+      q: "Renter moved 45 days ago and never told the FAA.",
+      picks: [
+        { say: "Notify the FAA, then fly", how: "best", cash: 70, then: "After 30 days, no flying until the FAA has the new address." },
+        { say: "Paperwork can wait. Go", how: "bad", cash: -250, then: "After 30 days, the certificate can't be used until they notify." } ] },
+    { id: "ev-200", fact: "endorse", src: "14 CFR 61.31(f)",
+      q: "Airplane has exactly 200 horsepower. The renter has no high-performance endorsement.",
+      picks: [
+        { say: "Legal. Hand over the keys", how: "best", cash: 230, then: "High performance means more than 200 horsepower." },
+        { say: "Not without the endorsement", how: "costly", cash: -90, then: "It isn't needed. The rule starts above 200 horsepower." } ] },
+    { id: "ev-once", fact: "endorse", src: "14 CFR 61.31(f)(1)(ii)",
+      q: "The renter's high-performance endorsement is eight years old.",
+      picks: [
+        { say: "Still good", how: "best", cash: 220, then: "It's a one-time endorsement. It doesn't expire." },
+        { say: "Expired. Get a new one", how: "costly", cash: -90, then: "It's a one-time endorsement. It doesn't expire." } ] },
+    { id: "ev-ground", fact: "sick", src: "14 CFR 61.53(a)",
+      q: "Medical is current. Yesterday their examiner said a new condition disqualifies them.",
+      picks: [
+        { say: "No flying until it's cleared", how: "best", cash: 60, then: "Knowing about it grounds the pilot, whatever the certificate's date." },
+        { say: "The medical hasn't expired. Go", how: "bad", cash: -350, then: "A known disqualifying condition grounds the pilot right away." } ] },
+    { id: "ev-eight", fact: "basic", src: "14 CFR 61.113(i)(1)",
+      q: "BasicMed renter wants a plane authorized for eight people. Only two are going.",
+      picks: [
+        { say: "Pick a smaller airplane", how: "best", cash: 100, then: "BasicMed stops at airplanes authorized for 7 occupants." },
+        { say: "Only two aboard. Fine", how: "bad", cash: -300, then: "What counts is how many it's authorized to carry. The limit is 7." } ] },
+    { id: "ev-never", fact: "basic", src: "14 CFR 61.23(c)(3)(i)(B)",
+      q: "New renter never had an FAA medical. They want to use BasicMed.",
+      picks: [
+        { say: "Get an FAA medical first", how: "best", cash: 60, then: "BasicMed requires having held one after July 14, 2006." },
+        { say: "A driver's license is enough", how: "bad", cash: -300, then: "They must have held an FAA medical after July 14, 2006." } ] },
+    { id: "ev-unlogged", fact: "logbook", src: "14 CFR 61.51(a)(2)",
+      q: "Three landings yesterday, never logged. Two passengers are waiting.",
+      picks: [
+        { say: "Log them, then go", how: "best", cash: 220, then: "Flights that keep you current must be logged." },
+        { say: "They happened. Just go", how: "bad", cash: -200, then: "Flights used for currency must be written down." } ] },
+    { id: "ev-gusty", fact: "ready", src: "FAA-H-8083-2A Ch. 2, 3",
+      q: "Renter is legal, but hasn't flown in two months. Gusty crosswinds today.",
+      picks: [
+        { say: "Send an instructor along", how: "best", cash: 180, then: "Current isn't the same as proficient. Match the pilot to the day." },
+        { say: "Legal is legal. Go", how: "bad", risky: true, cash: -300, then: "Nothing illegal, but they may not be ready for this wind." } ] },
+    { id: "ev-glass", fact: "newplane", src: "FAA-H-8083-2A Ch. 2, 3",
+      q: "Renter has only flown round gauges. This airplane has glass screens.",
+      picks: [
+        { say: "Avionics lesson first", how: "best", cash: 160, then: "Unfamiliar avionics pull your eyes and attention inside." },
+        { say: "They'll figure it out up there", how: "bad", risky: true, cash: -280, then: "Legal, but learning new avionics in flight is a real risk." } ] },
+    { id: "ev-newtype", fact: "newplane", src: "FAA-H-8083-2A Ch. 2, 3",
+      q: "First time in this model. The renter wants to go at night.",
+      picks: [
+        { say: "Daytime checkout first", how: "best", cash: 160, then: "Unfamiliar airplane plus night stacks up risk. Take one away." },
+        { say: "They're legal. Go", how: "bad", risky: true, cash: -280, then: "Legal, but two new risks at once is how trouble starts." } ] }
   ],
 
   /* ============================================================

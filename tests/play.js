@@ -9,11 +9,11 @@ let fails = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); 
 const robot = ({ turns, skill, layout, seed, stopAt }) => {
   let x = seed; Math.random = () => { x = (x * 1664525 + 1013904223) % 4294967296; return x / 4294967296; };
   const T = window.__test, $ = s => document.querySelector("#app " + s), C = window.CONTENT;
-  const out = { seen: {}, bad: [], unfair: [], jobs: 0, badJobs: 0, legalJobs: 0, clean: 0, goals: [], letters: 0, orals: 0, events: 0, papers: {}, evs: {}, same: 0, broke: 0 };
+  const out = { seen: {}, bad: [], unfair: [], jobs: 0, badJobs: 0, legalJobs: 0, clean: 0, goals: [], letters: 0, orals: 0, events: 0, renters: 0, papers: {}, evs: {}, same: 0, broke: 0 };
   const check = name => {
     out.seen[name] = (out.seen[name] || 0) + 1; if (!layout) return;
     const W = innerWidth, H = innerHeight, say = m => { m = name + ": " + m; if (!out.bad.includes(m)) out.bad.push(m); };
-    document.querySelectorAll("#app button, #app h1, #app .hint, #app .pay, #app .cell, #app .head, #app .exhibit, #app .why, #app .ans, #app .cash, #app .stamp, #app .lead, #bar b").forEach(e => {
+    document.querySelectorAll("#app button, #app h1, #app .hint, #app .pay, #app .cell, #app .head, #app .exhibit, #app .why, #app .ans, #app .cash, #app .stamp, #app .lead, #bar b, #bar button").forEach(e => {
       const r = e.getBoundingClientRect(); if (!r.width) return;
       if (r.left < -1 || r.right > W + 1 || r.top < -1 || r.bottom > H + 1) say("off screen: " + e.textContent.slice(0, 40));
       if (e.tagName === "BUTTON" && r.height < 47) say("small button " + Math.round(r.height) + ": " + e.textContent.slice(0, 30));
@@ -24,12 +24,13 @@ const robot = ({ turns, skill, layout, seed, stopAt }) => {
   if (document.body.className === "home") { check("home"); $("#play").click(); }
   let lastBad = null, knows = {};
   for (let g = 0; g < turns * 8 && T.state().biz.n <= turns; g++) {
-    const S = T.state(), B = S.biz, t = B.t; check(t.type + "/" + t.phase + (t.shown ? "/shown" : "") + (t.r && t.r.kind ? "/" + t.r.kind : ""));
-    if (stopAt && stopAt === t.type + "/" + t.phase + (t.r && t.r.kind ? "/" + t.r.kind : "") && (B.n > 25 || t.type === "plan")) return out;
+    const S = T.state(), B = S.biz, t = B.t; check(t.type + (t.renter ? "-renter" : "") + "/" + t.phase + (t.shown ? "/shown" : "") + (t.r && t.r.kind ? "/" + t.r.kind : ""));
+    if (stopAt && stopAt === t.type + (t.renter ? "-renter" : "") + "/" + t.phase + (t.r && t.r.kind ? "/" + t.r.kind : "") && (B.n > 25 || ["plan", "meet"].includes(t.type))) return out;
     const good = Math.random() < skill;
     if (t.type === "job" && t.phase === "ask") {
-      const p = B.planes[t.plane], rows = t.rows.map(id => T.look(C.papers.find(q => q.id === id), p, t.trip));
-      const hidden = B.kinds.map(k => C.papers.find(q => q.id === k)).filter(q => !q.needs || B.open.includes(q.needs)).map(q => T.look(q, p, t.trip)).filter(l => l.how === "bad" && !t.rows.includes(l.id));
+      const p = T.subject(t), rows = t.rows.map(id => T.look(T.PAPER[id], p, t.trip));
+      if (t.renter) { if (!t.fixed.length) out.renters++; const o = t.renter.off; if (o["p-land"] && t.rows.includes("p-night")) out.unfair.push("contradiction"); if (rows.length < 2) out.unfair.push("short list"); }
+      const hidden = T.papersFor(t).map(q => T.look(q, p, t.trip)).filter(l => l.how === "bad" && !t.rows.includes(l.id));
       if (hidden.length) out.unfair.push(hidden[0].id);
       const bad = rows.filter(r => r.how === "bad");
       if (!t.fixed.length) { out.jobs++; if (bad.length) out.badJobs++; else if (rows.some(r => r.how === "legal")) out.legalJobs++; rows.filter(r => r.how !== "ok").forEach(r => out.papers[r.id + ":" + r.how] = (out.papers[r.id + ":" + r.how] || 0) + 1); const b = bad.map(r => r.id).join(); if (b && b === lastBad) out.same++; lastBad = b; }
@@ -44,7 +45,7 @@ const robot = ({ turns, skill, layout, seed, stopAt }) => {
     else $("#next").click();
     if (T.state().biz.cash === 0) out.broke++;
   }
-  const S = T.state(); out.earned = S.biz.earned; out.cash = S.biz.cash; out.month = S.biz.month; out.planes = S.biz.planes.length; out.met = Object.values(S.facts).filter(f => f.seen).length; out.strong = Object.keys(T.FACTS).filter(f => T.strength(f) >= 3).length; out.turns = S.biz.n;
+  const S = T.state(); out.earned = S.biz.earned; out.cash = S.biz.cash; out.month = S.biz.month; out.planes = S.biz.planes.length; out.met = Object.values(S.facts).filter(f => f.seen).length; out.strong = Object.keys(T.FACTS).filter(f => T.strength(f) >= 3).length; out.turns = S.biz.n; out.unmet = Object.keys(T.FACTS).filter(f => !T.strength(f));
   return out;
 };
 
@@ -58,11 +59,11 @@ const robot = ({ turns, skill, layout, seed, stopAt }) => {
   const sizes = (w, h, seed) => async () => { const p = await open(w, h), r = await p.evaluate(robot, { turns: 260, skill: .75, layout: true, seed }); if (r.bad.length) console.log(r.bad.slice(0, 14).join("\n")); ok(!r.bad.length && !r.unfair.length && r.turns > 250, `${r.turns} turns fit at ${w}x${h}, ${Object.keys(r.seen).length} kinds of screen, every real problem visible`); await p.context().close(); };
 
   async function balance() {
-    const run = async (skill, seed) => { const p = await open(), r = await p.evaluate(robot, { turns: 80, skill, seed }); await p.context().close(); return r; };
+    const run = async (skill, seed) => { const p = await open(), r = await p.evaluate(robot, { turns: 120, skill, seed }); await p.context().close(); return r; };
     const [a, a2, m, g, g2] = await Promise.all([run(1, 1), run(1, 2), run(.8, 3), run(0, 4), run(0, 5)]);
-    for (const [n, r] of [["knows it all", a], ["knows it all", a2], ["80 percent", m], ["guesses", g], ["guesses", g2]]) console.log(`      ${n}: earned ${r.earned}, bought at turns ${r.goals}, planes ${r.planes}, ${r.jobs} trips (${r.badJobs} no-go, ${r.legalJobs} with traps), events ${r.events}, examiner ${r.orals}, letters ${r.letters}, topics met ${r.met}, strong ${r.strong}, same problem twice ${r.same}`);
+    for (const [n, r] of [["knows it all", a], ["knows it all", a2], ["80 percent", m], ["guesses", g], ["guesses", g2]]) console.log(`      ${n}: earned ${r.earned}, bought at turns ${r.goals}, planes ${r.planes}, ${r.jobs} trips, ${r.renters} renters (${r.badJobs} no-go, ${r.legalJobs} with traps), events ${r.events}, examiner ${r.orals}, letters ${r.letters}, topics met ${r.met}, strong ${r.strong}, same problem twice ${r.same}`);
     console.log("      papers:", JSON.stringify(a.papers));
-    ok(a.earned > 2 * g.earned && a2.earned > 2 * g2.earned, "knowing the rules earns more than twice what guessing does"); ok(a.goals[0] <= 9, "first purchase within 9 turns"); ok(a.met === 18, "all 18 topics come up within 80 turns");
+    ok(a.earned > 2 * g.earned && a2.earned > 2 * g2.earned, "knowing the rules earns more than twice what guessing does"); ok(a.goals[0] <= 9, "first purchase within 9 turns"); ok(a.met === 30 && a2.met === 30, "all 30 topics come up within 120 turns " + a.unmet.concat(a2.unmet).join());
   }
   async function resume() {     // the phone kills the app at every kind of moment
     const p = await open(); let same = 0, n = 0; await shot(p, "00-home"); await p.click("#play");
@@ -70,7 +71,7 @@ const robot = ({ turns, skill, layout, seed, stopAt }) => {
       const s = await st(p), t = s.biz.t; if (i < 14) await shot(p, String(i + 1).padStart(2, "0") + "-" + t.type + "-" + t.phase);
       const a = await p.innerHTML("#app"); await p.goto("about:blank"); await p.goto(url); n++; if (a === await p.innerHTML("#app")) same++; else console.log("changed at", t.type, t.phase);
       if ((await st(p)).biz.n !== s.biz.n) continue;
-      if (t.type === "job" && t.phase === "ask") await p.click(i % 3 === 1 && !t.fixed.includes(t.rows[0]) ? ".file >> nth=0" : "#yes"); else if (t.type === "job" && t.phase === "fix") await p.click("#do"); else if (t.type === "event" && t.phase === "ask") await p.click(".pick >> nth=0"); else if (t.type === "oral") await p.click(t.shown ? "[data-r=ok]" : "#show"); else if (t.phase === "ask" && t.type !== "plan") await p.click("#open, #yes"); else await p.click("#next", { timeout: 1500 }).catch(() => {});
+      if (t.type === "job" && t.phase === "ask") await p.click(i % 3 === 1 && !t.fixed.includes(t.rows[0]) ? ".file >> nth=0" : "#yes"); else if (t.type === "job" && t.phase === "fix") await p.click("#do"); else if (t.type === "event" && t.phase === "ask") await p.click(".pick >> nth=0"); else if (t.type === "oral") await p.click(t.shown ? "[data-r=ok]" : "#show"); else if (t.phase === "ask" && t.type !== "plan" && t.type !== "meet") await p.click("#open, #yes"); else await p.click("#next", { timeout: 1500 }).catch(() => {});
     }
     ok(same === n, `closed the app at ${n} different moments, came back to the same screen ${same} times`);
     await p.evaluate(() => history.pushState({}, "")); const before = (await st(p)).biz; await p.goBack(); ok((await st(p)).screen === "home", "back button goes home"); await shot(p, "91-home-later"); await settle(p); await p.click("#play"); ok(JSON.stringify((await st(p)).biz) === JSON.stringify(before), "PLAY picks up exactly where it was"); await p.context().close();
@@ -84,6 +85,25 @@ const robot = ({ turns, skill, layout, seed, stopAt }) => {
     const [dl] = await Promise.all([p.waitForEvent("download"), p.click("#out")]), f = await dl.path(), was = JSON.stringify((await st(p)).biz); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.click("#more"); await settle(p);
     await p.setInputFiles("#file", { name: "x.json", mimeType: "application/json", buffer: Buffer.from("{}") }); await p.waitForFunction(() => /Nothing changed/.test(document.querySelector("#note").textContent)); await p.setInputFiles("#file", { name: "b.json", mimeType: "application/json", buffer: fs.readFileSync(f) }); await p.waitForFunction(() => /again/.test(document.querySelector("#in").textContent)); await p.click("#in"); ok(JSON.stringify((await st(p)).biz) === was, "backup restores the business; a bad file is refused"); await p.context().close();
   }
+  async function undoing() {      // undo, look back, start over
+    const p = await open(); await p.click("#play"); await settle(p); await p.click("#next"); await settle(p);
+    const biz = async () => (await st(p)).biz, start = JSON.stringify(await biz());
+    await p.click("#yes"); await settle(p); const right0 = (await st(p)).facts.xpdr; ok(!right0.right && right0.back, "a bad call is remembered as a miss");
+    await shot(p, "80-undo"); await p.click("#undo"); await settle(p); let b = await biz(); ok(b.t.phase === "ask" && b.t.redo && JSON.stringify(Object.assign(b, { t: Object.assign(b.t, { redo: undefined }) })) === start, "undo puts the money and the trip back exactly");
+    await p.click('[data-f=xpdr]'); await settle(p); await p.click("#do"); await settle(p); let s = await st(p); ok(!s.facts.xpdr.right && s.facts.xpdr.back, "fixing it after an undo doesn't count as knowing it");
+    await p.click("#yes"); await settle(p); await p.click("#next"); await settle(p); const before = JSON.stringify(await biz());
+    await p.click("#look"); await settle(p); await shot(p, "81-back"); const txt = await p.innerText("#app"); ok(/Fly it/.test(txt) && /Transponder/.test(txt), "look back shows the last trip, your choice and the answer");
+    await p.goto("about:blank"); await p.goto(url); ok((await st(p)).screen === "back", "look back survives closing the app"); await p.click("#older"); await settle(p); ok(/Test the transponder/.test(await p.innerText("#app")), "OLDER goes further back");
+    await p.click("#game"); await settle(p); ok(JSON.stringify(await biz()) === before && (await st(p)).screen === "play", "looking back changes nothing in the game");
+    await p.click("#look"); await settle(p); await p.click("#undo"); await settle(p); b = await biz(); ok(b.n === 1 && b.t.phase === "ask", "undo also works from look back, after moving on");
+    await p.evaluate(() => { window.__test.state().biz.cash = 777; }); await p.click("#look"); await settle(p); await p.goBack(); ok((await st(p)).screen === "play", "phone back button leaves look back, not the game");
+    await settle(p); await p.goBack(); await settle(p); const facts = JSON.stringify((await st(p)).facts); await p.click("#again"); await settle(p); await shot(p, "82-over"); await p.click("#no"); await settle(p); ok((await biz()).cash === 777, "NEVER MIND changes nothing");
+    await p.click("#again"); await settle(p); await p.click("#yes"); await settle(p); s = await st(p); ok(s.biz === null && s.old.cash === 777 && JSON.stringify(s.facts) === facts, "start over clears the business and keeps what you know");
+    await p.click("#play"); await settle(p); ok((await biz()).cash === 200, "a new business starts with $200"); await p.goBack(); await settle(p); await p.click("#again"); await settle(p); await p.click("#old"); await settle(p); ok((await biz()).cash === 777, "the old business can come back"); await p.context().close();
+    const q = await open(320, 568); await q.evaluate(robot, { turns: 60, skill: .6, seed: 77 }); const wide = await q.evaluate(async () => { const S = window.__test.state(), out = []; S.screen = "back"; for (S.at = 0; S.at < S.log.length; S.at++) { window.__test.render(); if (document.querySelector(".past").scrollWidth > innerWidth || document.querySelector("#game").getBoundingClientRect().bottom > innerHeight) out.push(S.at); } return [S.log.length, out]; }); ok(wide[0] === 20 && !wide[1].length, "the last 20 answers all fit a small phone"); await q.context().close();
+    // a save from the version before renters
+    const o = await open(); await o.evaluate(robot, { turns: 20, skill: 1, seed: 5 }); await o.evaluate(() => { const S = window.__test.state(); delete S.log; delete S.at; delete S.undo; delete S.old; const B = S.biz; delete B.met; delete B.rn; delete B.rkinds; B.t = { type: "plan", phase: "ask" }; S.screen = "home"; localStorage.setItem("checkride-flight-v1", JSON.stringify(S)); Storage.prototype.setItem = () => {}; }); await o.goto("about:blank"); await o.goto(url); const cash = (await st(o)).biz.cash; await o.click("#play"); await settle(o); await o.click("#next"); await settle(o); const z = await st(o); ok(z.biz.cash === cash && ["meet", "letter", "buy", "oral", "event"].includes(z.biz.t.type), "your current business carries on and renters arrive"); await o.context().close();
+  }
   async function taps() {      // a real bug: a tap landing just as the screen changes
     const p = await open(); await p.click("#play"); await settle(p); await p.click("#next"); await settle(p);
     await p.evaluate(() => { const B = window.__test.state().biz, m = B.month; B.planes[0].at.xpdr = m; B.planes[0].at.annual = m; });
@@ -95,8 +115,8 @@ const robot = ({ turns, skill, layout, seed, stopAt }) => {
     const w = await p.evaluate(() => window.CONTENT.trips.map(t => t.when)); ok(w.every(x => /^(DAY|NIGHT) (VFR|IFR)/.test(x)), "every trip says day or night, VFR or IFR"); await p.context().close();
   }
   async function offline() { const p = await open(); await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForFunction(async () => (await (await caches.open("checkride-flight")).keys()).length >= 9); await p.context().setOffline(true); await p.goto("about:blank"); await p.goto(url); await p.click("#play"); await settle(p); await p.click("#next"); ok((await st(p)).biz.t.type === "job", "opens and plays with no signal"); await p.context().close(); }
-  async function gallery() { if (!shots) return; await Promise.all(["job/ask", "job/result/caught", "job/result/paid", "event/ask", "event/result", "letter/ask", "letter/result", "buy/ask", "buy/result", "job/result/warn", "job/result/missed", "plan/ask"].map(async (k, i) => { const p = await open(360, 640); await p.evaluate(robot, { turns: 300, skill: .7, seed: 11 + i, stopAt: k }); await shot(p, "7" + i.toString(36) + "-" + k.replace(/\//g, "-")); await p.context().close(); })); }
+  async function gallery() { if (!shots) return; await Promise.all(["job/ask", "job/result/caught", "job/result/paid", "event/ask", "event/result", "letter/ask", "letter/result", "buy/ask", "buy/result", "job/result/warn", "job/result/missed", "plan/ask", "job-renter/ask", "job-renter/fix", "job-renter/result/caught", "job-renter/result/paid", "job-renter/result/safe", "meet/ask"].map(async (k, i) => { const p = await open(360, 640); await p.evaluate(robot, { turns: 300, skill: .7, seed: 11 + i, stopAt: k }); await shot(p, "7" + i.toString(36) + "-" + k.replace(/\//g, "-")); await p.context().close(); })); }
 
-  await Promise.all([sizes(320, 568, 21), sizes(360, 640, 22), sizes(412, 780, 23), balance, resume, extras, taps, offline, gallery].map(f => f().catch(e => ok(false, e.message.split("\n").slice(0, 4).join(" ")))));
+  await Promise.all([sizes(320, 568, 21), sizes(360, 640, 22), sizes(412, 780, 23), balance, resume, extras, undoing, taps, offline, gallery].map(f => f().catch(e => ok(false, e.message.split("\n").slice(0, 4).join(" ")))));
   ok(!errs.length, "no script errors " + [...new Set(errs)].slice(0, 3).join("; ")); await b.close(); srv.close(); process.exit(fails ? 1 : 0);
 })();

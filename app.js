@@ -13,14 +13,14 @@ if (!C || !C.papers) {
 }
 const FACTS = {}, ORAL = {}, PAPER = {}, EVENT = {}, TRIP = {};
 C.facts.forEach(f => { FACTS[f.id] = f; f.oral.forEach(o => { ORAL[o.id] = Object.assign({ fact: f.id }, o); }); });
-C.papers.forEach(p => PAPER[p.id] = p); C.events.forEach(e => EVENT[e.id] = e); C.trips.forEach(t => TRIP[t.id] = t);
+C.papers.concat(C.pilots).forEach(p => PAPER[p.id] = p); C.events.forEach(e => EVENT[e.id] = e); C.trips.concat(C.rentals).forEach(t => TRIP[t.id] = t);
 
 /* ---------- saved state: written to the phone after every tap ---------- */
-const fresh = () => ({ v: 1, screen: "home", facts: {}, used: {}, flags: [], biz: null });
+const fresh = () => ({ v: 1, screen: "home", facts: {}, used: {}, flags: [], biz: null, log: [], at: 0, undo: null, old: null });
 const valid = s => !!s && s.v === 1 && !!s.facts && typeof s.facts === "object" && Array.isArray(s.flags);
 function upgrade(s) {
   const n = fresh(); for (const k in n) if (s[k] !== undefined && s[k] !== null) n[k] = s[k];
-  if (!["home", "play", "more"].includes(n.screen)) n.screen = "home";
+  if (!["home", "play", "back"].includes(n.screen)) n.screen = "home";
   for (const id in n.facts) { const r = n.facts[id]; if (r.right === undefined) r.right = Math.min(3, r.lv || 0); if (!r.days) r.days = []; }
   return n;
 }
@@ -44,6 +44,7 @@ const $$$ = n => (n < 0 ? "−$" : "$") + Math.abs(Math.round(n)).toLocaleString
    ============================================================ */
 const rec = id => S.facts[id] || { right: 0, step: 0, due: 0, seen: false, back: false, days: [] };
 function record(id, how) {                 // ok | kinda | miss | met
+  if (how === "ok" && S.biz.t && S.biz.t.redo) return;       // you saw the answer, then took it back
   const r = Object.assign({}, rec(id)), t = today(), first = !r.seen;
   r.seen = true;
   if (how === "ok") {
@@ -94,14 +95,14 @@ const goalOf = () => { const g = C.goals[S.biz.goal]; return g || { id: "plane",
 
 /* what one paper on one airplane means for one trip */
 function look(q, plane, trip) {
-  const v = plane.at[q.id]; let over = false, text, edge = false;
+  const v = plane.at[q.id]; let over = false, text, edge = false, trap = false;
   if (q.months) {
-    const n = S.biz.month - v; over = n > q.months.limit; edge = n === q.months.limit;
-    text = monthName(v) + (n === 0 ? ", brand new" : ", " + ago(n) + " ago");
+    const n = S.biz.month - v; over = n > q.months.limit; edge = n === q.months.limit && !q.months.noEdge; trap = !over && !edge && n > q.months.trap;
+    text = monthName(v) + (n === 0 ? ", this month" : ", " + ago(n) + " ago");
   } else if (q.hours) { over = v > q.hours.limit; text = v + " flight hours"; }
   else if (q.percent) { over = v >= q.percent.limit; text = v + " percent of its life used"; }
   else { over = !!plane.off[q.id]; text = over ? q.off : q.good; }
-  const how = !over ? "ok" : q.on.includes(trip) ? "bad" : "legal";
+  const how = trap ? "legal" : !over ? "ok" : q.on.includes(trip) ? "bad" : "legal";
   return { id: q.id, how, over, edge, text };
 }
 const active = () => S.biz.kinds.map(k => PAPER[k]).filter(q => q && has(q.needs));
@@ -145,6 +146,7 @@ function wearAndTear(plane, trip) {
     // more than half the time, something that looks bad but is legal for this trip
     let can = qs.filter(q => q.off && !plane.off[q.id] && q.id !== B.lastPaper);
     const traps = can.filter(q => !q.on.includes(trip)); if (traps.length && Math.random() < .6) can = traps;
+    const fresh = can.filter(q => !rec(q.fact).seen); if (fresh.length && Math.random() < .5) can = fresh;     // nothing waits forever
     const q = best(can, q => want(q.fact))[0];
     if (q) { plane.off[q.id] = true; B.lastPaper = q.id; }
   }
@@ -165,8 +167,14 @@ function nextTurn() {
   if (B.n - B.talk >= 6) { const o = examiner(); if (o) { B.talk = B.n; return turn({ type: "oral", id: o.id, shown: false }); } }
   if (B.n - B.ev >= 3 && Math.random() < .6) {
     const e = best(C.events.filter(e => (S.used[e.id] === undefined || B.n - S.used[e.id] > 10 || S.used[e.id] > B.n)
-      && (e.fact !== "hundred" || has("lesson")) && (e.fact !== "flaps" || has("night"))), e => want(e.fact) - (S.used[e.id] !== undefined ? 2 : 0))[0];
+      && (e.fact !== "hundred" || has("lesson")) && (e.fact !== "flaps" || has("night"))), e => want(e.fact) + (rec(e.fact).seen ? 0 : S.biz.n > 25 ? 5 : 1.5) - (S.used[e.id] !== undefined ? 2 : 0))[0];
     if (e) { B.ev = B.n; S.used[e.id] = B.n; return turn({ type: "event", id: e.id, order: shuffle(e.picks.map((_, i) => i)) }); }
+  }
+  // renters start walking in once the airplane side makes sense
+  if (B.n >= 5) {
+    if (!B.met) { B.met = true; B.rn = 0; B.rkinds = ["p-review", "p-med40", "p-land"]; return turn({ type: "meet" }); }
+    const newer = C.pilots.some(q => !rec(q.fact).seen);
+    if (B.rn === 0 || Math.random() < (newer ? .62 : .5)) return renterJob();
   }
   job();
 }
@@ -188,6 +196,54 @@ function job() {
   turn({ type: "job", plane, trip: trip.id, city: pick(C.cities), rows, pay, rush, was: rows.filter(id => look(PAPER[id], p, trip.id).how === "bad"), fixed: [], msg: null });
 }
 
+/* ---------- a renter walks in with their own paperwork ---------- */
+function renterPapers(r, trip) {
+  return S.biz.rkinds.map(k => PAPER[k]).filter(q => q && has(q.needs) && !(q.hide || []).includes(trip) && (!q.med || q.med === r.med) && q.notMed !== r.med && (!q.hp || q.hp === r.hp) && !(q.without && r.off[q.without]));
+}
+function renterJob() {
+  const B = S.biz; B.rn++;
+  if ((B.rn % 2 === 0 || B.rn > 1 && B.rkinds.every(k => rec(PAPER[k].fact).right)) && Object.values(S.facts).filter(r => r.back).length <= 3) {
+    const q = C.pilots.find(q => !B.rkinds.includes(q.id) && has(q.needs));
+    if (q) { B.rkinds.push(q.id); if (q.id === "p-course") B.rkinds.push("p-exam"); B.fresh = q.id; }
+  }
+  const known = B.rkinds.map(k => PAPER[k]), fresh = B.fresh && PAPER[B.fresh]; B.fresh = null;
+  const kind = key => (fresh && fresh[key]) || pick([...new Set(known.map(q => q[key]).filter(Boolean))]) || null;
+  const r = { tail: pick(C.names.filter(n => n !== B.lastName)), at: {}, off: {}, med: kind("med"), hp: kind("hp") }; B.lastName = r.tail;
+  for (const q of C.pilots) if (q.months) r.at[q.id] = B.month - (Math.random() < .25 && !q.months.noEdge && !q.months.trap ? q.months.limit : rnd([2, (q.months.trap || q.months.limit) - 2]));
+  const trip = best(C.rentals.filter(t => has(t.needs)), t => Math.random() * 2 + (fresh && fresh.on.includes(t.id) ? 2 : 0) + (t.id === "rnight" ? .5 : 0))[0];
+  const spoil = q => { if (q.months) r.at[q.id] = B.month - q.months.limit - rnd([1, Math.random() < .5 ? 2 : 9]); else r.off[q.id] = true; };
+  const live = () => renterPapers(r, trip.id), worth = q => want(q.fact) + (q === fresh ? 5 : 0);
+  const roll = Math.random(), canBreak = live().filter(q => q.on.includes(trip.id));
+  if (B.rn === 1) spoil(PAPER["p-review"]);
+  else if (roll < .55 && canBreak.length) { spoil(best(canBreak, worth)[0]); if (roll < .08) { const q = pick(live().filter(q => q.on.includes(trip.id))); if (q) spoil(q); } }
+  if (B.rn > 1 && (roll >= .55 && roll < .92 || roll < .18)) {
+    const q = best(live().filter(q => q.months ? q.months.trap && r.at[q.id] > B.month - q.months.trap : !q.on.includes(trip.id)), worth)[0];
+    if (q) { if (q.months) r.at[q.id] = B.month - rnd([q.months.trap + 1, q.months.limit - 1]); else r.off[q.id] = true; }
+  }
+  const all = live().map(q => look(q, r, trip.id)), size = Math.min(5, 3 + Math.floor(B.rn / 4)), rows = all.filter(x => x.how !== "ok");
+  for (const x of best(all.filter(x => x.how === "ok"), x => (x.edge ? 9 : 0) + worth(PAPER[x.id]))) if (rows.length < size) rows.push(x);
+  const bad = rows.filter(x => x.how === "bad"), rush = B.rn > 2 && Math.random() < (bad.length ? .22 : .1);
+  turn({ type: "job", renter: r, plane: 0, trip: trip.id, city: pick(C.cities), rows: shuffle(rows).map(x => x.id), pay: Math.round(rnd(trip.pay) * (1 + .08 * B.goal) * (rush ? 3 : 1) / 10) * 10, rush, was: bad.map(x => x.id), fixed: [], msg: null });
+}
+
+/* ---------- looking back, and taking back a choice ---------- */
+const subject = t => t.renter || S.biz.planes[t.plane];
+function mark() { S.undo = { biz: JSON.stringify(S.biz), facts: JSON.stringify(S.facts), oral: S.biz.t.type === "oral" }; }
+function logIt(e) { S.log.unshift(e); S.log.length = Math.min(S.log.length, 20); }
+function undo() {
+  if (!S.undo) return;
+  S.biz = JSON.parse(S.undo.biz);
+  // money and time go back; a miss still comes around again, because that's how it sticks
+  if (S.undo.oral) S.facts = JSON.parse(S.undo.facts); else S.biz.t.redo = true;
+  S.undo = null; S.log.shift(); S.screen = "play"; shownCash = null; buzz(25); save(); render();
+}
+function logJob(t, you, right) {
+  const p = subject(t), rows = t.rows.map(id => look(PAPER[id], p, t.trip)), key = rows.filter(x => x.how !== "ok"), bad = rows.filter(x => x.how === "bad"), main = PAPER[(bad[0] || key[0] || rows.find(x => x.edge) || {}).id];
+  const a = bad.length ? "No-go. " + bad.map(x => PAPER[x.id].why).join(" ") : "Go. " + (key.length ? key.map(x => PAPER[x.id].legal).join(" ") : "Everything was legal.");
+  logIt({ when: TRIP[t.trip].when, q: tripName(t), rows: rows.map(x => [PAPER[x.id].label, x.text, x.how]), you, right, a, src: [...new Set((bad.length ? bad : key).map(x => PAPER[x.id].src))].join("; "),
+    flag: main ? paperFlag(t, main, rows.find(x => x.id === main.id).text, a) : null });
+}
+
 /* ---------- decisions ---------- */
 function afterTrip(p) {
   for (const q of C.papers) { if (q.hours) p.at[q.id] += rnd(q.hours.each); if (q.percent) p.at[q.id] += rnd(q.percent.each); }
@@ -197,41 +253,48 @@ const money = n => { const B = S.biz, was = B.cash; B.cash = Math.max(0, B.cash 
 function result(r) { S.biz.t.phase = "result"; S.biz.t.r = r; save(); render(); }
 
 function flyIt() {
-  const B = S.biz, t = B.t, p = B.planes[t.plane], rows = t.rows.map(id => look(PAPER[id], p, t.trip));
+  mark();
+  const B = S.biz, t = B.t, p = subject(t), rows = t.rows.map(id => look(PAPER[id], p, t.trip));
   const bad = best(rows.filter(x => x.how === "bad"), x => want(PAPER[x.id].fact)), legal = rows.filter(x => x.how === "legal"), edge = rows.filter(x => x.edge && x.how === "ok" && PAPER[x.id].on.includes(t.trip));
+  logJob(t, t.renter ? "Let them fly" : "Fly it", !bad.length);
   if (bad.length) {
     const q = PAPER[bad[0].id], first = !rec(q.fact).seen;
     bad.forEach(x => record(PAPER[x.id].fact, "miss"));
     const hit = { paper: q.id, text: bad[0].text, tail: p.tail, trip: tripText(t), fine: Math.max(150, Math.round(Math.min(B.cash * .3, 200 + 90 * B.goal) / 10) * 10) };
-    afterTrip(p);
+    if (!t.renter) afterTrip(p);
     if (first) { t.delta = 0; buzz([90, 70, 90]); return result({ kind: "warn", hit }); }
     if (Math.random() < .3) { money(t.pay); B.letter = hit; buzz(45); return result({ kind: "uneasy", hit }); }
     money(-hit.fine); buzz([120, 60, 120, 60, 200]); return result({ kind: "caught", hit });
   }
   legal.concat(edge).forEach(x => record(PAPER[x.id].fact, "ok"));
-  money(t.pay); afterTrip(p); buzz(t.rush ? [40, 50, 40, 50, 160] : [35, 40, 35]);
+  money(t.pay); if (!t.renter) afterTrip(p); buzz(t.rush ? [40, 50, 40, 50, 160] : [35, 40, 35]);
   const show = legal[0] || edge[0];
   result({ kind: "paid", show: show ? { paper: show.id, text: show.text, edge: !legal[0] } : null, quick: !show || rec(PAPER[show.id].fact).right > 5 });
 }
 function passUp() {
-  const B = S.biz, t = B.t, p = B.planes[t.plane], rows = t.rows.map(id => look(PAPER[id], p, t.trip));
+  mark();
+  const B = S.biz, t = B.t, p = subject(t), rows = t.rows.map(id => look(PAPER[id], p, t.trip));
   const bad = rows.find(x => x.how === "bad"), legal = rows.find(x => x.how === "legal");
+  logJob(t, t.renter ? "Say no" : "Turn it down", !!bad);
   t.delta = 0; buzz(30);
   if (bad) { record(PAPER[bad.id].fact, "kinda"); return result({ kind: "safe", hit: { paper: bad.id, text: bad.text } }); }
   if (legal) record(PAPER[legal.id].fact, "miss");
   result({ kind: "missed", show: legal ? { paper: legal.id, text: legal.text } : null });
 }
 function doFix(id) {
-  const B = S.biz, t = B.t, p = B.planes[t.plane], q = PAPER[id], x = look(q, p, t.trip);
+  mark();
+  const B = S.biz, t = B.t, p = subject(t), q = PAPER[id], x = look(q, p, t.trip);
   if (x.how === "bad") { record(q.fact, "ok"); t.msg = { good: true, text: "Good catch. " + q.why, src: q.src }; buzz([35, 40, 35]); }
   else if (x.how === "legal") { record(q.fact, "miss"); t.msg = { good: false, text: "It was legal for this trip. " + q.legal, src: q.src }; buzz([90, 70]); }
   else { t.msg = { good: false, text: "That one was still good. Its clock starts over.", src: q.src }; if (!q.months && !q.hours && !q.percent) t.msg.text = "Nothing was wrong with that one."; buzz(60); }
+  const a = x.how === "bad" ? q.why : x.how === "legal" ? "It was legal for this trip. " + q.legal : "Nothing was wrong with it.";
+  logIt({ when: TRIP[t.trip].when, q: tripName(t), rows: [[q.label, x.text, x.how]], you: q.fix.say, right: x.how === "bad", a, src: q.src, flag: paperFlag(t, q, x.text, (x.how === "bad" ? "No-go. " : "Go. ") + a) });
   B.cash = Math.max(0, B.cash - q.fix.cost);
   fixPaper(p, q); t.fixed.push(id); t.phase = "ask"; t.sel = null; save(); render();
 }
-const tripName = t => TRIP[t.trip].text.replace("{city}", t.city);
+const tripName = t => TRIP[t.trip].text.replace("{city}", t.city).replace("{name}", t.renter ? t.renter.tail : "");
 const tripText = t => TRIP[t.trip].when + ". " + tripName(t);
-const when = id => `<p class="when ${id}">${esc(TRIP[id].when)}</p>`;
+const whenTag = w => `<p class="when ${/^NIGHT/.test(w) ? "night" : ""}">${esc(w)}</p>`, when = id => whenTag(TRIP[id].when);
 
 /* ============================================================
    SCREENS
@@ -242,21 +305,22 @@ function render() {
   if (S.screen === "play" && !t) S.screen = "home";
   document.body.className = S.screen;
   app.onclick = null;
-  const key = [S.screen, t && S.screen === "play" ? [S.biz.n, t.type, t.phase, t.shown] : ""].join();
+  const key = [S.screen, S.at, t && S.screen === "play" ? [S.biz.n, t.type, t.phase, t.shown] : ""].join();
   if (shownKey !== null && key !== shownKey) shownAt = performance.now();
   document.body.classList.toggle("settle", shownKey !== null && key !== shownKey);
   shownKey = key;
   app.className = S.screen === "play" ? t.type + " " + t.phase : "";
   drawBar();
-  if (S.screen === "home") home(); else if (S.screen === "more") more(); else SCREEN[t.type](t);
+  if (S.screen === "home") home(); else if (S.screen === "more") more(); else if (S.screen === "back") back(); else if (S.screen === "over") over(); else SCREEN[t.type](t);
 }
 
 /* money on the left, what you're saving for on the right */
 function drawBar() {
   if (S.screen !== "play") { bar.innerHTML = ""; shownCash = null; return; }
   const B = S.biz, g = goalOf(), full = Math.min(100, B.cash / g.cost * 100);
-  if (!bar.firstChild) bar.innerHTML = '<b></b><div class="goal"><span></span><i><u></u></i></div>';
-  bar.querySelector("span").textContent = "Next: " + g.name + " " + $$$(g.cost);
+  if (!bar.firstChild) { bar.innerHTML = '<b></b><div class="goal"><span></span><i><u></u></i></div><button id="look">LOOK<br>BACK</button>'; bar.querySelector("#look").onclick = () => { S.at = 0; S.screen = "back"; save(); render(); history.pushState({ s: "back" }, ""); }; }
+  bar.querySelector("#look").hidden = !S.log.length;
+  bar.querySelector("span").textContent = g.name + " " + $$$(g.cost);
   bar.querySelector("u").style.width = full + "%";
   const el = bar.querySelector("b"), from = shownCash === null ? B.cash : shownCash, to = B.cash; shownCash = to;
   if (from === to || matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = $$$(to); return; }
@@ -277,7 +341,8 @@ const WARN = '<svg viewBox="0 0 62 62"><path d="M31 5 59 55H3Z" fill="#0A1420" s
 function home() {
   const B = S.biz;
   app.innerHTML = `<div class="mid cover">${B ? `<p class="kicker">${B.planes.length} ${B.planes.length === 1 ? "AIRPLANE" : "AIRPLANES"}</p><p class="tail">${$$$(B.cash)}</p>` : ""}<h1 class="q">${won() ? "You built a full flight school." : esc(C.mission)}</h1>${ladder()}</div>
-    <button class="big fly" id="play">PLAY</button><button class="link" id="more">Progress and backup</button>`;
+    <button class="big fly" id="play">PLAY</button><div class="links"><button class="link" id="more">Progress and backup</button>${B || S.old ? `<button class="link" id="again">Start over</button>` : ""}</div>`;
+  if ($("#again")) $("#again").onclick = () => { S.screen = "over"; save(); render(); history.pushState({ s: "over" }, ""); };
   $("#play").onclick = () => {
     if (!S.biz) newBiz();
     S.screen = "play"; history.pushState({ s: "play" }, "");
@@ -309,7 +374,8 @@ function outcome(o) {
   app.innerHTML = `<div class="fb ${o.tone}"><div class="head">${o.icon || ""}<span>${esc(o.head)}</span></div>
     ${d ? `<p class="cash ${d < 0 ? "minus" : ""}">${d > 0 ? "+" : ""}${$$$(d)}</p>` : ""}
     ${o.row ? `<div class="exhibit"><b>${esc(o.row[0])}</b><span>${esc(o.row[1])}</span></div>` : ""}${o.why ? `<p class="why">${esc(o.why)}</p>` : ""}${o.note ? `<p class="ans">${esc(o.note)}</p>` : ""}</div>
-    ${o.src ? `<div class="under"><p class="src">${esc(o.src)}</p>${flagButton(o.flag.id)}</div>` : ""}<button class="big" id="next">NEXT</button>`;
+    ${o.src || S.undo && !o.fixed ? `<div class="under"><p class="src">${esc(o.src || "")}</p>${S.undo && !o.fixed ? `<button class="flag" id="undo">Undo</button>` : ""}${o.src ? flagButton(o.flag.id) : ""}</div>` : ""}<button class="big" id="next">NEXT</button>`;
+  if ($("#undo")) $("#undo").onclick = e => { e.stopPropagation(); undo(); };
   if (o.src) wireFlag(o.flag.id, o.flag.info);
   tapOn(nextTurn);
 }
@@ -321,22 +387,27 @@ const SCREEN = {
     tapOn(nextTurn);
   },
 
+  meet() {
+    app.innerHTML = `<div class="mid left"><p class="tag">NEW</p><h1 class="q">Now check the pilot too.</h1><p class="lead">Renters walk in with their own paperwork. The airplane can be perfect and the pilot still not legal.</p></div><button class="big" id="next">OPEN THE DOOR</button>`;
+    tapOn(nextTurn);
+  },
+
   /* ---------- a trip: fly it, fix something, or turn it down ---------- */
   job(t) {
-    const B = S.biz, p = B.planes[t.plane];
+    const p = subject(t);
     if (t.phase === "result") return jobResult(t);
     if (t.phase === "fix") {
       const q = PAPER[t.sel], x = look(q, p, t.trip);
       app.innerHTML = `<div class="mid left"><p class="tag">${esc(p.tail)}</p><h1 class="q">${esc(q.label)}</h1><p class="lead">${esc(x.text)}</p></div>
-        <button class="big" id="do">${esc(q.fix.say).toUpperCase()} ${$$$(-q.fix.cost)}</button><button class="big plainbig" id="undo">GO BACK</button>`;
+        <button class="big" id="do">${esc(q.fix.say).toUpperCase()} <span class="nb">${$$$(-q.fix.cost)}</span></button><button class="big plainbig" id="undo">GO BACK</button>`;
       $("#do").onclick = () => doFix(q.id);
       $("#undo").onclick = () => { t.phase = "ask"; t.sel = null; save(); render(); };
       return;
     }
     app.innerHTML = `<div class="offer"><div>${when(t.trip)}<h1 class="q">${esc(tripName(t))}</h1></div><p class="pay ${t.rush ? "rush" : ""}">${t.rush ? "<small>RUSH</small>" : ""}${$$$(t.pay)}</p></div>
-      <p class="hint ${t.msg ? (t.msg.good ? "good" : "") : "tip"}" role="status">${t.msg ? esc(t.msg.text) : esc(p.tail) + ". Tap anything to fix it."}</p>
+      <p class="hint ${t.msg ? (t.msg.good ? "good" : "") : "tip"}" role="status">${t.msg ? esc(t.msg.text) : (t.renter ? "Airplane's legal. Tap any pilot problem." : esc(p.tail) + ". Tap anything to fix it.")}</p>
       <div class="files">${t.rows.map(id => { const q = PAPER[id], x = look(q, p, t.trip); return `<button class="file ${t.fixed.includes(id) ? "done" : ""}" data-f="${id}"><b>${esc(q.label)}</b><span>${esc(x.text)}</span></button>`; }).join("")}</div>
-      <div class="row"><button class="choice nogo" id="no">TURN IT DOWN</button><button class="choice go" id="yes">FLY IT</button></div>`;
+      <div class="row"><button class="choice nogo" id="no">${t.renter ? "SAY NO" : "TURN IT DOWN"}</button><button class="choice go" id="yes">${t.renter ? "LET THEM FLY" : "FLY IT"}</button></div>`;
     $$(".file").forEach(b => b.onclick = () => { if (t.fixed.includes(b.dataset.f)) return; t.phase = "fix"; t.sel = b.dataset.f; buzz(12); save(); render(); });
     $("#yes").onclick = flyIt; $("#no").onclick = passUp;
   },
@@ -346,12 +417,14 @@ const SCREEN = {
     if (t.phase === "result") {
       const k = e.picks[t.k], good = e.picks.find(x => x.how === "best");
       return outcome({ tone: k.how === "bad" ? (t.first ? "new" : "no") : k.how === "best" ? "ok" : "meh", icon: k.how === "best" ? CHECK : k.how === "bad" && t.first ? "" : WARN,
-        head: k.how === "best" ? "Smart call" : k.how === "costly" ? "Legal, but pricey" : t.first ? "Not legal. This one's free." : "Not legal", why: k.then, src: e.src,
+        head: k.how === "best" ? "Smart call" : k.how === "costly" ? "Legal, but pricey" : k.risky ? "Legal, but risky" : t.first ? "Not legal. This one's free." : "Not legal", why: k.then, src: e.src,
         flag: { id: e.id, info: { q: e.q, a: good.say + ". " + good.then, src: e.src, fact: e.fact } } });
     }
     app.innerHTML = `<div class="mid left"><h1 class="q">${esc(e.q)}</h1></div><div class="picks">${t.order.map(i => `<button class="big pick" data-k="${i}">${esc(e.picks[i].say)}</button>`).join("")}</div>`;
     $$(".pick").forEach(b => b.onclick = () => {
-      t.k = +b.dataset.k; const k = e.picks[t.k]; t.first = !rec(e.fact).seen;
+      mark(); t.k = +b.dataset.k; const k = e.picks[t.k], top = e.picks.find(x => x.how === "best");
+      logIt({ q: e.q, you: k.say, right: k.how === "best", a: top.say + ". " + top.then, src: e.src, flag: { id: e.id, info: { q: e.q, a: top.say + ". " + top.then, src: e.src, fact: e.fact } } });
+       t.first = !rec(e.fact).seen;
       record(e.fact, k.how === "best" ? "ok" : k.how === "costly" ? "kinda" : "miss");
       money(k.how === "bad" && t.first ? 0 : Math.round(k.cash * (1 + .15 * S.biz.goal) / 10) * 10);
       buzz(k.how === "best" ? [35, 40, 35] : [90, 70, 90]); result({});
@@ -365,7 +438,7 @@ const SCREEN = {
       $("#open").onclick = () => { money(-Math.round(t.l.fine * 1.6 / 10) * 10); buzz([120, 60, 120, 60, 200]); result({}); };
       return;
     }
-    outcome({ tone: "no", icon: WARN, head: "It caught up with you", row: [q.label, t.l.text], why: q.why, note: "Trip: " + t.l.trip, src: q.src,
+    outcome({ tone: "no", icon: WARN, head: "It caught up with you", fixed: true, row: [q.label, t.l.text], why: q.why, note: "Trip: " + t.l.trip, src: q.src,
       flag: { id: "letter:" + q.id, info: { q: t.l.trip + " " + q.label + ": " + t.l.text + ". Can it go?", a: "No-go. " + q.why, src: q.src, fact: q.fact } } });
   },
 
@@ -380,7 +453,7 @@ const SCREEN = {
     }
     app.innerHTML = `<div class="mid left"><p class="tag">${B.goal < C.goals.length ? `STEP ${B.goal + 1} OF ${C.goals.length}` : "YOU CAN AFFORD IT"}</p><h1 class="q">${esc(g.name)}</h1><p class="lead">${esc(g.say)}</p></div><button class="big" id="yes">BUY IT ${$$$(-g.cost)}</button><button class="big plainbig" id="no">NOT YET</button>`;
     $("#yes").onclick = () => {
-      t.name = g.name; t.say = g.say; B.cash -= g.cost; B.goal++; t.step = B.goal;
+      S.undo = null; t.name = g.name; t.say = g.say; B.cash -= g.cost; B.goal++; t.step = B.goal;
       if (g.id === "plane") { const p = newPlane(); B.planes.push(p); t.say = p.tail + " is yours. " + g.say; }
       else {
         B.open.push(g.id);
@@ -407,6 +480,7 @@ const SCREEN = {
       <div class="row rate"><button data-r="miss">Missed</button><button class="k" data-r="kinda">Kinda</button><button class="g" data-r="ok">Got it</button></div>`;
     wireFlag(o.id, { q: o.q, a: o.a, src, fact: o.fact });
     $$("[data-r]").forEach(b => b.onclick = () => {
+      mark(); logIt({ q: o.q, you: "Said it out loud: " + b.textContent, right: b.dataset.r === "ok", a: o.a, src, flag: { id: o.id, info: { q: o.q, a: o.a, src, fact: o.fact } } });
       const how = b.dataset.r, before = rec(o.fact).right; S.used[o.id] = S.biz.n; record(o.fact, how);
       const r = S.facts[o.fact]; r.talk = today(); r.right = before;      // saying it is its own step, not a flying decision
       if (how === "ok" && before >= 3 && !r.days.includes(today())) r.days = r.days.concat(today());
@@ -420,17 +494,19 @@ function jobResult(t) {
   const r = t.r, q = r.hit ? PAPER[r.hit.paper] : r.show ? PAPER[r.show.paper] : null, no = q && paperFlag(t, q, (r.hit || r.show).text, "");
   const flag = q && Object.assign(no, { info: Object.assign(no.info, { a: r.hit ? "No-go. " + q.why : r.show.edge ? "Go. It's good through the last day of this month." : "Go. " + q.legal }) });
   const row = q && [q.label, (r.hit || r.show).text];
+  const them = !!t.renter;
   if (r.kind === "paid") return outcome(r.quick && !(r.show && r.show.edge) ? { tone: "ok quick", icon: CHECK, head: t.rush ? "Rush job done" : "Clean trip" }
-    : { tone: "ok", icon: CHECK, head: r.show.edge ? "Just in time" : "Legal. Nice.", row, why: r.show.edge ? "Calendar months run through the last day of the month." : q.legal, src: r.show.edge ? q.src + "; PHAK Ch. 9" : q.src, flag });
+    : { tone: "ok", icon: CHECK, head: r.show.edge ? "Just in time" : "Legal. Nice.", row, why: r.show.edge ? "Calendar months run through the last day of the month." : q.legal, src: r.show.edge && !them ? q.src + "; PHAK Ch. 9" : q.src, flag });
   if (r.kind === "uneasy") { outcome({ tone: "meh", head: "Paid. But something feels off." }); return; }
-  if (r.kind === "warn") return outcome({ tone: "new", head: "The FAA stops you. First one's a warning.", row, why: q.why, note: "No pay for that trip. It still needs fixing.", src: q.src, flag });
-  if (r.kind === "caught") return outcome({ tone: "no", icon: WARN, head: "Ramp check. Busted.", row, why: q.why, note: "It still needs fixing.", src: q.src, flag });
-  if (r.kind === "safe") return outcome({ tone: "meh", icon: CHECK, head: "Safe call", row, why: q.why, note: "Fix it and this airplane can earn again.", src: q.src, flag });
+  if (r.kind === "warn") return outcome({ tone: "new", head: (them ? "The FAA stops them." : "The FAA stops you.") + " First one's a warning.", row, why: q.why, note: them ? "No pay for that trip." : "No pay for that trip. It still needs fixing.", src: q.src, flag });
+  if (r.kind === "caught") return outcome({ tone: "no", icon: WARN, head: "Ramp check. Busted.", row, why: q.why, note: them ? "You handed over the keys." : "It still needs fixing.", src: q.src, flag });
+  if (r.kind === "safe") return outcome({ tone: "meh", icon: CHECK, head: "Safe call", row, why: q.why, note: them ? "Next time, tap the problem to fix it and get paid." : "Fix it and this airplane can earn again.", src: q.src, flag });
   outcome(q ? { tone: "meh", icon: WARN, head: "It was legal", row, why: q.legal, note: "Someone else took the " + $$$(t.pay) + ".", src: q.src, flag }
     : { tone: "meh", icon: WARN, head: "It was good to go", why: "Everything on the clipboard was legal.", note: "Someone else took the " + $$$(t.pay) + "." });
 }
-function board() {
-  return `<div class="board">${Object.keys(FACTS).map(id => { const n = strength(id); return `<div class="cell s${n}"><span>${n ? esc(FACTS[id].name) : "?"}</span></div>`; }).join("")}</div>`;
+const AREAS = [["PA.I.A", "Pilot qualifications"], ["PA.I.B", "Airworthiness"]];
+function board(area) {
+  return `<div class="board">${Object.keys(FACTS).filter(id => FACTS[id].acs.startsWith(area)).map(id => { const n = strength(id); return `<div class="cell s${n}"><span>${n ? esc(FACTS[id].name) : "?"}</span></div>`; }).join("")}</div>`;
 }
 
 /* ============================================================
@@ -440,7 +516,7 @@ const flagged = () => S.flags.filter(x => x.q);
 const flagText = () => "Airworthy: questions for my instructor\n\n" + flagged().map((x, i) => `${i + 1}. ${x.q}\nAnswer: ${x.a}\nSource: ${x.src}  (${x.acs})\nFlagged ${x.on}`).join("\n\n");
 function more() {
   const list = flagged();
-  app.innerHTML = `<h1>What I know</h1>${board()}<p>White: learning. Yellow: three good calls. Light green: said out loud. Dark green: out loud on two days.</p>
+  app.innerHTML = `<h1>What I know</h1>${AREAS.map(([a, n]) => `<h2>${n}</h2>${board(a)}`).join("")}<p>White: learning. Yellow: three good calls. Light green: said out loud. Dark green: out loud on two days.</p>
     <h2>Flagged for my instructor</h2>
     ${list.length ? `<button class="plain" id="share">Share this list</button>` + list.map(x => { const w = FACTS[x.fact] && FACTS[x.fact].watch; return `<div class="fitem"><b>${esc(x.q)}</b>${esc(x.a)}<div class="src">${esc(x.src)} · ${esc(x.acs)}${w ? "<br>" + esc(w) : ""}</div><button class="flag" data-un="${esc(x.id)}">Remove flag</button></div>`; }).join("")
       : "<p>Nothing flagged yet. Tap “Flag this” on any result and it shows up here.</p>"}
@@ -473,10 +549,37 @@ function more() {
   };
 }
 
+/* ============================================================
+   LOOK BACK, AND START OVER
+   ============================================================ */
+function back() {
+  const i = Math.min(S.at, S.log.length - 1), e = S.log[i];
+  if (!e) { S.screen = "play"; return render(); }
+  const go = to => { S.at = to; save(); render(); }, MARK = { ok: "Fine", legal: "Legal", bad: "Problem" };
+  app.innerHTML = `<div class="past" tabindex="0"><p class="tag">${i === 0 ? "YOUR LAST ONE" : i + 1 + " AGO"}</p>${e.when ? whenTag(e.when) : ""}<h1 class="q">${esc(e.q)}</h1>
+    ${(e.rows || []).map(r => `<div class="was ${r[2]}"><div><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div><em>${MARK[r[2]]}</em></div>`).join("")}
+    <p class="lead">You: <b>${esc(e.you)}</b> ${e.right ? "✓" : "✗"}</p><p class="why">${esc(e.a)}</p>${e.src ? `<p class="src">${esc(e.src)}</p>` : ""}
+    <div class="tools">${i === 0 && S.undo ? `<button class="flag" id="undo">Undo this choice</button>` : ""}${e.flag ? flagButton(e.flag.id) : ""}</div></div>
+    <div class="row"><button class="choice" id="older" ${i >= S.log.length - 1 ? "disabled" : ""}>OLDER</button><button class="choice" id="newer" ${i === 0 ? "disabled" : ""}>NEWER</button></div><button class="big" id="game">BACK TO GAME</button>`;
+  $("#older").onclick = () => go(i + 1); $("#newer").onclick = () => go(i - 1);
+  $("#game").onclick = () => { S.screen = "play"; save(); render(); };
+  if ($("#undo")) $("#undo").onclick = undo;
+  if (e.flag) wireFlag(e.flag.id, e.flag.info);
+}
+function over() {
+  const B = S.biz, old = S.old;
+  app.innerHTML = `<div class="mid left"><h1 class="q">${B ? "Start over with one old airplane?" : "Bring your old business back?"}</h1><p class="lead">${B ? `Your ${$$$(B.cash)} and ${plural(B.planes.length, "airplane")} go away. What you've learned stays.` : "Pick up right where you left it."}</p></div>
+    ${B ? `<button class="big" id="yes">START OVER</button>` : ""}${old ? `<button class="big plainbig" id="old">BRING BACK MY OLD ${$$$(old.cash)} BUSINESS</button>` : ""}<button class="big plainbig" id="no">NEVER MIND</button>`;
+  const open = b => { S.old = S.biz; S.biz = b; S.undo = null; S.screen = "home"; save(); buzz(40); render(); };
+  if ($("#yes")) $("#yes").onclick = () => open(null);
+  if ($("#old")) $("#old").onclick = () => open(old);
+  $("#no").onclick = () => { S.screen = "home"; save(); render(); };
+}
+
 /* ---------- start up ---------- */
-window.addEventListener("popstate", () => { if (S.screen !== "home") { S.screen = "home"; save(); render(); } });
+window.addEventListener("popstate", () => { if (S.screen !== "home") { S.screen = S.screen === "back" ? "play" : "home"; save(); render(); } });
 document.addEventListener("visibilitychange", () => { if (document.hidden) save(); else if (S.screen === "play") render(); });
-if (S.screen === "more") S.screen = "home";
+if (["more", "over"].includes(S.screen)) S.screen = "home";
 render();
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 if ("serviceWorker" in navigator) {
@@ -484,5 +587,5 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.addEventListener("message", e => { if (e.data === "updated" && S.screen === "home") location.reload(); });
   navigator.serviceWorker.register("sw.js").then(r => { if (r.active && navigator.onLine) r.active.postMessage("refresh"); }).catch(() => {});
 }
-window.__test = { state: () => S, render, nextTurn, look, strength, newBiz, PAPER, EVENT, ORAL, FACTS };   // used only by tests/play.js
+window.__test = { state: () => S, render, nextTurn, look, strength, newBiz, PAPER, EVENT, ORAL, FACTS, subject, papersFor: t => t.renter ? renterPapers(t.renter, t.trip) : active() };   // used only by tests/play.js
 })();
