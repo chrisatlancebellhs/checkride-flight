@@ -504,7 +504,116 @@ window.CONTENT = {
     { id: "wave", name: "Mountain waves", acs: "PA.I.C.K3b", learn: "Strong wind over mountains can hide severe turbulence downwind.",
       more: "When strong wind hits a mountain and the air is stable, it makes waves on the far side, like water over a rock. Under those waves you can get a rotor, with severe to extreme turbulence. A rotor cloud can look like a harmless puffy cloud.", src: "Aviation Weather Handbook 16.2",
       oral: [
-        { id: "wave-oral1", q: "What's the danger of strong wind across a mountain ridge?", a: "Mountain waves, and rotors on the downwind side. Rotors can hold severe to extreme turbulence." } ] }
+        { id: "wave-oral1", q: "What's the danger of strong wind across a mountain ridge?", a: "Mountain waves, and rotors on the downwind side. Rotors can hold severe to extreme turbulence." } ] },
+    { id: "vfrfuel", name: "VFR fuel reserve", acs: "PA.I.D.K3c", weak: true, learn: "VFR fuel reserve: 30 minutes by day, 45 minutes at night.",
+      more: "Plan enough fuel to reach your first landing, then keep flying for 30 minutes by day or 45 at night. Count wind and forecast weather, and use normal cruising speed. This is the legal minimum to begin the flight. Many pilots plan for more, and you can too.", src: "14 CFR 91.151(a)",
+      oral: [
+        { id: "vfrfuel-oral1", q: "What fuel must you have for a VFR flight?", a: "Enough to reach the first intended landing, considering wind and forecast weather. Then 30 more minutes by day, or 45 at night, at normal cruising speed." },
+        { id: "vfrfuel-oral2", q: "You plan to land after dark. How much reserve do you need?", a: "At night the rule is 45 minutes past the first point of intended landing, at normal cruising speed. By day it's 30." } ] },
+    { id: "gallons", name: "Fuel math", acs: "PA.I.D.K3c", learn: "Fuel needed: hours times gallons per hour. Then add the reserve.",
+      more: "Two steps. First, how long: distance divided by groundspeed. Then hours times gallons per hour. The gallons-per-hour number comes from your airplane's own handbook. Work it backwards too: usable gallons divided by gallons per hour tells you how long you can fly. The numbers in these questions are made up, not your airplane's.", src: "PHAK Ch. 16",
+      oral: [
+        { id: "gallons-oral1", q: "The examiner says you have 30 usable gallons and burn 10 an hour. How long can you fly?", a: "30 divided by 10 is 3 hours. Take off the reserve: 2 hours 30 minutes by day, 2 hours 15 minutes at night." } ] },
+    { id: "speed", name: "Time and distance", acs: "PA.I.D.K3a", learn: "Time equals distance divided by groundspeed.",
+      more: "One formula does it all. Time is distance divided by groundspeed. Distance is groundspeed times time. Groundspeed is distance divided by time, which is how you check yourself between two checkpoints. Use nautical miles with knots. For the leftover part of an hour, multiply by 60 to get minutes.", src: "PHAK Ch. 16",
+      oral: [
+        { id: "speed-oral1", q: "How do you work out how long a leg will take?", a: "Distance divided by groundspeed. 210 nautical miles at 140 knots is 1.5 hours, or 1 hour 30 minutes." } ] },
+    { id: "gs", name: "Groundspeed", acs: "PA.I.D.K3a", learn: "Groundspeed is true airspeed plus or minus the wind.",
+      more: "True airspeed is how fast you move through the air. Groundspeed is how fast you move over the ground. With no wind, they're the same. A tailwind adds and a headwind takes away. Groundspeed decides how long the trip takes, so a headwind also means more fuel.", src: "PHAK Ch. 16",
+      oral: [
+        { id: "gs-oral1", q: "What's the difference between true airspeed and groundspeed?", a: "True airspeed is your speed through the air. Groundspeed is your speed over the ground, after wind. With no wind they're equal." } ] },
+    { id: "headings", name: "True to compass", acs: "PA.I.D.K3a", learn: "True course, then wind, then variation, then deviation.",
+      more: "Start with the line on the chart: true course. Correct for wind and you have true heading. Correct for variation and you have magnetic heading. Correct for deviation and you have compass heading, the one you fly. A memory trick: TV Makes Dull Company, for true, variation, magnetic, deviation, compass.", src: "PHAK Ch. 16",
+      oral: [
+        { id: "headings-oral1", q: "Take me from the line on your chart to the heading you'll fly.", a: "Measure true course. Correct for wind to get true heading. Correct for variation to get magnetic heading. Correct for deviation to get compass heading." } ] },
+    { id: "vardev", name: "Variation and deviation", acs: "PA.I.D.K3a", learn: "Variation is the Earth's error. Deviation is your airplane's error.",
+      more: "Variation is the angle between true north and magnetic north. It depends on where you are, and the magenta isogonic lines on the chart show it. East is least, so subtract. West is best, so add. Deviation comes from magnetic things in your own airplane. The small card near the compass shows it.", src: "PHAK Ch. 16",
+      oral: [
+        { id: "vardev-oral1", q: "What's the difference between variation and deviation?", a: "Variation is the angle between true and magnetic north, and it's on the chart. Deviation is compass error from your own airplane, and it's on the compass card." } ] },
+    { id: "eta", name: "Arrival time in Zulu", acs: "PA.I.D.K3b", learn: "Arrival time: takeoff time plus flight time, then change to Zulu.",
+      more: "Add the flight time first, then change to Zulu. In Texas add 6 hours in winter and 5 during daylight time. Leave at 1 PM in January for a 1:30 flight: you land at 2:30 PM, or 2030Z. Check that number against the forecast where you land.", src: "AIM 4-2-12",
+      oral: [
+        { id: "eta-oral1", q: "It's January. You leave at 1 PM Central for a 1:30 flight. When do you land, in Zulu?", a: "2:30 PM Central Standard Time. Add 6 hours: 2030 Zulu." } ] },
+    { id: "cruise", name: "VFR cruising altitudes", acs: "PA.I.D.K2", learn: "Eastbound: odd thousands plus 500. Westbound: even thousands plus 500.",
+      more: "It keeps opposite traffic apart. Magnetic course 0 through 179: odd thousands plus 500, like 3,500 or 5,500. Course 180 through 359: even plus 500, like 4,500 or 6,500. It applies in level cruise more than 3,000 feet above the ground. Notice it's magnetic course, not heading.", src: "14 CFR 91.159(a)",
+      oral: [
+        { id: "cruise-oral1", q: "You're flying VFR on a magnetic course of 270. What altitudes can you cruise at?", a: "Even thousands plus 500, like 4,500 or 6,500. The rule applies more than 3,000 feet above the surface." },
+        { id: "cruise-oral2", q: "When does the VFR cruising altitude rule apply?", a: "In level cruise more than 3,000 feet above the surface. It uses magnetic course: 0 to 179 is odd plus 500, 180 to 359 is even plus 500." } ] },
+    { id: "minalt", name: "Minimum safe altitudes", acs: "PA.I.D.K2", learn: "Over a city: 1,000 feet above the highest obstacle within 2,000 feet.",
+      more: "Three layers. Anywhere: high enough that, if the engine quits, you can land without endangering people or property below. Over a city, town or crowd: 1,000 feet above the highest obstacle within 2,000 feet of you. Elsewhere: 500 feet above the ground. Over water or empty country: 500 feet from any person, vessel, vehicle or structure. Takeoff and landing are excepted.", src: "14 CFR 91.119(a), (b), (c)",
+      oral: [
+        { id: "minalt-oral1", q: "What are the minimum safe altitudes?", a: "Anywhere: high enough for a safe emergency landing. Congested areas: 1,000 feet above the highest obstacle within 2,000 feet. Elsewhere: 500 feet above the surface." },
+        { id: "minalt-oral2", q: "How low can you fly over open water or empty country?", a: "No closer than 500 feet to any person, vessel, vehicle or structure. And always high enough to land safely if the engine quits." } ] },
+    { id: "pilotage", name: "Finding your way", acs: "PA.I.D.K1", learn: "Pilotage is by landmarks. Dead reckoning is by math.",
+      more: "Pilotage means looking outside and matching landmarks to the chart. Dead reckoning means figuring heading and time from airspeed, distance and wind. Use them together: the math tells you when to look, and the landmark tells you if the math was right. Pick big checkpoints that something else confirms, like a lake beside a highway.", src: "PHAK Ch. 16",
+      oral: [
+        { id: "pilotage-oral1", q: "What's the difference between pilotage and dead reckoning?", a: "Pilotage is navigating by landmarks. Dead reckoning uses time, airspeed, distance and direction, corrected for wind. Pilots usually use both together." } ] },
+    { id: "fplan", name: "VFR flight plans", acs: "PA.I.D.K4", learn: "A VFR flight plan isn't normally required, but strongly recommended.",
+      more: "It doesn't get you traffic advisories. It's there so someone comes looking if you don't arrive. Once it's active, you get VFR search and rescue services. Inside the continental United States it's normally your choice. Flying to another country, you must file and activate one.", src: "AIM 5-1-5",
+      oral: [
+        { id: "fplan-oral1", q: "Do you need a flight plan to go VFR to Dallas? Would you file one?", a: "It's not normally required within the continental U.S. I'd file one anyway, because activating it gets me VFR search and rescue services." } ] },
+    { id: "planparts", name: "What's in a flight plan", acs: "PA.I.D.K4", learn: "A VFR flight plan tells who, what, where, when, fuel and people.",
+      more: "Think about what a searcher would want. Which airplane, and what type? Who's flying, and how many aboard? Where and when did it leave, by what route, altitude and airspeed? Where will it land first, and how long will that take? How much fuel? Fuel goes in as hours, not gallons.", src: "14 CFR 91.153(a)",
+      oral: [
+        { id: "planparts-oral1", q: "What goes in a VFR flight plan?", a: "Aircraft number and type, pilot's name and address, departure point and time, route, altitude, true airspeed, first landing, time en route, fuel in hours, and people aboard." } ] },
+    { id: "planopen", name: "Opening a flight plan", acs: "PA.I.D.K5", weak: true, learn: "Filing isn't enough. You activate it with Flight Service.",
+      more: "Three steps, all yours: file it, activate it, close it. Activate it with Flight Service by radio or electronically. The control tower won't do it for you. You can also give an assumed departure time, so it opens by itself. If you then leave late, you must update it.", src: "AIM 5-1-5",
+      oral: [
+        { id: "planopen-oral1", q: "You filed a VFR flight plan. How does it become active?", a: "I activate it with Flight Service, by radio or electronically, or use an assumed departure time. Control towers don't automatically activate it." } ] },
+    { id: "planclose", name: "Closing a flight plan", acs: "PA.I.D.K5", weak: true, learn: "Not closed within 30 minutes after your ETA? They start searching.",
+      more: "Closing it is your job. Use the nearest Flight Service Station. If you can't reach one, any ATC facility can pass it along. The tower won't close it for you, because it doesn't know you have one. Running late? Call and give a new arrival time before the half hour runs out.", src: "AIM 5-1-14",
+      oral: [
+        { id: "planclose-oral1", q: "You land at a tower airport. Is your VFR flight plan closed?", a: "No. Towers don't automatically close it. I close it with Flight Service. If it isn't closed within 30 minutes after my ETA, search and rescue starts." } ] },
+    { id: "icept", name: "If you're intercepted", acs: "PA.I.D.K6", learn: "Intercepted? Follow instructions, call on 121.5, squawk 7700.",
+      more: "Three things, right away. Do what the intercepting aircraft shows or tells you. Call on 121.5 and say who you are, where you are and what kind of flight this is. Set your transponder to 7700, unless ATC tells you something else. Keep complying until you're positively released.", src: "AIM 5-6-13",
+      oral: [
+        { id: "icept-oral1", q: "A fighter pulls up beside you. What do you do?", a: "Follow its instructions right away. Call on 121.5 with my identity, position and nature of flight. Squawk 7700 unless ATC says otherwise. Comply until released." } ] },
+    { id: "isignal", name: "Intercept signals", acs: "PA.I.D.K6", learn: "Rocking wings means: you've been intercepted, follow me.",
+      more: "Three signals cover most of it. It rocks its wings, then turns slowly, normally left: follow me. You rock your wings back and follow. It breaks away sharply in a climbing turn: you may go. It circles an airport with its landing gear down: land here. At night, lights are added.", src: "AIM 5-6-14",
+      oral: [
+        { id: "isignal-oral1", q: "The intercepting aircraft rocks its wings. What does it mean, and what do you do?", a: "It means I've been intercepted, follow me. I rock my wings to show I understand, and follow." } ] },
+    { id: "rarea", name: "Prohibited and restricted areas", acs: "PA.I.D.K1", learn: "Prohibited: keep out. Restricted: not while active, without permission.",
+      more: "Prohibited areas are for security and national welfare. Restricted areas hide dangers you often can't see, like artillery, aerial gunnery or missiles. You need permission from the using or controlling agency for either one. A restricted area that isn't active may be open, so check with ATC or Flight Service. Permanent ones are on your chart.", src: "14 CFR 91.133(a); AIM 3-4-3",
+      oral: [
+        { id: "rarea-oral1", q: "What's the difference between a prohibited and a restricted area?", a: "Both need permission. Flight in prohibited areas is prohibited, usually for security. Restricted areas have hazards like artillery or missiles, and limit flight while they're active." } ] },
+    { id: "moa", name: "Military Operations Areas", acs: "PA.I.D.K1", learn: "VFR pilots may enter an active MOA, with extreme caution.",
+      more: "An MOA keeps military training away from IFR traffic. You don't need permission under VFR, but fast jets may be doing aerobatics in there. Check with Flight Service within 100 miles to see if it's active. Before going in, call the controlling agency for traffic advisories. Or simply go around.", src: "AIM 3-4-5",
+      oral: [
+        { id: "moa-oral1", q: "Can you fly VFR through an active MOA?", a: "Yes, without permission, but with extreme caution. I'd check its status with Flight Service and contact the controlling agency for traffic advisories first." } ] },
+    { id: "walert", name: "Warning and alert areas", acs: "PA.I.D.K1", learn: "Alert areas: lots of training. Warning areas: hazards off the coast.",
+      more: "Alert areas have lots of pilot training or unusual flying. You may go in, but everyone shares the job of not hitting each other. Warning areas start 3 nautical miles out from the coast and can hold real hazards. Think Gulf Coast. Neither one works like a prohibited area.", src: "AIM 3-4-4; AIM 3-4-6",
+      oral: [
+        { id: "walert-oral1", q: "What's an alert area? What's a warning area?", a: "An alert area may have a high volume of pilot training or unusual activity. A warning area starts 3 nautical miles offshore and may contain hazards." } ] },
+    { id: "tfr", name: "Temporary Flight Restrictions", acs: "PA.I.D.R3", learn: "TFRs come by NOTAM. Check for them before every flight.",
+      more: "They pop up for wildfires, disasters, big events, space launches and presidential visits. They're temporary, so your printed chart won't show them. The NOTAM tells you where, when and what's not allowed. Some have narrow exceptions, so read the actual words. Otherwise plan around it.", src: "14 CFR 91.137(a), (b); AIM 3-5-3",
+      oral: [
+        { id: "tfr-oral1", q: "What's a TFR, and how do you find out about one?", a: "A Temporary Flight Restriction. It keeps aircraft away from things like disasters, big events or the President. It's issued by NOTAM, so I check before every flight." } ] },
+    { id: "notam", name: "NOTAMs", acs: "PA.I.D.S2", learn: "NOTAMs tell you what's temporary: closures, outages, restrictions.",
+      more: "The chart shows what's normal. A NOTAM shows what's different today: a closed runway, lights out, a radio aid off, a new crane, a TFR. Read them for your departure, your destination, the route, and the ATC center you'll fly through. Checking is part of knowing all available information before you go.", src: "AIM 5-1-3",
+      oral: [
+        { id: "notam-oral1", q: "What are NOTAMs, and what do you look for?", a: "Time-critical information that's temporary or not on the charts yet. I look for closed runways and taxiways, lighting, navigation aids, obstructions, and flight restrictions." } ] },
+    { id: "charts", name: "Sectional charts", acs: "PA.I.D.S2", learn: "A sectional chart is replaced every 56 days.",
+      more: "The sectional is the VFR pilot's map: ground features, airports, airspace, radio aids and obstructions. One inch is about 7 nautical miles. The terminal area chart shows more detail around Class B airspace. Both change every 56 days, so check the dates before you use one.", src: "AIM 9-1-5",
+      oral: [
+        { id: "charts-oral1", q: "How do you know your sectional chart is good?", a: "I check its dates. Sectionals are revised every 56 days. Then I check NOTAMs for anything newer." } ] },
+    { id: "chsupp", name: "Chart Supplement", acs: "PA.I.D.S2", learn: "The Chart Supplement has the airport details a chart can't show.",
+      more: "It's the book of airport facts: hours of operation, types of fuel, runway widths, lighting codes, frequencies and diagrams. Look up every airport you plan to use, plus one or two you might divert to. It's reissued every 56 days, like the sectional.", src: "AIM 9-1-5",
+      oral: [
+        { id: "chsupp-oral1", q: "Where would you find if an airport sells your fuel, and its hours?", a: "In the Chart Supplement. It has airport hours, fuel types, runway widths, lighting codes and more. It's issued every 56 days." } ] },
+    { id: "follow", name: "Flight following", acs: "PA.I.D.R5", weak: true, learn: "Flight following helps you see traffic. Avoiding it is still your job.",
+      more: "You ask ATC for traffic advisories, and a controller calls out other airplanes on radar. It depends on their workload, so they can say no or stop. They won't turn you away from traffic unless you ask. Tell them before you change altitude. When it ends, squawk 1200.", src: "AIM 4-1-15",
+      oral: [
+        { id: "follow-oral1", q: "What does flight following do for you, and what doesn't it do?", a: "ATC points out traffic seen on radar, if workload allows. It doesn't replace looking outside. I still have to see and avoid other aircraft." },
+        { id: "follow-oral2", q: "When can a controller turn down flight following?", a: "Any time. It depends on workload, radar limits and frequency congestion. It's completely the controller's decision." } ] },
+    { id: "efb", name: "Electronic flight bag", acs: "PA.I.D.K1a", learn: "A tablet can replace paper charts if its data is current.",
+      more: "For your own private flying, no special FAA approval is needed. The tablet must show the same information as the paper it replaces. You check that the data is current. It can't stand in for equipment the airplane is required to have, and it can't interfere with that equipment. Know what you'd do if it quit.", src: "AC 91-78A 9.1",
+      oral: [
+        { id: "efb-oral1", q: "You use a tablet for charts. What does the FAA expect?", a: "It must show the same information as the paper, be current and valid, not replace required equipment, and not interfere with the airplane's systems. I verify that." } ] },
+    { id: "pave", name: "PAVE", acs: "PA.I.D.R4", learn: "PAVE: Pilot, Aircraft, enVironment, External pressures.",
+      more: "Four buckets for finding risk before you go. Pilot: am I rested, healthy and current? Aircraft: is it ready, with enough fuel and performance? Environment: weather, terrain, airports, airspace, darkness. External pressures: who's waiting, and why must it be today? The last one makes good pilots ignore the other three.", src: "FAA-H-8083-2A Ch. 3",
+      oral: [
+        { id: "pave-oral1", q: "How do you look for risk in this trip?", a: "PAVE. Pilot, Aircraft, enVironment and External pressures. I look for hazards in each one and decide what to do about them." },
+        { id: "pave-oral2", q: "Your family is waiting at the destination. How is that a risk?", a: "It's an external pressure. It can push me to ignore problems with the pilot, aircraft or weather. I'd tell them early that plans may change." } ] }
   ],
 
   /* ============================================================
@@ -1166,7 +1275,288 @@ window.CONTENT = {
       q: "Strong wind across a mountain ridge. Where's the worst turbulence?",
       picks: [
         { say: "Downwind, near or below the ridge", how: "best", cash: 120, then: "Rotors form there, with severe to extreme turbulence." },
-        { say: "Upwind side", how: "bad", cash: -100, then: "The danger is downwind, where rotors form." } ] }
+        { say: "Upwind side", how: "bad", cash: -100, then: "The danger is downwind, where rotors form." } ] },
+    { id: "xc-vfrfuel1", fact: "vfrfuel", src: "14 CFR 91.151(a)", quiz: true,
+      q: "Night VFR trip, 2 hours long. What's the least fuel you need?",
+      picks: [
+        { say: "2 hours 45 minutes", how: "best", cash: 120, then: "Night adds 45 minutes after your first landing." },
+        { say: "2 hours 30 minutes", how: "bad", cash: -100, then: "That's the day rule. Night needs 45 minutes." } ] },
+    { id: "xc-vfrfuel2", fact: "vfrfuel", src: "14 CFR 91.151(a)", quiz: true,
+      q: "Day VFR trip, 1:40 long. You have 2:00 of fuel. Legal?",
+      picks: [
+        { say: "No", how: "best", cash: 120, then: "That's 20 minutes to spare. Day VFR needs 30." },
+        { say: "Yes", how: "bad", cash: -100, then: "Only 20 minutes to spare. Day VFR needs 30." } ] },
+    { id: "xc-vfrfuel3", fact: "vfrfuel", src: "14 CFR 91.151(a)", quiz: true,
+      q: "The fuel reserve is figured at which speed?",
+      picks: [
+        { say: "Normal cruising speed", how: "best", cash: 120, then: "The rule says normal cruising speed, after wind and weather." },
+        { say: "Slowest possible speed", how: "bad", cash: -100, then: "The rule says normal cruising speed." } ] },
+    { id: "xc-gallons1", fact: "gallons", src: "PHAK Ch. 16", quiz: true,
+      q: "A plane burns 10 gallons an hour. How much for 2.5 hours?",
+      picks: [
+        { say: "25 gallons", how: "best", cash: 120, then: "Hours times gallons per hour. Then add the reserve." },
+        { say: "12.5 gallons", how: "bad", cash: -100, then: "Multiply: 2.5 times 10 is 25." } ] },
+    { id: "xc-gallons2", fact: "gallons", src: "PHAK Ch. 16", quiz: true,
+      q: "36 usable gallons, burning 12 an hour. How long until empty?",
+      picks: [
+        { say: "3 hours", how: "best", cash: 120, then: "Usable gallons divided by gallons per hour." },
+        { say: "2 hours", how: "bad", cash: -100, then: "Divide 36 by 12. That's 3 hours." } ] },
+    { id: "xc-gallons3", fact: "gallons", src: "PHAK Ch. 16", quiz: true,
+      q: "3 hours of fuel. The flight now takes 2:25. Legal at night?",
+      picks: [
+        { say: "No", how: "best", cash: 120, then: "That leaves 35 minutes. Night needs 45." },
+        { say: "Yes", how: "bad", cash: -100, then: "It leaves 35 minutes. Night needs 45." } ] },
+    { id: "xc-speed1", fact: "speed", src: "PHAK Ch. 16", quiz: true,
+      q: "150 nautical miles at 100 knots groundspeed. How long?",
+      picks: [
+        { say: "1 hour 30 minutes", how: "best", cash: 120, then: "150 divided by 100 is 1.5 hours." },
+        { say: "1 hour 50 minutes", how: "bad", cash: -100, then: "150 divided by 100 is 1.5. Half an hour is 30 minutes." } ] },
+    { id: "xc-speed2", fact: "speed", src: "PHAK Ch. 16", quiz: true,
+      q: "Checkpoints 20 miles apart took 10 minutes. What's your groundspeed?",
+      picks: [
+        { say: "120 knots", how: "best", cash: 120, then: "20 miles in a sixth of an hour is 120 knots." },
+        { say: "200 knots", how: "bad", cash: -100, then: "Ten minutes is a sixth of an hour. 20 times 6 is 120." } ] },
+    { id: "xc-gs1", fact: "gs", src: "PHAK Ch. 16", quiz: true,
+      q: "True airspeed 120, straight headwind 20. What's your groundspeed?",
+      picks: [
+        { say: "100 knots", how: "best", cash: 120, then: "A headwind takes away. The trip gets longer." },
+        { say: "140 knots", how: "bad", cash: -100, then: "That would be a tailwind. A headwind subtracts." } ] },
+    { id: "xc-gs2", fact: "gs", src: "PHAK Ch. 16", quiz: true,
+      q: "The headwind is stronger than forecast. What does that do to fuel?",
+      picks: [
+        { say: "You'll burn more on this trip", how: "best", cash: 120, then: "Lower groundspeed means more time, so more fuel." },
+        { say: "Nothing changes", how: "bad", cash: -100, then: "Lower groundspeed means more time. More time burns more fuel." } ] },
+    { id: "xc-headings1", fact: "headings", src: "PHAK Ch. 16", quiz: true,
+      q: "You have true heading. What do you apply to get magnetic heading?",
+      picks: [
+        { say: "Variation", how: "best", cash: 120, then: "True, then variation, then magnetic." },
+        { say: "Deviation", how: "bad", cash: -100, then: "Deviation comes last, to get compass heading." } ] },
+    { id: "xc-headings2", fact: "headings", src: "PHAK Ch. 16", quiz: true,
+      q: "You drew a line on the sectional. Which course did you measure?",
+      picks: [
+        { say: "True course", how: "best", cash: 120, then: "Charts are measured from true north." },
+        { say: "Magnetic course", how: "bad", cash: -100, then: "Lines on a chart are measured from true north." } ] },
+    { id: "xc-vardev1", fact: "vardev", src: "PHAK Ch. 16", quiz: true,
+      q: "True course 090, variation 5 degrees east. What's the magnetic course?",
+      picks: [
+        { say: "085", how: "best", cash: 120, then: "East is least: subtract." },
+        { say: "095", how: "bad", cash: -100, then: "East is least. Subtract, don't add." } ] },
+    { id: "xc-vardev2", fact: "vardev", src: "PHAK Ch. 16", quiz: true,
+      q: "Where do you find your compass deviation?",
+      picks: [
+        { say: "On the card near the compass", how: "best", cash: 120, then: "Every airplane is a little different, so each has a card." },
+        { say: "On the sectional chart", how: "bad", cash: -100, then: "The chart shows variation. Deviation is on the compass card." } ] },
+    { id: "xc-eta1", fact: "eta", src: "AIM 4-2-12", quiz: true,
+      q: "Leave at 1 PM in January. Fly 1:30. Your arrival in Zulu?",
+      picks: [
+        { say: "2030Z", how: "best", cash: 120, then: "2:30 PM is 1430. Add 6 hours in winter." },
+        { say: "1930Z", how: "bad", cash: -100, then: "2:30 PM is 1430. Winter adds 6 hours, not 5." } ] },
+    { id: "xc-eta2", fact: "eta", src: "AIM 4-2-12", quiz: true,
+      q: "Same trip in July, on daylight time. Land at 2:30 PM. Zulu?",
+      picks: [
+        { say: "1930Z", how: "best", cash: 120, then: "Daylight time in Texas: add 5 hours." },
+        { say: "2030Z", how: "bad", cash: -100, then: "That's winter. In daylight time, add 5." } ] },
+    { id: "xc-cruise1", fact: "cruise", src: "14 CFR 91.159(a)", quiz: true,
+      q: "Magnetic course 080. Which cruising altitude is right?",
+      picks: [
+        { say: "5,500", how: "best", cash: 120, then: "East is odd thousands, plus 500." },
+        { say: "4,500", how: "bad", cash: -100, then: "That's even, for westbound. East is odd plus 500." },
+        { say: "5,000", how: "bad", cash: -100, then: "VFR adds 500 feet. East is odd plus 500." } ] },
+    { id: "xc-cruise2", fact: "cruise", src: "14 CFR 91.159(a)", quiz: true,
+      q: "The VFR cruising altitude rule starts how high?",
+      picks: [
+        { say: "More than 3,000 feet above the ground", how: "best", cash: 120, then: "Above the surface, not sea level." },
+        { say: "More than 3,000 feet above sea level", how: "bad", cash: -100, then: "It's above the surface, so it changes with the ground." } ] },
+    { id: "xc-cruise3", fact: "cruise", src: "14 CFR 91.159(a)", quiz: true,
+      q: "The VFR cruising altitude rule uses which direction?",
+      picks: [
+        { say: "Magnetic course", how: "best", cash: 120, then: "Course, not heading. Magnetic, not true." },
+        { say: "True heading", how: "bad", cash: -100, then: "It's course, not heading. And magnetic, not true." } ] },
+    { id: "xc-minalt1", fact: "minalt", src: "14 CFR 91.119(a), (b), (c)", quiz: true,
+      q: "A 400-foot tower stands 1,500 feet from your route over town. How high?",
+      picks: [
+        { say: "1,400 feet above the ground", how: "best", cash: 120, then: "It's within 2,000 feet, so add 1,000 to it." },
+        { say: "1,000 feet above the ground", how: "bad", cash: -100, then: "It's 1,000 above the highest obstacle within 2,000 feet." } ] },
+    { id: "xc-minalt2", fact: "minalt", src: "14 CFR 91.119(a), (b), (c)", quiz: true,
+      q: "Over farmland, not a town, what's the usual minimum altitude?",
+      picks: [
+        { say: "500 feet above the surface", how: "best", cash: 120, then: "And high enough to land safely if the engine quits." },
+        { say: "1,000 feet above the surface", how: "bad", cash: -100, then: "That's for towns, above the highest obstacle. Here it's 500." } ] },
+    { id: "xc-pilotage1", fact: "pilotage", src: "PHAK Ch. 16", quiz: true,
+      q: "You match a lake and a highway to your chart. That's called?",
+      picks: [
+        { say: "Pilotage", how: "best", cash: 120, then: "Landmarks and checkpoints." },
+        { say: "Dead reckoning", how: "bad", cash: -100, then: "That's math: time, speed, distance and heading." } ] },
+    { id: "xc-pilotage2", fact: "pilotage", src: "PHAK Ch. 16", quiz: true,
+      q: "Which makes a better checkpoint?",
+      picks: [
+        { say: "A lake beside a highway crossing", how: "best", cash: 120, then: "Prominent, and other features confirm it." },
+        { say: "One small road", how: "bad", cash: -100, then: "Pick something prominent that other features can confirm." } ] },
+    { id: "xc-fplan1", fact: "fplan", src: "AIM 5-1-5", quiz: true,
+      q: "What does an active VFR flight plan get you?",
+      picks: [
+        { say: "Search and rescue if you don't arrive", how: "best", cash: 120, then: "That's the whole point of it." },
+        { say: "Traffic advisories from ATC", how: "bad", cash: -100, then: "That's flight following. A flight plan is for search and rescue." } ] },
+    { id: "xc-fplan2", fact: "fplan", src: "AIM 5-1-5", quiz: true,
+      q: "Which VFR trip requires a filed and activated flight plan?",
+      picks: [
+        { say: "One to another country", how: "best", cash: 120, then: "Within the continental U.S. it's normally optional." },
+        { say: "One over 50 miles", how: "bad", cash: -100, then: "Distance doesn't matter. International flights require it." } ] },
+    { id: "xc-planparts1", fact: "planparts", src: "14 CFR 91.153(a)", quiz: true,
+      q: "How do you give fuel on a VFR flight plan?",
+      picks: [
+        { say: "In hours", how: "best", cash: 120, then: "Searchers need to know how long you could fly." },
+        { say: "In gallons", how: "bad", cash: -100, then: "The rule says the amount of fuel in hours." } ] },
+    { id: "xc-planparts2", fact: "planparts", src: "14 CFR 91.153(a)", quiz: true,
+      q: "Which speed goes in the flight plan?",
+      picks: [
+        { say: "True airspeed", how: "best", cash: 120, then: "True airspeed at your cruising altitude." },
+        { say: "Groundspeed", how: "bad", cash: -100, then: "The rule asks for true airspeed at your cruising altitude." } ] },
+    { id: "xc-planopen1", fact: "planopen", src: "AIM 5-1-5", quiz: true,
+      q: "You filed. The tower cleared you for takeoff. Is your flight plan open?",
+      picks: [
+        { say: "No, open it with Flight Service", how: "best", cash: 120, then: "Towers don't automatically activate VFR flight plans." },
+        { say: "Yes, the tower opened it", how: "bad", cash: -100, then: "Towers don't do that. You open it with Flight Service." } ] },
+    { id: "xc-planopen2", fact: "planopen", src: "AIM 5-1-5", quiz: true,
+      q: "Who do you talk to about opening a VFR flight plan?",
+      picks: [
+        { say: "Flight Service", how: "best", cash: 120, then: "Opening it is your job, not the tower's." },
+        { say: "Ground control", how: "bad", cash: -100, then: "Flight Service handles VFR flight plans." } ] },
+    { id: "xc-planclose1", fact: "planclose", src: "AIM 5-1-14", quiz: true,
+      q: "You landed and forgot to close your flight plan. What happens?",
+      picks: [
+        { say: "Search and rescue starts", how: "best", cash: 120, then: "It starts if you haven't closed within 30 minutes after ETA." },
+        { say: "It closes itself", how: "bad", cash: -100, then: "It doesn't. After 30 minutes past ETA, a search starts." } ] },
+    { id: "xc-planclose2", fact: "planclose", src: "AIM 5-1-14", quiz: true,
+      q: "You land at a tower airport. Who closes your VFR flight plan?",
+      picks: [
+        { say: "You do", how: "best", cash: 120, then: "The tower doesn't even know you have one." },
+        { say: "The tower", how: "bad", cash: -100, then: "Towers don't close them automatically. Call Flight Service." } ] },
+    { id: "xc-icept1", fact: "icept", src: "AIM 5-6-13", quiz: true,
+      q: "You're intercepted. Nobody is on your frequency. Where do you call?",
+      picks: [
+        { say: "121.5", how: "best", cash: 120, then: "Give your identity, position and nature of the flight." },
+        { say: "122.8", how: "bad", cash: -100, then: "The guard frequency is 121.5." } ] },
+    { id: "xc-icept2", fact: "icept", src: "AIM 5-6-13", quiz: true,
+      q: "You're intercepted. ATC hasn't given you a code. What do you squawk?",
+      picks: [
+        { say: "7700", how: "best", cash: 120, then: "7700, unless ATC tells you otherwise." },
+        { say: "1200", how: "bad", cash: -100, then: "Intercepted aircraft squawk 7700 unless ATC says otherwise." } ] },
+    { id: "xc-isignal1", fact: "isignal", src: "AIM 5-6-14", quiz: true,
+      q: "The intercepting jet rocks its wings, then turns left. You should?",
+      picks: [
+        { say: "Rock your wings and follow", how: "best", cash: 120, then: "It means you've been intercepted, follow me." },
+        { say: "Turn right, away from it", how: "bad", cash: -100, then: "Rocking wings means follow me. Rock yours and follow." } ] },
+    { id: "xc-isignal2", fact: "isignal", src: "AIM 5-6-14", quiz: true,
+      q: "The jet breaks away in a sharp climbing turn. What does it mean?",
+      picks: [
+        { say: "You may proceed", how: "best", cash: 120, then: "Rock your wings to show you understood." },
+        { say: "Follow me", how: "bad", cash: -100, then: "Follow me is rocking wings. A breakaway means you may go." } ] },
+    { id: "xc-rarea1", fact: "rarea", src: "14 CFR 91.133(a); AIM 3-4-3", quiz: true,
+      q: "A restricted area on your route is active. No permission. What now?",
+      picks: [
+        { say: "Go around it", how: "best", cash: 120, then: "It can hide artillery, gunnery or missiles." },
+        { say: "Fly through, watching carefully", how: "bad", cash: -100, then: "The hazards are often invisible. You need permission." } ] },
+    { id: "xc-rarea2", fact: "rarea", src: "14 CFR 91.133(a); AIM 3-4-3", quiz: true,
+      q: "Whose permission lets you into a restricted area?",
+      picks: [
+        { say: "The using or controlling agency", how: "best", cash: 120, then: "The rule names the agency, not the nearest airport." },
+        { say: "Any airport manager", how: "bad", cash: -100, then: "It has to be the using or controlling agency." } ] },
+    { id: "xc-moa1", fact: "moa", src: "AIM 3-4-5", quiz: true,
+      q: "Your VFR route crosses an active MOA. Do you need permission?",
+      picks: [
+        { say: "No, but use extreme caution", how: "best", cash: 120, then: "Call the controlling agency for traffic advisories first." },
+        { say: "Yes, a clearance", how: "bad", cash: -100, then: "VFR needs none. Restricted areas are the ones needing permission." } ] },
+    { id: "xc-moa2", fact: "moa", src: "AIM 3-4-5", quiz: true,
+      q: "Who can tell you if an MOA is active right now?",
+      picks: [
+        { say: "Flight Service, within 100 miles of it", how: "best", cash: 120, then: "Status changes often, so check close to the time." },
+        { say: "Nobody, always assume it's off", how: "bad", cash: -100, then: "Any Flight Service Station within 100 miles can tell you." } ] },
+    { id: "xc-walert1", fact: "walert", src: "AIM 3-4-4; AIM 3-4-6", quiz: true,
+      q: "Your chart shows an alert area ahead. What's in there?",
+      picks: [
+        { say: "Lots of training, so look carefully", how: "best", cash: 120, then: "You may enter. Everyone shares collision avoidance." },
+        { say: "Missiles, so stay out", how: "bad", cash: -100, then: "That's a restricted area. Alert areas are busy, not forbidden." } ] },
+    { id: "xc-walert2", fact: "walert", src: "AIM 3-4-4; AIM 3-4-6", quiz: true,
+      q: "Where would you find a warning area?",
+      picks: [
+        { say: "Off the coast", how: "best", cash: 120, then: "They start 3 nautical miles out from the coast." },
+        { say: "Over a big city", how: "bad", cash: -100, then: "They start 3 nautical miles out from the coast." } ] },
+    { id: "xc-tfr1", fact: "tfr", src: "14 CFR 91.137(a), (b); AIM 3-5-3", quiz: true,
+      q: "How would you learn about a TFR on your route?",
+      picks: [
+        { say: "By checking NOTAMs", how: "best", cash: 120, then: "They're issued by NOTAM, and they can appear quickly." },
+        { say: "By looking at a paper chart", how: "bad", cash: -100, then: "They're temporary. NOTAMs tell you." } ] },
+    { id: "xc-tfr2", fact: "tfr", src: "14 CFR 91.137(a), (b); AIM 3-5-3", quiz: true,
+      q: "A wildfire TFR sits on your route. Your trip isn't fire relief.",
+      picks: [
+        { say: "Plan around it", how: "best", cash: 120, then: "It protects the firefighting aircraft and you." },
+        { say: "Fly over quickly", how: "bad", cash: -100, then: "You can't just cross it. Plan around it." } ] },
+    { id: "xc-notam1", fact: "notam", src: "AIM 5-1-3", quiz: true,
+      q: "Your destination's only runway closed this morning. Where is that posted?",
+      picks: [
+        { say: "In a NOTAM", how: "best", cash: 120, then: "NOTAMs cover what's changed or temporary." },
+        { say: "On the sectional chart", how: "bad", cash: -100, then: "A chart can't show today's changes. NOTAMs do." } ] },
+    { id: "xc-notam2", fact: "notam", src: "AIM 5-1-3", quiz: true,
+      q: "You checked NOTAMs for both airports. What else needs checking?",
+      picks: [
+        { say: "The route, by ATC center", how: "best", cash: 120, then: "Center NOTAMs include flight restrictions and airspace." },
+        { say: "Nothing else", how: "bad", cash: -100, then: "Check center NOTAMs too. They include TFRs along the way." } ] },
+    { id: "xc-charts1", fact: "charts", src: "AIM 9-1-5", quiz: true,
+      q: "How often is a sectional chart revised?",
+      picks: [
+        { say: "Every 56 days", how: "best", cash: 120, then: "Airspace and frequencies change. Check the dates." },
+        { say: "Once a year", how: "bad", cash: -100, then: "It's every 56 days. Check the dates." } ] },
+    { id: "xc-charts2", fact: "charts", src: "AIM 9-1-5", quiz: true,
+      q: "You're landing near Houston's Class B. Which chart gives more detail?",
+      picks: [
+        { say: "The terminal area chart", how: "best", cash: 120, then: "Larger scale, made for flying near Class B and C." },
+        { say: "The sectional", how: "bad", cash: -100, then: "The terminal area chart has a larger scale." } ] },
+    { id: "xc-chsupp1", fact: "chsupp", src: "AIM 9-1-5", quiz: true,
+      q: "Where do you look up which fuel an airport sells?",
+      picks: [
+        { say: "Chart Supplement", how: "best", cash: 120, then: "It also has hours, runway widths and lighting codes." },
+        { say: "METAR", how: "bad", cash: -100, then: "That's weather. Airport details are in the Chart Supplement." } ] },
+    { id: "xc-chsupp2", fact: "chsupp", src: "AIM 9-1-5", quiz: true,
+      q: "What will the Chart Supplement tell you that a sectional can't?",
+      picks: [
+        { say: "Hours of operation and lighting codes", how: "best", cash: 120, then: "It holds data that's hard to draw on a chart." },
+        { say: "Today's weather", how: "bad", cash: -100, then: "It holds airport details, not today's weather." } ] },
+    { id: "xc-follow1", fact: "follow", src: "AIM 4-1-15", quiz: true,
+      q: "You're on flight following. Who must see and avoid other airplanes?",
+      picks: [
+        { say: "You", how: "best", cash: 120, then: "ATC helps, but the job stays yours." },
+        { say: "ATC", how: "bad", cash: -100, then: "They only help. See and avoid stays yours." } ] },
+    { id: "xc-follow2", fact: "follow", src: "AIM 4-1-15", quiz: true,
+      q: "On flight following, you want to climb 2,000 feet. What do you do?",
+      picks: [
+        { say: "Tell the controller", how: "best", cash: 120, then: "Tell them when you change your VFR cruising altitude." },
+        { say: "Just climb", how: "bad", cash: -100, then: "You may be VFR, but tell the controller first." } ] },
+    { id: "xc-follow3", fact: "follow", src: "AIM 4-1-15", quiz: true,
+      q: "ATC ends your flight following. What code do you set?",
+      picks: [
+        { say: "1200", how: "best", cash: 120, then: "That's the VFR code." },
+        { say: "7700", how: "bad", cash: -100, then: "That's for emergencies. VFR is 1200." } ] },
+    { id: "xc-efb1", fact: "efb", src: "AC 91-78A 9.1", quiz: true,
+      q: "Can your tablet replace paper charts on a private flight?",
+      picks: [
+        { say: "Yes, if the data is current", how: "best", cash: 120, then: "You check that it's current and valid." },
+        { say: "No, paper is required", how: "bad", cash: -100, then: "It can replace paper, if the information is current." } ] },
+    { id: "xc-efb2", fact: "efb", src: "AC 91-78A 9.1", quiz: true,
+      q: "Your tablet shows a moving map. Can it replace required navigation equipment?",
+      picks: [
+        { say: "No", how: "best", cash: 120, then: "It replaces paper, never required equipment." },
+        { say: "Yes", how: "bad", cash: -100, then: "It can replace paper, not equipment the rules require." } ] },
+    { id: "xc-pave1", fact: "pave", src: "FAA-H-8083-2A Ch. 3", quiz: true,
+      q: "Family is waiting for you and the weather is getting worse. Which PAVE letter?",
+      picks: [
+        { say: "E, external pressures", how: "best", cash: 120, then: "It can make you ignore the other three." },
+        { say: "P, pilot", how: "bad", cash: -100, then: "The people waiting are the pressure. That's E." } ] },
+    { id: "xc-pave2", fact: "pave", src: "FAA-H-8083-2A Ch. 3", quiz: true,
+      q: "In PAVE, where do terrain and airspace go?",
+      picks: [
+        { say: "V, environment", how: "best", cash: 120, then: "Along with weather, airports and time of day." },
+        { say: "A, aircraft", how: "bad", cash: -100, then: "Terrain and airspace are environment, the V." } ] }
   ],
 
   /* ============================================================
@@ -1188,6 +1578,19 @@ window.CONTENT = {
     { id: "w-sig", fact: "sigmet", label: "SIGMET on your route", src: "AIM 7-1-6", bad: ["Severe turbulence", "Severe icing", "Dust storm, 1 mile visibility"], good: ["None"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight", "ifr"], why: "A SIGMET warns of severe weather that isn't a thunderstorm.", fix: {say: "Wait for better weather", cost: 30} },
     { id: "w-frost", fact: "frost", cold: true, label: "Wings at preflight", src: "Aviation Weather Handbook 20.3.10", bad: ["Thin layer of frost"], good: ["Clean and dry"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight", "ifr"], why: "Frost as thin as sandpaper can cut lift 30 percent.", fix: {say: "Clear off the frost", cost: 20} },
     { id: "w-fog", fact: "spread", needs: "night", label: "METAR where you land, clear and calm", src: "Aviation Weather Handbook 18.1.1", bad: ["Temp/dewpoint 12/12", "Temp/dewpoint 09/08"], good: ["Temp/dewpoint 18/06"], on: ["night", "rnsolo", "rnight"], hide: ["day", "lesson", "rday", "rpax", "ifr"], why: "Temperature and dewpoint that close means fog is likely.", fix: {say: "Wait for better weather", cost: 30} }
+  ],
+
+  /* route: one line on a trip about the plan itself. Same shape as weather, plus
+     oops: what happens if you miss it */
+  route: [
+    { id: "r-fuel", fact: "vfrfuel", label: "Flight time and fuel aboard", src: "14 CFR 91.151(a)", bad: ["2:20 flight, 2:40 of fuel", "1:50 flight, 2:10 of fuel", "3:10 flight, 3:35 of fuel"], trap: [["2:10 flight, 2:40 of fuel", "Exactly 30 minutes to spare. That's the day VFR minimum."]], good: ["1:40 flight, 3:30 of fuel"], on: ["day", "lesson", "rday", "rpax"], hide: ["night", "rnsolo", "rnight", "ifr"], why: "Day VFR needs 30 minutes of fuel past the destination.", oops: "Landed on the last of the fuel", fix: { say: "Add fuel", cost: 40 } },
+    { id: "r-sua", fact: "rarea", label: "Airspace on your route", src: "14 CFR 91.133(a); AIM 3-4-3", bad: ["Active restricted area", "Prohibited area"], trap: [["MOA, active", "VFR may enter an active MOA. Use extreme caution."], ["Alert area", "Alert areas are busy, not forbidden. Look around."]], good: ["Nothing special"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight"], hide: ["ifr"], why: "You need permission to enter that area. You don't have it.", oops: "The FAA calls about your route", fix: { say: "Plan around it", cost: 20 } },
+    { id: "r-nfuel", fact: "vfrfuel", needs: "night", label: "Flight time and fuel aboard", src: "14 CFR 91.151(a)", bad: ["2:00 flight, 2:35 of fuel", "1:30 flight, 2:10 of fuel"], trap: [["1:45 flight, 2:30 of fuel", "Exactly 45 minutes to spare. That's the night VFR minimum."]], good: ["1:20 flight, 3:15 of fuel"], on: ["night", "rnsolo", "rnight"], hide: ["day", "lesson", "rday", "rpax", "ifr"], why: "Night VFR needs 45 minutes of fuel past the destination.", oops: "Landed on the last of the fuel", fix: { say: "Add fuel", cost: 40 } },
+    { id: "r-alt", fact: "cruise", label: "Magnetic course and altitude", src: "14 CFR 91.159(a)", bad: ["095° at 4,500 ft", "270° at 5,500 ft", "040° at 6,500 ft"], trap: [["180° at 6,500 ft", "Westbound starts at exactly 180. Even plus 500 is right."]], good: ["080° at 5,500 ft", "210° at 4,500 ft"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight"], hide: ["ifr"], why: "East is odd thousands plus 500. West is even plus 500.", oops: "Head-on traffic at your altitude", fix: { say: "Change the altitude", cost: 0 } },
+    { id: "r-tfr", fact: "tfr", label: "TFR on your route", src: "14 CFR 91.137(a), (b); AIM 3-5-3", bad: ["Chemical spill, active now"], trap: [["Ended yesterday", "That restriction is over. It doesn't affect you."]], good: ["None"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight"], hide: ["ifr"], why: "Only relief aircraft directed by the official in charge may enter.", oops: "The FAA calls about that TFR", fix: { say: "Plan around it", cost: 20 } },
+    { id: "r-plan", fact: "fplan", label: "VFR flight plan", src: "AIM 5-1-5", bad: ["Not filed"], good: ["Filed"], on: [], hide: ["ifr"], why: "", legal: "It's strongly recommended, but not normally required.", fix: { say: "File one", cost: 0 } },
+    { id: "r-notam", fact: "notam", label: "NOTAMs where you land", src: "AIM 5-1-3", bad: ["Only runway closed all day"], trap: [["One of two taxiways closed", "You can still land and taxi. Good to know first."]], good: ["None"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight", "ifr"], why: "You can't land there today. Pick another airport.", oops: "Nowhere to land, so back home", fix: { say: "Choose another airport", cost: 20 } },
+    { id: "r-ff", fact: "follow", label: "Flight following", src: "AIM 4-1-15", bad: ["Controller is too busy"], good: ["Available"], on: [], hide: ["ifr"], why: "", legal: "It's optional and depends on workload. You still look for traffic.", fix: { say: "Wait and ask again", cost: 0 } }
   ],
 
   /* ============================================================

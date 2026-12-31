@@ -13,8 +13,8 @@ if (!C || !C.papers) {
 }
 const FACTS = {}, ORAL = {}, PAPER = {}, EVENT = {}, TRIP = {};
 C.facts.forEach(f => { FACTS[f.id] = f; f.oral.forEach(o => { ORAL[o.id] = Object.assign({ fact: f.id }, o); }); });
-C.papers.concat(C.pilots, C.weather).forEach(p => PAPER[p.id] = p); C.events.forEach(e => EVENT[e.id] = e); C.trips.concat(C.rentals).forEach(t => TRIP[t.id] = t);
-const PERK = {}; C.perks.forEach(p => PERK[p.id] = p); C.weather.forEach(q => { q.wx = true; });
+C.papers.concat(C.pilots, C.weather, C.route).forEach(p => PAPER[p.id] = p); C.events.forEach(e => EVENT[e.id] = e); C.trips.concat(C.rentals).forEach(t => TRIP[t.id] = t);
+const PERK = {}; C.perks.forEach(p => PERK[p.id] = p); C.weather.concat(C.route).forEach(q => { q.wx = true; }); C.route.forEach(q => { q.route = true; });
 
 /* ---------- saved state: written to the phone after every tap ---------- */
 const fresh = () => ({ v: 1, screen: "home", facts: {}, used: {}, flags: [], biz: null, log: [], at: 0, undo: null, old: null, via: "", info: null });
@@ -120,10 +120,12 @@ const wxRows = p => Object.keys(p.wx || {}).map(k => PAPER[k]).filter(Boolean);
 /* choose the sky for a trip: at most one line of weather, and only a problem if nothing else is */
 function sky(p, trip, clean) {
   const B = S.biz; p.wx = {};
-  if (!B.sky || B.wn && Math.random() < .25) return;
+  if (!B.sky || B.wn && Math.random() < (B.route ? .1 : .25)) return;
   B.wn = (B.wn || 0) + 1;
-  if (B.wn % 2 === 0 && Object.values(S.facts).filter(r => r.back).length <= 3) { const q = C.weather.find(q => !B.wkinds.includes(q.id) && has(q.needs)); if (q) { B.wkinds.push(q.id); B.wfresh = q.id; } }
-  const can = B.wkinds.map(k => PAPER[k]).filter(q => q && has(q.needs) && !(q.hide || []).includes(trip) && (!q.cold || [11, 0, 1].includes(((B.month % 12) + 12) % 12)));
+  if (B.wn % 2 === 0 && Object.values(S.facts).filter(r => r.back).length <= 3) { const q = (B.route ? C.route.concat(C.weather) : C.weather).find(q => !B.wkinds.includes(q.id) && has(q.needs)); if (q) { B.wkinds.push(q.id); B.wfresh = q.id; } }
+  const some = B.wkinds.map(k => PAPER[k]).filter(q => q && has(q.needs) && !(q.hide || []).includes(trip) && (!q.cold || [11, 0, 1].includes(((B.month % 12) + 12) % 12)));
+  // the plan and the sky take turns
+  const plan = some.filter(q => q.route), can = plan.length && Math.random() < .6 ? plan : some;
   const q = best(can, q => want(q.fact) + (q.id === B.wfresh ? 6 : 0) - (q.id === B.lastWx ? 4 : 0))[0]; if (!q) return;
   B.lastWx = q.id; if (q.id === B.wfresh) B.wfresh = null;
   const r = Math.random(), k = clean && (B.wn === 1 || r < .42) ? "bad" : q.trap && r < .75 ? "trap" : "good", v = [].concat(pick(q[k]));
@@ -140,7 +142,7 @@ const legalWhy = (q, x) => x.legal || q.legal || "";
 const perks = () => (S.biz.perks || []).map(id => PERK[id]).filter(Boolean);
 const plus = k => perks().reduce((s, p) => s + (p.adds[k] || 0), 0), times = k => perks().reduce((s, p) => p.adds[k] === undefined ? s : s * p.adds[k], 1);
 const extra = (trip, renter) => plus("all") + plus(renter ? "rent" : "own") + (/^NIGHT/.test(TRIP[trip].when) ? plus("night") : 0);
-const fixCost = q => Math.round(q.fix.cost * (q.wx ? times("wait") : times("fix")) / 5) * 5;
+const fixCost = q => Math.round(q.fix.cost * (q.route ? 1 : q.wx ? times("wait") : times("fix")) / 5) * 5;
 /* one star per turn, never lost to a mistake */
 function star() { const B = S.biz, t = B.t; if (t.star || t.redo) return; t.star = true; B.good = (B.good || 0) + 1; if (plus("smart")) { const d = t.delta || 0; money(plus("smart")); t.delta += d; } }
 const pips = () => { const n = Math.min(C.perkEvery, S.biz.good || 0); return `<small class="pips">${"★".repeat(n)}${"☆".repeat(C.perkEvery - n)} ${n >= C.perkEvery ? "upgrade ready!" : "to an upgrade"}</small>`; };
@@ -217,10 +219,11 @@ function nextTurn() {
   if (B.n - B.talk >= 6) { const o = examiner(); if (o) { B.talk = B.n; return turn({ type: "oral", id: o.id, shown: false }); } }
   if (B.n - B.ev >= 2 && Math.random() < .62) {
     const e = best(C.events.filter(e => (S.used[e.id] === undefined || B.n - S.used[e.id] > 10 || S.used[e.id] > B.n)
-      && (B.sky || !isSky(e.fact)) && (e.fact !== "hundred" || has("lesson")) && (e.fact !== "flaps" || has("night"))), e => want(e.fact) + (rec(e.fact).seen ? 0 : S.biz.n > 25 ? 5 : 1.5) - (S.used[e.id] !== undefined ? 2 : 0))[0];
+      && (B.sky || !isSky(e.fact)) && (B.route || !isRoute(e.fact)) && (e.fact !== "hundred" || has("lesson")) && (e.fact !== "flaps" || has("night"))), e => want(e.fact) + (rec(e.fact).seen ? 0 : S.biz.n > 25 ? 5 : 1.5) - (S.used[e.id] !== undefined ? 2 : 0))[0];
     if (e) { B.ev = B.n; S.used[e.id] = B.n; return turn({ type: "event", id: e.id, order: shuffle(e.picks.map((_, i) => i)) }); }
   }
   if (B.n >= 9 && B.met && !B.sky) { B.sky = true; B.wn = 0; B.wkinds = ["w-ceil", "w-vis"]; return turn({ type: "meet", sky: true }); }
+  if (B.sky && !B.route && B.wn >= 7 && B.n >= 26) { B.route = true; B.wkinds.push("r-fuel"); B.wfresh = "r-fuel"; return turn({ type: "meet", route: true }); }
   // renters start walking in once the airplane side makes sense
   if (B.n >= 5) {
     if (!B.met) { B.met = true; B.rn = 0; B.rkinds = ["p-review", "p-med40", "p-land"]; return turn({ type: "meet" }); }
@@ -458,7 +461,8 @@ function wireFlag(id, info) {
   };
 }
 /* the shared result screen */
-const isSky = fact => FACTS[fact].acs.startsWith("PA.I.C");
+const isSky = fact => FACTS[fact].acs.startsWith("PA.I.C"), isRoute = fact => FACTS[fact].acs.startsWith("PA.I.D");
+const oops = q => q.oops || (q.id === "w-frost" ? "Barely got off the ground" : "Turned back by weather");
 const isRenter = fact => FACTS[fact].acs.startsWith("PA.I.A");
 function outcome(o) {
   if (S.biz.t.renter) o.rent = true;
@@ -493,6 +497,10 @@ const SCREEN = {
   },
 
   meet(t) {
+    if (t.route) {
+      app.innerHTML = `<div class="mid left"><p class="tag">NEW</p><h1 class="q">Now check the flight plan too.</h1><p class="lead">Fuel, altitude, airspace. If the plan won't work, tap that line to change it.</p></div><button class="big" id="next">OPEN THE MAP</button>`;
+      return tapOn(nextTurn);
+    }
     if (t.sky) {
       app.innerHTML = `<div class="mid left"><p class="tag">NEW</p><h1 class="q">Now check the sky too.</h1><p class="lead">Trips can show a weather report. If it's bad, tap it to wait it out.</p></div><button class="big" id="next">LOOK UP</button>`;
       return tapOn(nextTurn);
@@ -507,7 +515,7 @@ const SCREEN = {
     if (t.phase === "result") return jobResult(t);
     if (t.phase === "fix") {
       const q = PAPER[t.sel], x = look(q, p, t.trip);
-      app.innerHTML = `<div class="mid left"><p class="tag">${q.wx ? "WEATHER" : esc(p.tail)}</p><h1 class="q">${esc(q.label)}</h1><p class="lead">${esc(x.text)}</p>${q.months ? `<p class="today">Today is ${todayText()}</p>` : ""}</div>
+      app.innerHTML = `<div class="mid left"><p class="tag">${q.route ? "THE PLAN" : q.wx ? "WEATHER" : esc(p.tail)}</p><h1 class="q">${esc(q.label)}</h1><p class="lead">${esc(x.text)}</p>${q.months ? `<p class="today">Today is ${todayText()}</p>` : ""}</div>
         <button class="big" id="do">${esc(q.fix.say).toUpperCase()} <span class="nb">${fixCost(q) ? $$$(-fixCost(q)) : "FREE"}</span></button><button class="big plainbig" id="undo">GO BACK</button>`;
       $("#do").onclick = () => doFix(q.id);
       $("#undo").onclick = () => { t.phase = "ask"; t.sel = null; save(); render(); };
@@ -529,7 +537,7 @@ const SCREEN = {
         head: e.quiz ? (k.how === "best" ? "That's right" : t.first ? "New one. This one's free." : "Not quite") : k.how === "best" ? "Smart call" : k.how === "costly" ? "Legal, but pricey" : k.risky ? "Legal, but risky" : t.first ? "Not legal. This one's free." : "Not legal", why: k.then, note: e.quiz && k.how !== "best" ? "Answer: " + good.say + "." : "", src: e.src, rent: isRenter(e.fact),
         flag: { id: e.id, info: { q: e.q, a: good.say + ". " + good.then, src: e.src, fact: e.fact } } });
     }
-    app.innerHTML = `<div class="mid left">${isRenter(e.fact) ? `<p class="tag">A RENTER IS AT THE COUNTER</p>` : isSky(e.fact) ? `<p class="tag">WEATHER DESK</p>` : ""}<h1 class="q">${esc(e.q)}</h1></div><div class="picks">${t.order.map(i => `<button class="big pick" data-k="${i}">${esc(e.picks[i].say)}</button>`).join("")}</div>`;
+    app.innerHTML = `<div class="mid left">${isRenter(e.fact) ? `<p class="tag">A RENTER IS AT THE COUNTER</p>` : isSky(e.fact) ? `<p class="tag">WEATHER DESK</p>` : isRoute(e.fact) ? `<p class="tag">PLANNING TABLE</p>` : ""}<h1 class="q">${esc(e.q)}</h1></div><div class="picks">${t.order.map(i => `<button class="big pick" data-k="${i}">${esc(e.picks[i].say)}</button>`).join("")}</div>`;
     $$(".pick").forEach(b => b.onclick = () => {
       mark(); t.k = +b.dataset.k; const k = e.picks[t.k], top = e.picks.find(x => x.how === "best");
       logIt({ q: e.q, you: k.say, right: k.how === "best", a: top.say + ". " + top.then, src: e.src, flag: { id: e.id, info: { q: e.q, a: top.say + ". " + top.then, src: e.src, fact: e.fact } } });
@@ -608,8 +616,8 @@ function jobResult(t) {
   if (r.kind === "paid") return outcome(r.quick && !(r.show && r.show.edge) ? { tone: "ok quick", icon: CHECK, head: t.rush ? "Rush job done" : "Clean trip" }
     : { tone: "ok", icon: CHECK, head: r.show.edge ? "Just in time" : q.wx ? "Good read" : "Legal. Nice.", row, why: r.show.edge ? "Calendar months run through the last day of the month." : legalWhy(q, r.show), src: r.show.edge && !them ? q.src + "; PHAK Ch. 9" : q.src, flag });
   if (r.kind === "uneasy") { outcome({ tone: "meh", head: "Paid. But something feels off." }); return; }
-  if (q && q.wx && r.kind === "warn") return outcome({ tone: "new", head: (q.id === "w-frost" ? "Barely got off the ground." : "Turned back by weather.") + " First one's free.", row, why: q.why, note: "No pay for that trip.", src: q.src, flag });
-  if (q && q.wx && r.kind === "caught") return outcome({ tone: "no", icon: WARN, head: q.id === "w-frost" ? "Barely got off the ground" : "Turned back by weather", row, why: q.why, note: "Wasted fuel, and an unhappy customer.", src: q.src, flag });
+  if (q && q.wx && r.kind === "warn") return outcome({ tone: "new", head: oops(q) + ". First one's free.", row, why: q.why, note: "No pay for that trip.", src: q.src, flag });
+  if (q && q.wx && r.kind === "caught") return outcome({ tone: "no", icon: WARN, head: oops(q), row, why: q.why, note: q.route ? "That mistake cost you." : "Wasted fuel, and an unhappy customer.", src: q.src, flag });
   if (q && q.wx && r.kind === "safe") return outcome({ tone: "meh", icon: CHECK, head: "Safe call", row, why: q.why, note: "Next time, tap the problem to fix it and still get paid.", src: q.src, flag });
   if (r.kind === "warn") return outcome({ tone: "new", head: (them ? "The FAA stops them." : "The FAA stops you.") + " First one's a warning.", row, why: q.why, note: them ? "No pay for that trip." : "No pay for that trip. It still needs fixing.", src: q.src, flag });
   if (r.kind === "caught") return outcome({ tone: "no", icon: WARN, head: "Ramp check. Busted.", row, why: q.why, note: them ? "You handed over the keys." : "It still needs fixing.", src: q.src, flag });
@@ -617,7 +625,7 @@ function jobResult(t) {
   outcome(q ? { tone: "meh", icon: WARN, head: q.wx ? "It was fine to go" : "It was legal", row, why: legalWhy(q, r.show), note: "Someone else took the " + $$$(t.pay) + ".", src: q.src, flag }
     : { tone: "meh", icon: WARN, head: "It was good to go", why: "Everything on the clipboard was legal.", note: "Someone else took the " + $$$(t.pay) + "." });
 }
-const AREAS = [["PA.I.A", "Pilot qualifications"], ["PA.I.B", "Airworthiness"], ["PA.I.C", "Weather"]];
+const AREAS = [["PA.I.A", "Pilot qualifications"], ["PA.I.B", "Airworthiness"], ["PA.I.C", "Weather"], ["PA.I.D", "Cross-country planning"]];
 function board(area) {
   return `<div class="board">${Object.keys(FACTS).filter(id => FACTS[id].acs.startsWith(area)).map(id => { const n = strength(id); return `<div class="cell s${n}"><span>${n ? esc(FACTS[id].name) : "?"}</span></div>`; }).join("")}</div>`;
 }
