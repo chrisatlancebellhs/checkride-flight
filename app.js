@@ -13,7 +13,8 @@ if (!C || !C.papers) {
 }
 const FACTS = {}, ORAL = {}, PAPER = {}, EVENT = {}, TRIP = {};
 C.facts.forEach(f => { FACTS[f.id] = f; f.oral.forEach(o => { ORAL[o.id] = Object.assign({ fact: f.id }, o); }); });
-C.papers.concat(C.pilots).forEach(p => PAPER[p.id] = p); C.events.forEach(e => EVENT[e.id] = e); C.trips.concat(C.rentals).forEach(t => TRIP[t.id] = t);
+C.papers.concat(C.pilots, C.weather).forEach(p => PAPER[p.id] = p); C.events.forEach(e => EVENT[e.id] = e); C.trips.concat(C.rentals).forEach(t => TRIP[t.id] = t);
+const PERK = {}; C.perks.forEach(p => PERK[p.id] = p); C.weather.forEach(q => { q.wx = true; });
 
 /* ---------- saved state: written to the phone after every tap ---------- */
 const fresh = () => ({ v: 1, screen: "home", facts: {}, used: {}, flags: [], biz: null, log: [], at: 0, undo: null, old: null, via: "" });
@@ -98,6 +99,7 @@ const goalOf = () => { const g = C.goals[S.biz.goal]; return g || { id: "plane",
 
 /* what one paper on one airplane means for one trip */
 function look(q, plane, trip) {
+  if (q.wx) return lookUp(q, plane, trip);
   const v = plane.at[q.id]; let over = false, text, sub = "", edge = false, trap = false;
   if (q.months) {
     const n = S.biz.month - v; over = n > q.months.limit; edge = n === q.months.limit && !q.months.noEdge; trap = !over && !edge && n > q.months.trap;
@@ -109,6 +111,40 @@ function look(q, plane, trip) {
   const how = trap ? "legal" : !over ? "ok" : q.on.includes(trip) ? "bad" : "legal";
   return { id: q.id, how, over, edge, text, sub };
 }
+/* the weather on one trip, picked when the trip was made */
+function lookUp(q, p, trip) {
+  const w = (p.wx || {})[q.id] || ["good", q.good[0]];
+  return { id: q.id, how: w[0] === "bad" ? (q.on.includes(trip) ? "bad" : "legal") : w[0] === "trap" ? "legal" : "ok", over: false, edge: false, text: w[1], sub: "", legal: w[2] };
+}
+const wxRows = p => Object.keys(p.wx || {}).map(k => PAPER[k]).filter(Boolean);
+/* choose the sky for a trip: at most one line of weather, and only a problem if nothing else is */
+function sky(p, trip, clean) {
+  const B = S.biz; p.wx = {};
+  if (!B.sky || B.wn && Math.random() < .25) return;
+  B.wn = (B.wn || 0) + 1;
+  if (B.wn % 2 === 0 && Object.values(S.facts).filter(r => r.back).length <= 3) { const q = C.weather.find(q => !B.wkinds.includes(q.id) && has(q.needs)); if (q) { B.wkinds.push(q.id); B.wfresh = q.id; } }
+  const can = B.wkinds.map(k => PAPER[k]).filter(q => q && has(q.needs) && !(q.hide || []).includes(trip) && (!q.cold || [11, 0, 1].includes(((B.month % 12) + 12) % 12)));
+  const q = best(can, q => want(q.fact) + (q.id === B.wfresh ? 6 : 0) - (q.id === B.lastWx ? 4 : 0))[0]; if (!q) return;
+  B.lastWx = q.id; if (q.id === B.wfresh) B.wfresh = null;
+  const r = Math.random(), k = clean && (B.wn === 1 || r < .42) ? "bad" : q.trap && r < .75 ? "trap" : "good", v = [].concat(pick(q[k]));
+  p.wx[q.id] = [k, v[0].replace("{d}", String(B.day).padStart(2, "0")), v[1]];
+}
+/* the weather goes on top, and a full clipboard gives up something routine for it */
+function addSky(rows, p, trip) {
+  wxRows(p).forEach(q => { if (rows.length >= 5) { const i = rows.findIndex(id => look(PAPER[id], p, trip).how === "ok"); if (i < 0) { p.wx = {}; return; } rows.splice(i, 1); } rows.unshift(q.id); });
+  return rows;
+}
+const legalWhy = (q, x) => x.legal || q.legal || "";
+
+/* ---------- upgrades: a small one after every few good calls, yours to keep ---------- */
+const perks = () => (S.biz.perks || []).map(id => PERK[id]).filter(Boolean);
+const plus = k => perks().reduce((s, p) => s + (p.adds[k] || 0), 0), times = k => perks().reduce((s, p) => p.adds[k] === undefined ? s : s * p.adds[k], 1);
+const extra = (trip, renter) => plus("all") + plus(renter ? "rent" : "own") + (/^NIGHT/.test(TRIP[trip].when) ? plus("night") : 0);
+const fixCost = q => Math.round(q.fix.cost * (q.wx ? times("wait") : times("fix")) / 5) * 5;
+/* one star per turn, never lost to a mistake */
+function star() { const B = S.biz, t = B.t; if (t.star || t.redo) return; t.star = true; B.good = (B.good || 0) + 1; if (plus("smart")) { const d = t.delta || 0; money(plus("smart")); t.delta += d; } }
+const pips = () => { const n = Math.min(C.perkEvery, S.biz.good || 0); return `<small class="pips">${"★".repeat(n)}${"☆".repeat(C.perkEvery - n)} ${n >= C.perkEvery ? "upgrade ready!" : "to an upgrade"}</small>`; };
+
 const active = () => S.biz.kinds.map(k => PAPER[k]).filter(q => q && has(q.needs));
 /* the clipboard: every real problem is always on it */
 function clipboard(plane, trip) {
@@ -126,7 +162,8 @@ function clipboard(plane, trip) {
   return shuffle(out).map(x => x.id);
 }
 function fixPaper(plane, q) {
-  delete plane.off[q.id]; if (plane.on) delete plane.on[q.id];
+  if (plane.off) delete plane.off[q.id]; if (plane.on) delete plane.on[q.id];
+  if (q.wx) plane.wx[q.id] = ["good", q.good[0]];
   if (q.months) plane.at[q.id] = S.biz.month;
   if (q.hours) plane.at[q.id] = 0;
   if (q.percent) plane.at[q.id] = 0;
@@ -167,17 +204,23 @@ function nextTurn() {
   if (!B.told) { B.told = true; return turn({ type: "plan" }); }
   B.n++;
   if (B.letter) { const l = B.letter; B.letter = null; return turn({ type: "letter", l }); }
+  if ((B.good || 0) >= C.perkEvery) {
+    B.good -= C.perkEvery; S.undo = null;
+    const left = C.perks.filter(p => !(B.perks || []).includes(p.id) && (p.id !== "lights" || has("night")));
+    return turn({ type: "perk", two: shuffle(left).slice(0, 2).map(p => p.id) });
+  }
   if (B.cash >= g.cost && B.n >= B.later) return turn({ type: "buy" });
   // new kinds of paperwork arrive one at a time, once the open misses are under control
   if (B.n % 3 === 0 && Object.values(S.facts).filter(r => r.back).length <= 2) {
     const q = C.papers.find(q => !B.kinds.includes(q.id) && has(q.needs)); if (q) B.kinds.push(q.id);
   }
   if (B.n - B.talk >= 6) { const o = examiner(); if (o) { B.talk = B.n; return turn({ type: "oral", id: o.id, shown: false }); } }
-  if (B.n - B.ev >= 3 && Math.random() < .6) {
+  if (B.n - B.ev >= 2 && Math.random() < .62) {
     const e = best(C.events.filter(e => (S.used[e.id] === undefined || B.n - S.used[e.id] > 10 || S.used[e.id] > B.n)
-      && (e.fact !== "hundred" || has("lesson")) && (e.fact !== "flaps" || has("night"))), e => want(e.fact) + (rec(e.fact).seen ? 0 : S.biz.n > 25 ? 5 : 1.5) - (S.used[e.id] !== undefined ? 2 : 0))[0];
+      && (B.sky || !isSky(e.fact)) && (e.fact !== "hundred" || has("lesson")) && (e.fact !== "flaps" || has("night"))), e => want(e.fact) + (rec(e.fact).seen ? 0 : S.biz.n > 25 ? 5 : 1.5) - (S.used[e.id] !== undefined ? 2 : 0))[0];
     if (e) { B.ev = B.n; S.used[e.id] = B.n; return turn({ type: "event", id: e.id, order: shuffle(e.picks.map((_, i) => i)) }); }
   }
+  if (B.n >= 9 && B.met && !B.sky) { B.sky = true; B.wn = 0; B.wkinds = ["w-ceil", "w-vis"]; return turn({ type: "meet", sky: true }); }
   // renters start walking in once the airplane side makes sense
   if (B.n >= 5) {
     if (!B.met) { B.met = true; B.rn = 0; B.rkinds = ["p-review", "p-med40", "p-land"]; return turn({ type: "meet" }); }
@@ -197,10 +240,11 @@ function job() {
   const open = trips(), p = B.planes[plane];
   // lean toward the kind of trip that makes the airplane's state interesting
   const trip = B.n < 3 ? C.trips[0] : best(open, t => Math.random() * 3 + active().reduce((s, q) => { const x = look(q, p, t.id); return s + (x.how === "legal" ? .8 : x.how === "bad" ? 1 : 0); }, 0))[0];
-  if (B.n > 1) wearAndTear(p, trip.id);
-  const rows = clipboard(p, trip.id), bad = rows.some(id => look(PAPER[id], p, trip.id).how === "bad");
-  const rush = B.n > 3 && Math.random() < (bad ? .22 : .1);
-  const pay = Math.round(rnd(trip.pay) * (1 + .08 * B.goal) * (rush ? 3 : 1) / 10) * 10;
+  sky(p, trip.id, !active().some(q => look(q, p, trip.id).how === "bad"));
+  if (B.n > 1 && !wxRows(p).some(q => look(q, p, trip.id).how === "bad")) wearAndTear(p, trip.id);
+  const rows = addSky(clipboard(p, trip.id), p, trip.id), bad = rows.some(id => look(PAPER[id], p, trip.id).how === "bad");
+  const rush = B.n > 3 && Math.random() < (bad ? .22 : .1) * times("rush");
+  const pay = Math.round(rnd(trip.pay) * (1 + .08 * B.goal) * (rush ? 3 : 1) / 10) * 10 + extra(trip.id, false);
   turn({ type: "job", day: B.day, plane, trip: trip.id, city: pick(C.cities), rows, pay, rush, was: rows.filter(id => look(PAPER[id], p, trip.id).how === "bad"), fixed: [], msg: null });
 }
 
@@ -230,8 +274,9 @@ function renterJob() {
   }
   const all = live().map(q => look(q, r, trip.id)), size = Math.min(5, 3 + Math.floor(B.rn / 4)), rows = all.filter(x => x.how !== "ok");
   for (const x of best(all.filter(x => x.how === "ok"), x => (x.edge ? 9 : 0) + worth(PAPER[x.id]))) if (rows.length < size) rows.push(x);
-  const bad = rows.filter(x => x.how === "bad"), rush = B.rn > 2 && Math.random() < (bad.length ? .22 : .1);
-  turn({ type: "job", day: B.day, renter: r, plane: 0, trip: trip.id, city: pick(C.cities), rows: shuffle(rows).map(x => x.id), pay: Math.round(rnd(trip.pay) * (1 + .08 * B.goal) * (rush ? 3 : 1) / 10) * 10, rush, was: bad.map(x => x.id), fixed: [], msg: null });
+  sky(r, trip.id, !rows.some(x => x.how === "bad"));
+  const ids = addSky(shuffle(rows).map(x => x.id), r, trip.id), bad = ids.map(id => look(PAPER[id], r, trip.id)).filter(x => x.how === "bad"), rush = B.rn > 2 && Math.random() < (bad.length ? .22 : .1) * times("rush");
+  turn({ type: "job", day: B.day, renter: r, plane: 0, trip: trip.id, city: pick(C.cities), rows: ids, pay: Math.round(rnd(trip.pay) * (1 + .08 * B.goal) * (rush ? 3 : 1) / 10) * 10 + extra(trip.id, true), rush, was: bad.map(x => x.id), fixed: [], msg: null });
 }
 
 /* ---------- looking back, and taking back a choice ---------- */
@@ -248,7 +293,7 @@ function undo() {
 function logJob(t, you, right) {
   const p = subject(t), rows = t.rows.map(id => look(PAPER[id], p, t.trip)), key = rows.filter(x => x.how !== "ok"), bad = rows.filter(x => x.how === "bad"), main = PAPER[(bad[0] || key[0] || rows.find(x => x.edge) || {}).id];
   const until = (bad.length ? bad : key.length ? key : rows.filter(x => x.edge)).filter(x => x.sub && !PAPER[x.id].months.noEdge).map(x => PAPER[x.id].label + ": good through " + lastDay(p.at[x.id] + PAPER[x.id].months.limit) + ".").join(" ");
-  const a = (bad.length ? "No-go. " + bad.map(x => PAPER[x.id].why).join(" ") : "Go. " + (key.length ? key.map(x => PAPER[x.id].legal).join(" ") : "Everything was legal.")) + (until ? " " + until : "");
+  const a = (bad.length ? "No-go. " + bad.map(x => PAPER[x.id].why).join(" ") : "Go. " + (key.length ? key.map(x => legalWhy(PAPER[x.id], x)).join(" ") : "Everything was legal.")) + (until ? " " + until : "");
   logIt({ when: TRIP[t.trip].when, today: todayText(), q: tripName(t), rows: rows.map(x => [PAPER[x.id].label, x.text, x.how]), you, right, a, src: [...new Set((bad.length ? bad : key).map(x => PAPER[x.id].src))].join("; "),
     flag: main ? paperFlag(t, main, rows.find(x => x.id === main.id).text, a) : null });
 }
@@ -269,16 +314,16 @@ function flyIt() {
   if (bad.length) {
     const q = PAPER[bad[0].id], first = !rec(q.fact).seen;
     bad.forEach(x => record(PAPER[x.id].fact, "miss"));
-    const hit = { paper: q.id, text: bad[0].text, sub: bad[0].sub, tail: p.tail, trip: tripText(t), fine: Math.max(150, Math.round(Math.min(B.cash * .3, 200 + 90 * B.goal) / 10) * 10) };
+    const hit = { paper: q.id, text: bad[0].text, sub: bad[0].sub, tail: p.tail, trip: tripText(t), fine: Math.round(Math.max(150, Math.min(B.cash * .3, 200 + 90 * B.goal)) * times("fine") / 10) * 10 };
     if (!t.renter) afterTrip(p);
     if (first) { t.delta = 0; buzz([90, 70, 90]); return result({ kind: "warn", hit }); }
-    if (Math.random() < .3) { money(t.pay); B.letter = hit; buzz(45); return result({ kind: "uneasy", hit }); }
+    if (!q.wx && Math.random() < .3) { money(t.pay); B.letter = hit; buzz(45); return result({ kind: "uneasy", hit }); }
     money(-hit.fine); buzz([120, 60, 120, 60, 200]); return result({ kind: "caught", hit });
   }
   legal.concat(edge).forEach(x => record(PAPER[x.id].fact, "ok"));
-  money(t.pay); if (!t.renter) afterTrip(p); buzz(t.rush ? [40, 50, 40, 50, 160] : [35, 40, 35]);
+  money(t.pay); star(); if (!t.renter) afterTrip(p); buzz(t.rush ? [40, 50, 40, 50, 160] : [35, 40, 35]);
   const show = legal[0] || edge[0];
-  result({ kind: "paid", show: show ? { paper: show.id, text: show.text, sub: show.sub, edge: !legal[0] } : null, quick: !show || rec(PAPER[show.id].fact).right > 5 });
+  result({ kind: "paid", show: show ? { paper: show.id, text: show.text, sub: show.sub, legal: show.legal, edge: !legal[0] } : null, quick: !show || rec(PAPER[show.id].fact).right > 5 });
 }
 function passUp() {
   mark();
@@ -288,17 +333,17 @@ function passUp() {
   t.delta = 0; buzz(30);
   if (bad) { record(PAPER[bad.id].fact, "kinda"); return result({ kind: "safe", hit: { paper: bad.id, text: bad.text, sub: bad.sub } }); }
   if (legal) record(PAPER[legal.id].fact, "miss");
-  result({ kind: "missed", show: legal ? { paper: legal.id, text: legal.text, sub: legal.sub } : null });
+  result({ kind: "missed", show: legal ? { paper: legal.id, text: legal.text, sub: legal.sub, legal: legal.legal } : null });
 }
 function doFix(id) {
   mark();
   const B = S.biz, t = B.t, p = subject(t), q = PAPER[id], x = look(q, p, t.trip);
-  if (x.how === "bad") { record(q.fact, "ok"); t.msg = { good: true, text: "Good catch. " + q.why, src: q.src }; buzz([35, 40, 35]); }
-  else if (x.how === "legal") { record(q.fact, "miss"); t.msg = { good: false, text: "It was legal for this trip. " + q.legal, src: q.src }; buzz([90, 70]); }
+  if (x.how === "bad") { record(q.fact, "ok"); star(); t.msg = { good: true, text: "Good catch. " + q.why, src: q.src }; buzz([35, 40, 35]); }
+  else if (x.how === "legal") { record(q.fact, "miss"); t.msg = { good: false, text: (q.wx ? "It was fine. " : "It was legal for this trip. ") + legalWhy(q, x), src: q.src }; buzz([90, 70]); }
   else { t.msg = { good: false, text: "That one was still good. Its clock starts over.", src: q.src }; if (!q.months && !q.hours && !q.percent) t.msg.text = "Nothing was wrong with that one."; buzz(60); }
-  const a = x.how === "bad" ? q.why : x.how === "legal" ? "It was legal for this trip. " + q.legal : "Nothing was wrong with it.";
+  const a = x.how === "bad" ? q.why : x.how === "legal" ? (q.wx ? "It was fine. " : "It was legal for this trip. ") + legalWhy(q, x) : "Nothing was wrong with it.";
   logIt({ when: TRIP[t.trip].when, today: todayText(), q: tripName(t), rows: [[q.label, x.text, x.how]], you: q.fix.say, right: x.how === "bad", a, src: q.src, flag: paperFlag(t, q, x.text, (x.how === "bad" ? "No-go. " : "Go. ") + a) });
-  B.cash = Math.max(0, B.cash - q.fix.cost);
+  B.cash = Math.max(0, B.cash - fixCost(q));
   fixPaper(p, q); if (q.months) (p.on || (p.on = {}))[id] = dayNow(); if (id === "annual" && p.at.hours !== undefined) p.at.hours = 0; t.fixed.push(id); t.phase = "ask"; t.sel = null; save(); render();
 }
 const tripName = t => TRIP[t.trip].text.replace("{city}", t.city).replace("{name}", t.renter ? t.renter.tail : "");
@@ -356,7 +401,7 @@ function menu() {
 }
 function home() {
   const B = S.biz;
-  app.innerHTML = `<div class="mid cover">${B ? `<p class="kicker">${B.planes.length} ${B.planes.length === 1 ? "AIRPLANE" : "AIRPLANES"}</p><p class="tail">${$$$(B.cash)}</p>` : ""}<h1 class="q">${won() ? "You built a full flight school." : esc(C.mission)}</h1>${ladder()}</div>
+  app.innerHTML = `<div class="mid cover">${B ? `<p class="kicker">${B.planes.length} ${B.planes.length === 1 ? "AIRPLANE" : "AIRPLANES"}</p><p class="tail">${$$$(B.cash)}</p>${perks().length ? `<p class="shop">${perks().map(p => p.icon).join(" ")}</p>` : ""}` : ""}<h1 class="q">${won() ? "You built a full flight school." : esc(C.mission)}</h1>${ladder()}</div>
     <button class="big fly" id="play">PLAY</button><div class="links"><button class="link" id="more">Progress and backup</button>${B || S.old ? `<button class="link" id="again">Start over</button>` : ""}</div>`;
   if ($("#again")) $("#again").onclick = () => { S.via = ""; S.screen = "over"; save(); render(); history.pushState({ s: "over" }, ""); };
   $("#play").onclick = () => {
@@ -385,6 +430,7 @@ function wireFlag(id, info) {
   };
 }
 /* the shared result screen */
+const isSky = fact => FACTS[fact].acs.startsWith("PA.I.C");
 const isRenter = fact => FACTS[fact].acs.startsWith("PA.I.A");
 function outcome(o) {
   if (S.biz.t.renter) o.rent = true;
@@ -392,7 +438,7 @@ function outcome(o) {
   app.innerHTML = `<div class="fb ${o.tone}"><div class="head">${o.icon || ""}<span>${esc(o.head)}</span></div>
     ${d ? `<p class="cash ${d < 0 ? "minus" : ""}">${d > 0 ? "+" : ""}${$$$(d)}${d > 0 && o.rent ? "<small>for renting your airplane</small>" : ""}</p>` : ""}
     ${o.row ? `<div class="exhibit"><b>${esc(o.row[0])}</b><span>${esc(o.row[1])}</span>${o.row[2] ? `<i>${esc(o.row[2])}</i>` : ""}</div>` : ""}${o.why ? `<p class="why">${esc(o.why)}</p>` : ""}${o.note ? `<p class="ans">${esc(o.note)}</p>` : ""}</div>
-    ${o.src || S.undo && !o.fixed ? `<div class="under"><p class="src">${esc(o.src || "")}</p>${S.undo && !o.fixed ? `<button class="flag" id="undo">Undo</button>` : ""}${o.src ? flagButton(o.flag.id) : ""}</div>` : ""}<button class="big" id="next">NEXT</button>`;
+    ${o.src || S.undo && !o.fixed ? `<div class="under"><p class="src">${esc(o.src || "")}</p>${S.undo && !o.fixed ? `<button class="flag" id="undo">Undo</button>` : ""}${o.src ? flagButton(o.flag.id) : ""}</div>` : ""}<button class="big" id="next">NEXT${pips()}</button>`;
   if ($("#undo")) $("#undo").onclick = e => { e.stopPropagation(); undo(); };
   if (o.src) wireFlag(o.flag.id, o.flag.info);
   tapOn(nextTurn);
@@ -405,7 +451,24 @@ const SCREEN = {
     tapOn(nextTurn);
   },
 
-  meet() {
+  /* pick one of two small upgrades */
+  perk(t) {
+    const B = S.biz, own = () => `<p class="shop">${perks().map(p => p.icon).join(" ")}</p>`;
+    if (t.phase === "result") {
+      const p = PERK[t.got];
+      app.innerHTML = `<div class="mid"><p class="bigicon">${p ? p.icon : "💵"}</p><h1 class="q">${p ? esc(p.name) + "!" : "Tip jar!"}</h1><p class="lead">${p ? esc(p.does) + "." : "Your regulars left you " + $$$(t.delta) + "."}</p>${perks().length > 1 ? own() : ""}</div><button class="big" id="next">NEXT</button>`;
+      return tapOn(nextTurn);
+    }
+    if (!t.two.length) { app.innerHTML = `<div class="mid left"><p class="tag">${C.perkEvery} GOOD CALLS</p><h1 class="q">Your regulars left something in the tip jar.</h1></div><button class="big" id="tip">OPEN IT</button>`; $("#tip").onclick = () => { money(250 + 50 * B.goal); buzz([40, 50, 160]); result({}); }; return; }
+    app.innerHTML = `<div class="mid left"><p class="tag">${C.perkEvery} GOOD CALLS</p><h1 class="q">Pick an upgrade. It's free, and you keep it.</h1></div><div class="picks">${t.two.map(id => { const p = PERK[id]; return `<button class="big pick perk" data-p="${id}"><em>${p.icon}</em><span>${esc(p.name)}<small>${esc(p.does)}</small></span></button>`; }).join("")}</div>`;
+    $$(".perk").forEach(b => b.onclick = () => { t.got = b.dataset.p; B.perks = (B.perks || []).concat(t.got); buzz([40, 50, 40, 50, 160]); result({}); });
+  },
+
+  meet(t) {
+    if (t.sky) {
+      app.innerHTML = `<div class="mid left"><p class="tag">NEW</p><h1 class="q">Now check the sky too.</h1><p class="lead">Trips can show a weather report. If it's bad, tap it to wait it out.</p></div><button class="big" id="next">LOOK UP</button>`;
+      return tapOn(nextTurn);
+    }
     app.innerHTML = `<div class="mid left"><p class="tag">NEW</p><h1 class="q">Now check the pilot too.</h1><p class="lead">Renters pay you to fly your airplane themselves. Rent only to pilots who are legal.</p></div><button class="big" id="next">OPEN THE DOOR</button>`;
     tapOn(nextTurn);
   },
@@ -416,15 +479,15 @@ const SCREEN = {
     if (t.phase === "result") return jobResult(t);
     if (t.phase === "fix") {
       const q = PAPER[t.sel], x = look(q, p, t.trip);
-      app.innerHTML = `<div class="mid left"><p class="tag">${esc(p.tail)}</p><h1 class="q">${esc(q.label)}</h1><p class="lead">${esc(x.text)}</p>${q.months ? `<p class="today">Today is ${todayText()}</p>` : ""}</div>
-        <button class="big" id="do">${esc(q.fix.say).toUpperCase()} <span class="nb">${$$$(-q.fix.cost)}</span></button><button class="big plainbig" id="undo">GO BACK</button>`;
+      app.innerHTML = `<div class="mid left"><p class="tag">${q.wx ? "WEATHER" : esc(p.tail)}</p><h1 class="q">${esc(q.label)}</h1><p class="lead">${esc(x.text)}</p>${q.months ? `<p class="today">Today is ${todayText()}</p>` : ""}</div>
+        <button class="big" id="do">${esc(q.fix.say).toUpperCase()} <span class="nb">${fixCost(q) ? $$$(-fixCost(q)) : "FREE"}</span></button><button class="big plainbig" id="undo">GO BACK</button>`;
       $("#do").onclick = () => doFix(q.id);
       $("#undo").onclick = () => { t.phase = "ask"; t.sel = null; save(); render(); };
       return;
     }
     app.innerHTML = `<div class="offer"><div>${when(t.trip)}<h1 class="q">${esc(tripName(t))}</h1></div><p class="pay ${t.rush ? "rush" : ""}">${t.rush ? "<small>RUSH</small>" : ""}${$$$(t.pay)}</p></div>
-      <p class="hint ${t.msg ? (t.msg.good ? "good" : "") : "tip"}" role="status">${t.msg ? esc(t.msg.text) : (t.renter ? "Paying to rent. Tap any pilot problem." : esc(p.tail) + ". Tap anything to fix it.")}</p>
-      <p class="today">Today is ${todayText()}</p><div class="files">${t.rows.map(id => { const q = PAPER[id], x = look(q, p, t.trip); return `<button class="file ${t.fixed.includes(id) ? "done" : ""}" data-f="${id}"><b>${esc(q.label)}</b><span>${esc(x.text)}</span></button>`; }).join("")}</div>
+      <p class="hint ${t.msg ? (t.msg.good ? "good" : "") : "tip"}" role="status">${t.msg ? esc(t.msg.text) : (t.renter ? "Paying to rent. Tap any problem." : esc(p.tail) + ". Tap anything to fix it.")}</p>
+      <p class="today">Today is ${todayText()}</p><div class="files">${t.rows.map(id => { const q = PAPER[id], x = look(q, p, t.trip); return `<button class="file ${q.wx ? "wx" : ""} ${t.fixed.includes(id) ? "done" : ""}" data-f="${id}"><b>${esc(q.label)}</b><span>${esc(x.text)}</span></button>`; }).join("")}</div>
       <div class="row"><button class="choice nogo" id="no">${t.renter ? "SAY NO" : "TURN IT DOWN"}</button><button class="choice go" id="yes">${t.renter ? "LET THEM FLY" : "FLY IT"}</button></div>`;
     $$(".file").forEach(b => b.onclick = () => { if (t.fixed.includes(b.dataset.f)) return; t.phase = "fix"; t.sel = b.dataset.f; buzz(12); save(); render(); });
     $("#yes").onclick = flyIt; $("#no").onclick = passUp;
@@ -435,16 +498,17 @@ const SCREEN = {
     if (t.phase === "result") {
       const k = e.picks[t.k], good = e.picks.find(x => x.how === "best");
       return outcome({ tone: k.how === "bad" ? (t.first ? "new" : "no") : k.how === "best" ? "ok" : "meh", icon: k.how === "best" ? CHECK : k.how === "bad" && t.first ? "" : WARN,
-        head: k.how === "best" ? "Smart call" : k.how === "costly" ? "Legal, but pricey" : k.risky ? "Legal, but risky" : t.first ? "Not legal. This one's free." : "Not legal", why: k.then, src: e.src, rent: isRenter(e.fact),
+        head: e.quiz ? (k.how === "best" ? "That's right" : t.first ? "New one. This one's free." : "Not quite") : k.how === "best" ? "Smart call" : k.how === "costly" ? "Legal, but pricey" : k.risky ? "Legal, but risky" : t.first ? "Not legal. This one's free." : "Not legal", why: k.then, note: e.quiz && k.how !== "best" ? "Answer: " + good.say + "." : "", src: e.src, rent: isRenter(e.fact),
         flag: { id: e.id, info: { q: e.q, a: good.say + ". " + good.then, src: e.src, fact: e.fact } } });
     }
-    app.innerHTML = `<div class="mid left">${isRenter(e.fact) ? `<p class="tag">A RENTER IS AT THE COUNTER</p>` : ""}<h1 class="q">${esc(e.q)}</h1></div><div class="picks">${t.order.map(i => `<button class="big pick" data-k="${i}">${esc(e.picks[i].say)}</button>`).join("")}</div>`;
+    app.innerHTML = `<div class="mid left">${isRenter(e.fact) ? `<p class="tag">A RENTER IS AT THE COUNTER</p>` : isSky(e.fact) ? `<p class="tag">WEATHER DESK</p>` : ""}<h1 class="q">${esc(e.q)}</h1></div><div class="picks">${t.order.map(i => `<button class="big pick" data-k="${i}">${esc(e.picks[i].say)}</button>`).join("")}</div>`;
     $$(".pick").forEach(b => b.onclick = () => {
       mark(); t.k = +b.dataset.k; const k = e.picks[t.k], top = e.picks.find(x => x.how === "best");
       logIt({ q: e.q, you: k.say, right: k.how === "best", a: top.say + ". " + top.then, src: e.src, flag: { id: e.id, info: { q: e.q, a: top.say + ". " + top.then, src: e.src, fact: e.fact } } });
        t.first = !rec(e.fact).seen;
       record(e.fact, k.how === "best" ? "ok" : k.how === "costly" ? "kinda" : "miss");
       money(k.how === "bad" && t.first ? 0 : Math.round(k.cash * (1 + .15 * S.biz.goal) / 10) * 10);
+      if (k.how === "best") star();
       buzz(k.how === "best" ? [35, 40, 35] : [90, 70, 90]); result({});
     });
   },
@@ -502,27 +566,30 @@ const SCREEN = {
       const how = b.dataset.r, before = rec(o.fact).right; S.used[o.id] = S.biz.n; record(o.fact, how);
       const r = S.facts[o.fact]; r.talk = today(); r.right = before;      // saying it is its own step, not a flying decision
       if (how === "ok" && before >= 3 && !r.days.includes(today())) r.days = r.days.concat(today());
-      money(talkPay()); buzz(45); nextTurn();
+      money(talkPay()); star(); buzz(45); nextTurn();
     });
   }
 };
-const talkPay = () => 100 + 50 * S.biz.goal;
+const talkPay = () => (100 + 50 * S.biz.goal) * times("talk");
 
 function jobResult(t) {
   const r = t.r, q = r.hit ? PAPER[r.hit.paper] : r.show ? PAPER[r.show.paper] : null, no = q && paperFlag(t, q, (r.hit || r.show).text, "");
-  const flag = q && Object.assign(no, { info: Object.assign(no.info, { a: r.hit ? "No-go. " + q.why : r.show.edge ? "Go. It's good through the last day of this month." : "Go. " + q.legal }) });
+  const flag = q && Object.assign(no, { info: Object.assign(no.info, { a: r.hit ? "No-go. " + q.why : r.show.edge ? "Go. It's good through the last day of this month." : "Go. " + legalWhy(q, r.show) }) });
   const row = q && [q.label, (r.hit || r.show).text, (r.hit || r.show).sub];
   const them = !!t.renter;
   if (r.kind === "paid") return outcome(r.quick && !(r.show && r.show.edge) ? { tone: "ok quick", icon: CHECK, head: t.rush ? "Rush job done" : "Clean trip" }
-    : { tone: "ok", icon: CHECK, head: r.show.edge ? "Just in time" : "Legal. Nice.", row, why: r.show.edge ? "Calendar months run through the last day of the month." : q.legal, src: r.show.edge && !them ? q.src + "; PHAK Ch. 9" : q.src, flag });
+    : { tone: "ok", icon: CHECK, head: r.show.edge ? "Just in time" : q.wx ? "Good read" : "Legal. Nice.", row, why: r.show.edge ? "Calendar months run through the last day of the month." : legalWhy(q, r.show), src: r.show.edge && !them ? q.src + "; PHAK Ch. 9" : q.src, flag });
   if (r.kind === "uneasy") { outcome({ tone: "meh", head: "Paid. But something feels off." }); return; }
+  if (q && q.wx && r.kind === "warn") return outcome({ tone: "new", head: (q.id === "w-frost" ? "Barely got off the ground." : "Turned back by weather.") + " First one's free.", row, why: q.why, note: "No pay for that trip.", src: q.src, flag });
+  if (q && q.wx && r.kind === "caught") return outcome({ tone: "no", icon: WARN, head: q.id === "w-frost" ? "Barely got off the ground" : "Turned back by weather", row, why: q.why, note: "Wasted fuel, and an unhappy customer.", src: q.src, flag });
+  if (q && q.wx && r.kind === "safe") return outcome({ tone: "meh", icon: CHECK, head: "Safe call", row, why: q.why, note: "Next time, tap the problem to fix it and still get paid.", src: q.src, flag });
   if (r.kind === "warn") return outcome({ tone: "new", head: (them ? "The FAA stops them." : "The FAA stops you.") + " First one's a warning.", row, why: q.why, note: them ? "No pay for that trip." : "No pay for that trip. It still needs fixing.", src: q.src, flag });
   if (r.kind === "caught") return outcome({ tone: "no", icon: WARN, head: "Ramp check. Busted.", row, why: q.why, note: them ? "You handed over the keys." : "It still needs fixing.", src: q.src, flag });
   if (r.kind === "safe") return outcome({ tone: "meh", icon: CHECK, head: "Safe call", row, why: q.why, note: them ? "Next time, tap the problem to fix it and get paid." : "Fix it and this airplane can earn again.", src: q.src, flag });
-  outcome(q ? { tone: "meh", icon: WARN, head: "It was legal", row, why: q.legal, note: "Someone else took the " + $$$(t.pay) + ".", src: q.src, flag }
+  outcome(q ? { tone: "meh", icon: WARN, head: q.wx ? "It was fine to go" : "It was legal", row, why: legalWhy(q, r.show), note: "Someone else took the " + $$$(t.pay) + ".", src: q.src, flag }
     : { tone: "meh", icon: WARN, head: "It was good to go", why: "Everything on the clipboard was legal.", note: "Someone else took the " + $$$(t.pay) + "." });
 }
-const AREAS = [["PA.I.A", "Pilot qualifications"], ["PA.I.B", "Airworthiness"]];
+const AREAS = [["PA.I.A", "Pilot qualifications"], ["PA.I.B", "Airworthiness"], ["PA.I.C", "Weather"]];
 function board(area) {
   return `<div class="board">${Object.keys(FACTS).filter(id => FACTS[id].acs.startsWith(area)).map(id => { const n = strength(id); return `<div class="cell s${n}"><span>${n ? esc(FACTS[id].name) : "?"}</span></div>`; }).join("")}</div>`;
 }
@@ -535,6 +602,7 @@ const flagText = () => "Airworthy: questions for my instructor\n\n" + flagged().
 function more() {
   const list = flagged();
   app.innerHTML = `<h1>What I know</h1>${AREAS.map(([a, n]) => `<h2>${n}</h2>${board(a)}`).join("")}<p>White: learning. Yellow: three good calls. Light green: said out loud. Dark green: out loud on two days.</p>
+    ${S.biz && perks().length ? `<h2>My upgrades</h2>${perks().map(p => `<p>${p.icon} <b>${esc(p.name)}.</b> ${esc(p.does)}.</p>`).join("")}` : ""}
     <h2>Flagged for my instructor</h2>
     ${list.length ? `<button class="plain" id="share">Share this list</button>` + list.map(x => { const w = FACTS[x.fact] && FACTS[x.fact].watch; return `<div class="fitem"><b>${esc(x.q)}</b>${esc(x.a)}<div class="src">${esc(x.src)} · ${esc(x.acs)}${w ? "<br>" + esc(w) : ""}</div><button class="flag" data-un="${esc(x.id)}">Remove flag</button></div>`; }).join("")
       : "<p>Nothing flagged yet. Tap “Flag this” on any result and it shows up here.</p>"}
@@ -606,5 +674,5 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.addEventListener("message", e => { if (e.data === "updated" && (S.screen === "home" || !downAt)) location.reload(); });
   navigator.serviceWorker.register("sw.js").then(r => { if (r.active && navigator.onLine) r.active.postMessage("refresh"); }).catch(() => {});
 }
-window.__test = { state: () => S, render, nextTurn, look, strength, newBiz, PAPER, EVENT, ORAL, FACTS, subject, papersFor: t => t.renter ? renterPapers(t.renter, t.trip) : active() };   // used only by tests/play.js
+window.__test = { state: () => S, render, nextTurn, look, strength, newBiz, PAPER, EVENT, ORAL, FACTS, subject, papersFor: t => (t.renter ? renterPapers(t.renter, t.trip) : active()).concat(wxRows(subject(t))) };   // used only by tests/play.js
 })();

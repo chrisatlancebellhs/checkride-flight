@@ -120,6 +120,14 @@ body.home #app { padding-top: calc(16px + env(safe-area-inset-top)); }
 .quick .cash { color: #fff; }
 .fb.meh { background: #E6ECF1; }
 
+/* ---------- upgrades and weather ---------- */
+.pips { display: block; font-size: 15px; font-weight: 700; letter-spacing: .02em; margin-top: 2px; }
+.perk { display: flex; align-items: center; gap: 16px; text-align: left; } .perk em { font-style: normal; font-size: 40px; line-height: 1; } .perk span { font-size: 23px; } .perk small { display: block; font-size: 17px; font-weight: 600; margin-top: 4px; }
+.bigicon { font-size: 110px; line-height: 1.1; margin: 0 0 10px; animation: pop .3s; } .shop { font-size: 25px; line-height: 1.35; margin: 12px 0 0; }
+.file.wx { background: #E3F2FB; } .file.wx.done { background: var(--go-bg); }
+
+.more .board { max-height: none; min-height: 0; grid-auto-rows: minmax(42px, auto); }
+
 /* ---------- labels ---------- */
 .tag.red { background: var(--stop); color: #fff; }
 .tag { align-self: flex-start; flex: 0 0 auto; font-size: 16px; font-weight: 900; background: var(--ink); color: var(--sign); padding: 5px 12px; border-radius: 6px; margin: 0 0 8px; }
@@ -173,7 +181,7 @@ body.more #app > * + * { margin-top: 12px; }
   #bar { padding-top: calc(7px + env(safe-area-inset-top)); padding-bottom: 7px; }
 }
 @media (max-height: 600px) {
-  .today { font-size: 16px; margin-top: 2px; } .job .tip { display: none; } .tip + .today::after { content: " \00b7  tap to fix"; font-size: 14px; font-weight: 600; } .exhibit i { font-size: 13.5px; }
+  .today { font-size: 16px; margin-top: 2px; } .job .tip { display: none; } .job .hint:not(.tip) ~ .files .done { display: none; } .tip + .today::after { content: " \00b7  tap to fix"; font-size: 14px; font-weight: 600; } .exhibit i { font-size: 13.5px; }
   .ladder { margin-top: 8px; } .ladder li { padding: 4px 8px; font-size: 17px; } .ladder b { height: 25px; flex-basis: 25px; font-size: 14px; } .when { font-size: 14px; padding: 2px 7px; margin-bottom: 3px; }
   .big { min-height: 60px; font-size: 23px; } .fly { min-height: 104px; font-size: 52px; } .pick { font-size: 18px; min-height: 64px; }
   .q { font-size: 24px; } .offer .q { font-size: 19px; } .pay { font-size: 23px; } .hint { font-size: 14px; } .file b { font-size: 13px; } .file span { font-size: 14.5px; } .file { padding: 0 9px; } .job .files { gap: 4px; margin: 5px 0; } .job .hint { margin-top: 2px; } .rate button { font-size: 18px; } .job .choice { font-size: 18px; min-height: 60px; } .job .choice.go { font-size: 23px; }

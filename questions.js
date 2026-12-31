@@ -14,12 +14,16 @@
      papers   everything on an airplane that can expire or break
      rentals  renters who walk in, and "pilots", what to check on them
      events   surprises where you pick what to do
+     weather  the sky on each trip
+     perks    small upgrades you earn along the way
      goals    what you save up for
 
    Dollar amounts are made up for the game. The rules are real.
    Airworthiness facts were read in their official sources on 2026-12-29
    (eCFR current as of 2026-12-23). Pilot Qualifications facts were read
-   on 2026-12-31 (eCFR current as of 2026-12-28).
+   on 2026-12-31 (eCFR current as of 2026-12-28). Weather facts were read
+   on 2026-12-31 in the 2026 Aviation Weather Handbook (FAA-H-8083-28B),
+   the AIM, PHAK Ch. 12 and the eCFR.
    ============================================================ */
 
 window.CONTENT = {
@@ -329,7 +333,114 @@ window.CONTENT = {
       oral: [
         { id: "newplane-oral",
           q: "You're about to rent an airplane with avionics you've never used. What do you do?",
-          a: "I treat it as a real risk. I'd study the handbook and avionics guide, fly with an instructor who knows it, and stick to easy conditions until I can use it without staring inside." } ] }
+          a: "I treat it as a real risk. I'd study the handbook and avionics guide, fly with an instructor who knows it, and stick to easy conditions until I can use it without staring inside." } ] },
+
+    /* ---------- weather, ACS Area I Task C ---------- */
+    { id: "ceiling", name: "Ceiling", acs: "PA.I.C.K2a", weak: true, learn: "A ceiling is the lowest broken or overcast layer.", src: "Aviation Weather Handbook 24.4.3.9",
+      oral: [
+        { id: "ceiling-oral1", q: "What counts as a ceiling?", a: "The lowest broken or overcast layer. If the sky is totally hidden, like in fog, the vertical visibility is the ceiling. Few and scattered layers don't count." },
+        { id: "ceiling-oral2", q: "Read this sky for me: SCT015 BKN028 OVC050. What's the ceiling?", a: "2,800 feet above the ground. The broken layer is the lowest one that counts. The scattered layer at 1,500 isn't a ceiling." } ] },
+    { id: "height", name: "Cloud heights", acs: "PA.I.C.K2a", learn: "METAR cloud heights are above the ground, in hundreds of feet.", src: "Aviation Weather Handbook 24.4.3.9",
+      oral: [
+        { id: "height-oral1", q: "Are cloud heights in a METAR above the ground or above sea level?", a: "Above the ground, in hundreds of feet. My altimeter reads above sea level, so I add the field elevation to compare them." } ] },
+    { id: "vismin", name: "Class D weather", acs: "PA.I.C.R1", weak: true, learn: "VFR in Class D needs 3 miles and a 1,000-foot ceiling.", src: "14 CFR 91.155(c), (d)",
+      oral: [
+        { id: "vismin-oral1", q: "What weather do you need to take off VFR from a Class D airport?", a: "At least 3 statute miles of ground visibility, and a ceiling of at least 1,000 feet to fly beneath it. The exception is a special VFR clearance." } ] },
+    { id: "cats", name: "Flight categories", acs: "PA.I.C.R1", learn: "Marginal VFR is a 1,000 to 3,000 foot ceiling, or 3 to 5 miles.", src: "AIM 7-1-7; FAA-H-8083-2A Fig. 2-1",
+      oral: [
+        { id: "cats-oral1", q: "What is marginal VFR?", a: "A ceiling of 1,000 to 3,000 feet, or visibility of 3 to 5 miles, or both. It can be legal and still be a poor idea for me." } ] },
+    { id: "wxwind", name: "METAR wind", acs: "PA.I.C.K2a", weak: true, learn: "METAR wind is where it blows from, in true degrees.", src: "Aviation Weather Handbook 24.4.3.5; AIM 7-1-10",
+      oral: [
+        { id: "wxwind-oral1", q: "Read this wind: 22015G25KT. Is it true or magnetic?", a: "From 220 degrees at 15 knots, gusting to 25. It's true north in a printed METAR. The ATIS and AWOS voice give magnetic." } ] },
+    { id: "codes", name: "Weather codes", acs: "PA.I.C.K2a", weak: true, learn: "BR is mist, FG is fog, RA is rain, TS is thunderstorm.", src: "Aviation Weather Handbook 24.4.3.8",
+      oral: [
+        { id: "codes-oral1", q: "What does +TSRA BR mean in a METAR?", a: "A thunderstorm with heavy rain, and mist. The plus sign means heavy, a minus sign means light, and no sign means moderate." } ] },
+    { id: "zulu", name: "Zulu time", acs: "PA.I.C.K2a", learn: "Weather reports use Zulu time. Texas is 6 hours behind in winter.", src: "Aviation Weather Handbook 24.4.3.3; AIM 4-2-12",
+      oral: [
+        { id: "zulu-oral1", q: "A METAR is stamped 121855Z. When was it taken?", a: "The 12th of the month at 1855 Zulu. In Central Standard Time that's 6 hours earlier, 12:55 PM." } ] },
+    { id: "spread", name: "Fog warning", acs: "PA.I.C.K3j", weak: true, learn: "When temperature and dewpoint are close, expect fog.", src: "Aviation Weather Handbook 18.1.1",
+      oral: [
+        { id: "spread-oral1", q: "The METAR shows 14/13 at sunset. Why do you care?", a: "Temperature and dewpoint are nearly the same, so fog may form as the air cools tonight. Fog seldom forms when the spread is more than 2 degrees Celsius." } ] },
+    { id: "taf", name: "TAF: FM", acs: "PA.I.C.K2c", weak: true, learn: "FM means all the weather after it replaces what came before.", src: "Aviation Weather Handbook 27.4.2.10.1",
+      oral: [
+        { id: "taf-oral1", q: "What does FM151800 mean in a TAF?", a: "From the 15th at 1800 Zulu, the prevailing weather changes quickly. Everything after it replaces the forecast before it." },
+        { id: "taf-oral2", q: "What area and time does a TAF cover?", a: "One airport, usually for 24 or 30 hours. The valid period is in the first line, like 1512/1612. They're issued four times a day." } ] },
+    { id: "tempo", name: "TAF: TEMPO", acs: "PA.I.C.K2c", weak: true, learn: "TEMPO means brief changes, an hour or less each time.", src: "Aviation Weather Handbook 27.4.2.10.2, 27.4.2.10.3",
+      oral: [
+        { id: "tempo-oral1", q: "What's the difference between TEMPO and PROB30 in a TAF?", a: "TEMPO is a temporary change, more than 50 percent likely, lasting an hour or less each time. PROB30 is a 30 percent chance of storms or precipitation." } ] },
+    { id: "fb", name: "Winds aloft", acs: "PA.I.C.K2e", learn: "Winds aloft give true direction, speed, then temperature.", src: "Aviation Weather Handbook 27.2.1.1.1",
+      oral: [
+        { id: "fb-oral1", q: "Winds aloft say 2425+08 at 6,000 feet. Read it.", a: "From 240 degrees true at 25 knots, plus 8 degrees Celsius. 9900 would mean light and variable." } ] },
+    { id: "airmet", name: "AIRMET", acs: "PA.I.C.K2g", weak: true, learn: "AIRMETs: Sierra for low visibility, Tango for turbulence, Zulu for ice.", src: "AIM 7-1-6",
+      oral: [
+        { id: "airmet-oral1", q: "What are the three AIRMETs, and what does each cover?", a: "Sierra: IFR conditions and mountains hidden by weather. Tango: moderate turbulence and surface winds over 30 knots. Zulu: moderate icing and freezing levels." },
+        { id: "airmet-oral2", q: "Who should care about AIRMETs?", a: "Every pilot, but especially VFR pilots in light airplanes. They cover hazards below SIGMET strength." } ] },
+    { id: "sigmet", name: "SIGMET", acs: "PA.I.C.K2g", weak: true, learn: "A SIGMET warns of severe icing or turbulence without thunderstorms.", src: "AIM 7-1-6",
+      oral: [
+        { id: "sigmet-oral1", q: "What gets a SIGMET issued?", a: "Severe icing or severe turbulence not from thunderstorms, dust storms that drop visibility below 3 miles, and volcanic ash." },
+        { id: "sigmet-oral2", q: "AIRMET, SIGMET, Convective SIGMET. Tell me the difference.", a: "AIRMET: moderate hazards that matter most to light airplanes. SIGMET: severe hazards without thunderstorms. Convective SIGMET: dangerous thunderstorms." } ] },
+    { id: "conv", name: "Convective SIGMET", acs: "PA.I.C.K2g", weak: true, learn: "A Convective SIGMET is about dangerous thunderstorms.", src: "AIM 7-1-6",
+      oral: [
+        { id: "conv-oral1", q: "What does a Convective SIGMET tell you?", a: "Tornadoes, lines of storms, embedded storms, heavy storms over a large area, 50-knot surface winds, or three-quarter inch hail. It also implies severe turbulence, severe icing and low-level wind shear." } ] },
+    { id: "pirep", name: "Pilot reports", acs: "PA.I.C.K2a", learn: "A UUA is an urgent pilot report. A UA is routine.", src: "Aviation Weather Handbook 24.5.1",
+      oral: [
+        { id: "pirep-oral1", q: "What makes a pilot report urgent?", a: "Things like tornadoes, severe turbulence, severe icing, hail, low-level wind shear or volcanic ash. Urgent ones are coded UUA, routine ones UA." } ] },
+    { id: "brief", name: "Weather briefings", acs: "PA.I.C.K1", learn: "Leaving in 6 hours or more? Ask for an outlook briefing.", src: "AIM 7-1-5",
+      oral: [
+        { id: "brief-oral1", q: "What are the three types of weather briefing?", a: "Standard is the full briefing. Abbreviated updates one I already have, or gives a few items. Outlook is for departures six or more hours away." },
+        { id: "brief-oral2", q: "Where do you get your weather?", a: "From Flight Service at 1800wxbrief.com or 1-800-WX-BRIEF, and the National Weather Service at aviationweather.gov." } ] },
+    { id: "outlook", name: "Storm outlook", acs: "PA.I.C.K2f", learn: "The Convective Outlook shows storm risk up to 8 days out.", src: "Aviation Weather Handbook 27.17.1",
+      oral: [
+        { id: "outlook-oral1", q: "What is a Convective Outlook?", a: "A forecast of general and severe thunderstorm risk for the next eight days. I use it for planning, not for dodging storms." } ] },
+    { id: "storm20", name: "Storm distance", acs: "PA.I.C.K3h", weak: true, learn: "Stay at least 20 miles from a severe thunderstorm.", src: "AIM 7-1-27",
+      oral: [
+        { id: "storm20-oral1", q: "How far do you stay from a severe thunderstorm, and why?", a: "At least 20 miles. Hail and hazardous turbulence can reach far outside the cloud. I also don't fly under the anvil." } ] },
+    { id: "lift", name: "Storm recipe", acs: "PA.I.C.K3h", learn: "Thunderstorms need moisture, unstable air and something to lift it.", src: "Aviation Weather Handbook 22.2",
+      oral: [
+        { id: "lift-oral1", q: "What three things does a thunderstorm need?", a: "Enough water vapor, unstable air, and a lifting force such as a front." } ] },
+    { id: "stages", name: "Storm stages", acs: "PA.I.C.K3h", learn: "Rain reaching the ground means a mature storm, the dangerous stage.", src: "Aviation Weather Handbook 22.3",
+      oral: [
+        { id: "stages-oral1", q: "Name the three stages of a thunderstorm.", a: "Towering cumulus, with strong updrafts. Mature, when rain reaches the ground and the hazards peak. Dissipating, mostly downdrafts." } ] },
+    { id: "micro", name: "Microbursts", acs: "PA.I.C.K3h", learn: "A microburst is a short, violent downdraft that spreads out.", src: "Aviation Weather Handbook 22.7.3",
+      oral: [
+        { id: "micro-oral1", q: "What is a microburst, and what might you see?", a: "A small, intense downdraft that spreads out at the ground and lasts about 5 to 15 minutes. I might see a heavy rain shaft, virga or a ring of blowing dust." } ] },
+    { id: "radar", name: "Old radar", acs: "PA.I.C.K4", weak: true, learn: "Tablet radar can be 15 to 20 minutes older than it says.", src: "AIM 7-1-27",
+      oral: [
+        { id: "radar-oral1", q: "Can you use the weather radar on your tablet to pick through storms?", a: "No. It shows where the weather was, and may be 15 to 20 minutes older than the display says. I use it to go around the whole area." } ] },
+    { id: "ice", name: "Icing", acs: "PA.I.C.K3i", weak: true, learn: "Ice needs liquid water and air below freezing.", src: "Aviation Weather Handbook 20.3",
+      oral: [
+        { id: "ice-oral1", q: "When do you expect structural icing?", a: "Flying through liquid water, like clouds or rain, when it's below freezing. The way out is to leave the wet air or find warmer air." },
+        { id: "ice-oral2", q: "What's the difference between rime and clear ice?", a: "Rime is rough and milky, from small drops that freeze at once. Clear is glossy, from large drops that freeze slowly. Clear is more hazardous." } ] },
+    { id: "frost", name: "Frost", acs: "PA.I.C.K3k", weak: true, learn: "Frost as thin as sandpaper can cut lift 30 percent.", src: "Aviation Weather Handbook 20.3.10",
+      oral: [
+        { id: "frost-oral1", q: "There's thin frost on the wing. Can you go?", a: "No, I remove it first. Frost no rougher than coarse sandpaper can cut lift by 30 percent and raise drag up to 40 percent." } ] },
+    { id: "fronts", name: "Fronts", acs: "PA.I.C.K3e", learn: "Cold fronts move fast with showers. Warm fronts bring low clouds.", src: "Aviation Weather Handbook 11.3",
+      oral: [
+        { id: "fronts-oral1", q: "How does cold front weather differ from warm front weather?", a: "Cold fronts move faster and often bring a narrow band of showers and storms, then clearing and gusty wind. Warm fronts bring wide layers of cloud, steady precipitation and poor visibility." } ] },
+    { id: "stable", name: "Stable air", acs: "PA.I.C.K3a", learn: "Stable air is smooth but hazy. Unstable air is bumpy but clear.", src: "PHAK Ch. 12",
+      oral: [
+        { id: "stable-oral1", q: "How can you tell stable air from unstable air?", a: "Stable: flat clouds, fog and poor visibility. Unstable: puffy clouds, showers, turbulence and good visibility." } ] },
+    { id: "fogs", name: "Kinds of fog", acs: "PA.I.C.K3j", learn: "Radiation fog forms on clear, calm nights over land.", src: "Aviation Weather Handbook 18.1.1.1",
+      oral: [
+        { id: "fogs-oral1", q: "How do radiation fog and advection fog differ?", a: "Radiation fog forms over land on clear nights with light wind. Advection fog forms when moist air moves over a colder surface. It can arrive any time and last longer." } ] },
+    { id: "isobars", name: "Surface chart", acs: "PA.I.C.K2b", learn: "Isobars packed close together mean strong wind.", src: "PHAK Ch. 12; Aviation Weather Handbook 25.2.3",
+      oral: [
+        { id: "isobars-oral1", q: "What does a surface analysis chart show you?", a: "Pressure lines called isobars, highs and lows, and fronts. Isobars close together mean strong wind. It shows what was observed, not a forecast." } ] },
+    { id: "gfa", name: "GFA tool", acs: "PA.I.C.K2d", learn: "The GFA is one map for clouds, visibility, ice, wind and storms.", src: "Aviation Weather Handbook 28.2",
+      oral: [
+        { id: "gfa-oral1", q: "What is the GFA?", a: "Graphical Forecasts for Aviation, on aviationweather.gov. One map of observations and forecasts, like clouds, flight category, icing, turbulence and wind." } ] },
+    { id: "must", name: "Required weather", acs: "PA.I.C.K1", learn: "Leaving the airport area? Weather reports and forecasts are required.", src: "14 CFR 91.103(a)",
+      oral: [
+        { id: "must-oral1", q: "Does a regulation make you check the weather?", a: "Yes, 91.103. For any flight not in the vicinity of an airport, preflight must include weather reports and forecasts." } ] },
+    { id: "mins", name: "Your own limits", acs: "PA.I.C.R1b", learn: "Set weather limits stricter than the law, and keep them.", src: "FAA-H-8083-2A Ch. 2",
+      oral: [
+        { id: "mins-oral1", q: "What are personal minimums?", a: "My own limits, stricter than the rules, based on my experience. I set them before the trip, not while looking at the weather." } ] },
+    { id: "vnr", name: "VFR not advised", acs: "PA.I.C.R2", learn: "“VFR flight not recommended” is advice. You decide.", src: "AIM 7-1-5",
+      oral: [
+        { id: "vnr-oral1", q: "The briefer says VFR flight not recommended. What do you do?", a: "It's advice, and the decision is mine. I'd find out which weather caused it, and would normally wait." } ] },
+    { id: "wave", name: "Mountain waves", acs: "PA.I.C.K3b", learn: "Strong wind over mountains can hide severe turbulence downwind.", src: "Aviation Weather Handbook 16.2",
+      oral: [
+        { id: "wave-oral1", q: "What's the danger of strong wind across a mountain ridge?", a: "Mountain waves, and rotors on the downwind side. Rotors can hold severe to extreme turbulence." } ] }
   ],
 
   /* ============================================================
@@ -502,6 +613,7 @@ window.CONTENT = {
        how   best    legal and smart
              costly  legal, but you spent more than you had to
              bad     not legal (add "risky: true" if it is legal but unwise)
+     "quiz: true" is a plain right-or-wrong question
      ============================================================ */
   events: [
     { id: "ev-permit", fact: "permit", src: "14 CFR 21.197(a); PHAK Ch. 9",
@@ -707,7 +819,337 @@ window.CONTENT = {
       q: "Renter has never flown this model and wants to go at night.",
       picks: [
         { say: "Daytime checkout first", how: "best", cash: 160, then: "Unfamiliar airplane plus night stacks up risk. Take one away." },
-        { say: "They're legal. Go", how: "bad", risky: true, cash: -280, then: "Legal, but two new risks at once is how trouble starts." } ] }
+        { say: "They're legal. Go", how: "bad", risky: true, cash: -280, then: "Legal, but two new risks at once is how trouble starts." } ] },
+
+    /* ---------- weather ---------- */
+    { id: "wx-ceil1", fact: "ceiling", src: "Aviation Weather Handbook 24.4.3.9", quiz: true,
+      q: "FEW008 SCT012 BKN025 OVC040. What's the ceiling?",
+      picks: [
+        { say: "2,500 feet", how: "best", cash: 120, then: "The ceiling is the lowest broken or overcast layer." },
+        { say: "800 feet", how: "bad", cash: -100, then: "A few clouds aren't a ceiling. Look for broken or overcast." },
+        { say: "1,200 feet", how: "bad", cash: -100, then: "Scattered isn't a ceiling. Look for broken or overcast." } ] },
+    { id: "wx-ceil2", fact: "ceiling", src: "Aviation Weather Handbook 24.4.3.9", quiz: true,
+      q: "Thick fog. The METAR says VV003. Is there a ceiling?",
+      picks: [
+        { say: "Yes, 300 feet", how: "best", cash: 120, then: "VV is vertical visibility. In a hidden sky, that's the ceiling." },
+        { say: "No, that's just visibility", how: "bad", cash: -100, then: "VV counts. When the sky is hidden, it's the ceiling." } ] },
+    { id: "wx-height1", fact: "height", src: "Aviation Weather Handbook 24.4.3.9", quiz: true,
+      q: "Your field sits at 300 feet. Clouds are BKN012. What will your altimeter read there?",
+      picks: [
+        { say: "1,500 feet", how: "best", cash: 120, then: "1,200 above the ground, plus 300 feet of field elevation." },
+        { say: "1,200 feet", how: "bad", cash: -100, then: "METAR heights are above the ground. Add the field elevation." } ] },
+    { id: "wx-vis1", fact: "vismin", src: "14 CFR 91.155(c), (d)",
+      q: "Our Class D field reports 2 1/2 miles in mist. A renter wants VFR.",
+      picks: [
+        { say: "Wait for 3 miles", how: "best", cash: 120, then: "VFR takeoffs in Class D need 3 miles of visibility." },
+        { say: "Fine, they know the area", how: "bad", cash: -250, then: "Knowing the area doesn't help. Class D needs 3 miles." } ] },
+    { id: "wx-vis2", fact: "vismin", src: "14 CFR 91.155(c), (d)",
+      q: "Class D. Ceiling 900 feet, visibility 10 miles. Go VFR beneath it?",
+      picks: [
+        { say: "No, wait for 1,000 feet", how: "best", cash: 120, then: "Great visibility doesn't fix a ceiling under 1,000 feet." },
+        { say: "Yes, 10 miles is plenty", how: "bad", cash: -250, then: "You need both: 3 miles and a 1,000-foot ceiling." } ] },
+    { id: "wx-cat1", fact: "cats", src: "AIM 7-1-7; FAA-H-8083-2A Fig. 2-1", quiz: true,
+      q: "Ceiling 2,000 feet, visibility 10 miles. What flight category?",
+      picks: [
+        { say: "Marginal VFR", how: "best", cash: 120, then: "A 1,000 to 3,000 foot ceiling is marginal VFR." },
+        { say: "VFR", how: "bad", cash: -100, then: "VFR needs a ceiling above 3,000 feet and over 5 miles." },
+        { say: "IFR", how: "bad", cash: -100, then: "IFR is a ceiling below 1,000 feet, or under 3 miles." } ] },
+    { id: "wx-cat2", fact: "cats", src: "AIM 7-1-7; FAA-H-8083-2A Fig. 2-1", quiz: true,
+      q: "Ceiling 800 feet, visibility 10 miles. What flight category?",
+      picks: [
+        { say: "IFR", how: "best", cash: 120, then: "The worse number wins. A ceiling below 1,000 feet is IFR." },
+        { say: "VFR, look at that visibility", how: "bad", cash: -100, then: "The worse number wins, and that ceiling is below 1,000 feet." } ] },
+    { id: "wx-wind1", fact: "wxwind", src: "Aviation Weather Handbook 24.4.3.5; AIM 7-1-10", quiz: true,
+      q: "The METAR says 18015G25KT. What's the wind?",
+      picks: [
+        { say: "From the south, gusting to 25", how: "best", cash: 120, then: "180 is where it comes from. G25 is the gust." },
+        { say: "Toward the south, gusting to 25", how: "bad", cash: -100, then: "Wind is always named for where it comes from." } ] },
+    { id: "wx-wind2", fact: "wxwind", src: "AIM 7-1-10; Aviation Weather Handbook 24.4.3.5", quiz: true,
+      q: "Which wind is magnetic, like your runway numbers?",
+      picks: [
+        { say: "The one the ATIS says out loud", how: "best", cash: 120, then: "If you hear it, it's magnetic. If you read it, it's true." },
+        { say: "The one printed in the METAR", how: "bad", cash: -100, then: "Printed METAR wind is true. The ATIS voice is magnetic." } ] },
+    { id: "wx-code1", fact: "codes", src: "Aviation Weather Handbook 24.4.3.8", quiz: true,
+      q: "The METAR says 4SM BR. What is BR?",
+      picks: [
+        { say: "Mist", how: "best", cash: 120, then: "BR is mist. Think “baby rain.”" },
+        { say: "Blowing rain", how: "bad", cash: -100, then: "Rain is RA. BR is mist." } ] },
+    { id: "wx-code2", fact: "codes", src: "Aviation Weather Handbook 24.4.3.8", quiz: true,
+      q: "The METAR says +TSRA. What's at the field?",
+      picks: [
+        { say: "Thunderstorm, heavy rain", how: "best", cash: 120, then: "TS is thunderstorm, RA is rain, plus means heavy." },
+        { say: "Light rain showers", how: "bad", cash: -100, then: "Plus means heavy, and TS means thunderstorm." } ] },
+    { id: "wx-code3", fact: "codes", src: "Aviation Weather Handbook 24.4.3.8.2", quiz: true,
+      q: "The METAR says VCTS. Where's the thunderstorm?",
+      picks: [
+        { say: "5 to 10 miles away", how: "best", cash: 120, then: "VC means in the vicinity. That's 5 to 10 miles." },
+        { say: "Right overhead", how: "bad", cash: -100, then: "Overhead would be plain TS. VC means in the vicinity." } ] },
+    { id: "wx-zulu1", fact: "zulu", src: "Aviation Weather Handbook 24.4.3.3; AIM 4-2-12", quiz: true,
+      q: "It's January in Texas. Rain starts at 2100Z. What time is that?",
+      picks: [
+        { say: "3 PM", how: "best", cash: 120, then: "Subtract 6 hours from Zulu in Central Standard Time." },
+        { say: "9 PM", how: "bad", cash: -100, then: "2100Z is Zulu. Subtract 6 hours in winter." } ] },
+    { id: "wx-zulu2", fact: "zulu", src: "Aviation Weather Handbook 24.4.3.3; AIM 4-2-12", quiz: true,
+      q: "A METAR is stamped 181955Z. What does the 18 mean?",
+      picks: [
+        { say: "The day of the month", how: "best", cash: 120, then: "First two digits are the day. Then the time." },
+        { say: "6 PM", how: "bad", cash: -100, then: "The day comes first. The time here is 1955 Zulu." } ] },
+    { id: "wx-spread1", fact: "spread", src: "Aviation Weather Handbook 18.1.1", quiz: true,
+      q: "Sunset. Clear, calm, and the METAR shows 14/13. What's tonight's worry?",
+      picks: [
+        { say: "Fog", how: "best", cash: 120, then: "Temperature and dewpoint are one degree apart. Cooling air makes fog." },
+        { say: "Strong wind", how: "bad", cash: -100, then: "Look at 14/13. When those two meet, fog forms." } ] },
+    { id: "wx-taf1", fact: "taf", src: "Aviation Weather Handbook 27.4.2.10.1", quiz: true,
+      q: "TAF: FM182100 OVC006. You land at 2200Z on the 18th. What's there?",
+      picks: [
+        { say: "A 600-foot overcast", how: "best", cash: 120, then: "From 2100Z on, the new weather replaces the old." },
+        { say: "Whatever the line before said", how: "bad", cash: -100, then: "FM wipes out everything before it, starting at 2100Z." } ] },
+    { id: "wx-taf2", fact: "taf", src: "Aviation Weather Handbook 27.4.2.10.1", quiz: true,
+      q: "A TAF says 1812/1912. How long does it cover?",
+      picks: [
+        { say: "24 hours", how: "best", cash: 120, then: "Noon Zulu on the 18th to noon Zulu on the 19th." },
+        { say: "7 hours", how: "bad", cash: -100, then: "Those are day and hour: the 18th at 12Z." } ] },
+    { id: "wx-taf3", fact: "taf", src: "Aviation Weather Handbook 27.4.2.6", quiz: true,
+      q: "A TAF says P6SM. What's the visibility?",
+      picks: [
+        { say: "More than 6 miles", how: "best", cash: 120, then: "P means plus. It's the best a TAF shows." },
+        { say: "Exactly 6 miles", how: "bad", cash: -100, then: "P means plus, so more than 6 miles." } ] },
+    { id: "wx-tempo1", fact: "tempo", src: "Aviation Weather Handbook 27.4.2.10.2, 27.4.2.10.3", quiz: true,
+      q: "TEMPO 1820/1824 2SM TSRA. How long does each storm last?",
+      picks: [
+        { say: "An hour or less", how: "best", cash: 120, then: "TEMPO weather comes and goes within that time." },
+        { say: "All four hours", how: "bad", cash: -100, then: "That's the window. Each spell lasts an hour or less." } ] },
+    { id: "wx-tempo2", fact: "tempo", src: "Aviation Weather Handbook 27.4.2.10.2, 27.4.2.10.3", quiz: true,
+      q: "The TAF says PROB30 with TSRA. What does that tell you?",
+      picks: [
+        { say: "30 percent chance of storms", how: "best", cash: 120, then: "PROB30 is a 30 percent chance in that window." },
+        { say: "Storms in 30 minutes", how: "bad", cash: -100, then: "The 30 is percent, not minutes." } ] },
+    { id: "wx-fb1", fact: "fb", src: "Aviation Weather Handbook 27.2.1.1.1", quiz: true,
+      q: "Winds aloft at 6,000 feet: 2130-06. Read it.",
+      picks: [
+        { say: "210 degrees, 30 knots, minus 6", how: "best", cash: 120, then: "Two digits direction, two digits speed, then temperature." },
+        { say: "213 degrees, 6 knots", how: "bad", cash: -100, then: "Add a zero to the direction: 21 is 210 degrees." } ] },
+    { id: "wx-fb2", fact: "fb", src: "Aviation Weather Handbook 27.2.1.1.1", quiz: true,
+      q: "Winds aloft at 3,000 feet: 9900. What's the wind?",
+      picks: [
+        { say: "Light and variable", how: "best", cash: 120, then: "9900 means under 5 knots, from no steady direction." },
+        { say: "990 degrees at zero", how: "bad", cash: -100, then: "9900 is a special code for light and variable." } ] },
+    { id: "wx-air1", fact: "airmet", src: "AIM 7-1-6", quiz: true,
+      q: "Which AIRMET warns of moderate turbulence?",
+      picks: [
+        { say: "Tango", how: "best", cash: 120, then: "T for Tango, T for turbulence." },
+        { say: "Sierra", how: "bad", cash: -100, then: "Sierra is IFR and hidden mountains. T is for turbulence." },
+        { say: "Zulu", how: "bad", cash: -100, then: "Zulu is icing. T is for turbulence." } ] },
+    { id: "wx-air2", fact: "airmet", src: "AIM 7-1-6", quiz: true,
+      q: "Which AIRMET should scare a VFR pilot most about visibility?",
+      picks: [
+        { say: "Sierra", how: "best", cash: 120, then: "Sierra: IFR conditions, and mountains hidden by weather." },
+        { say: "Tango", how: "bad", cash: -100, then: "Tango is turbulence. Sierra is low ceilings and visibility." } ] },
+    { id: "wx-air3", fact: "airmet", src: "AIM 7-1-6", quiz: true,
+      q: "Moderate icing is forecast. Which AIRMET?",
+      picks: [
+        { say: "Zulu", how: "best", cash: 120, then: "Zulu covers moderate icing and freezing levels." },
+        { say: "Sierra", how: "bad", cash: -100, then: "Sierra is IFR. Think Zulu, below zero." } ] },
+    { id: "wx-sig1", fact: "sigmet", src: "AIM 7-1-6", quiz: true,
+      q: "Severe icing, no thunderstorms. Which advisory comes out?",
+      picks: [
+        { say: "SIGMET", how: "best", cash: 120, then: "Severe, but not from storms, makes it a SIGMET." },
+        { say: "AIRMET", how: "bad", cash: -100, then: "AIRMETs cover moderate icing. Severe gets a SIGMET." },
+        { say: "Convective SIGMET", how: "bad", cash: -100, then: "Convective means thunderstorms. There are none here." } ] },
+    { id: "wx-sig2", fact: "sigmet", src: "AIM 7-1-6", quiz: true,
+      q: "Severe turbulence in clear air. Which advisory?",
+      picks: [
+        { say: "SIGMET", how: "best", cash: 120, then: "Severe turbulence without thunderstorms is a SIGMET." },
+        { say: "AIRMET Tango", how: "bad", cash: -100, then: "Tango is moderate. Severe moves up to a SIGMET." } ] },
+    { id: "wx-conv1", fact: "conv", src: "AIM 7-1-6", quiz: true,
+      q: "A line of thunderstorms is moving in. Which advisory?",
+      picks: [
+        { say: "Convective SIGMET", how: "best", cash: 120, then: "Convective means thunderstorms. Lines of them always count." },
+        { say: "SIGMET", how: "bad", cash: -100, then: "Over the lower 48, storms get their own: Convective SIGMET." },
+        { say: "AIRMET Tango", how: "bad", cash: -100, then: "AIRMETs cover moderate hazards. Storm lines are far worse." } ] },
+    { id: "wx-conv2", fact: "conv", src: "AIM 7-1-6", quiz: true,
+      q: "A Convective SIGMET says only “line of storms.” What else is implied?",
+      picks: [
+        { say: "Severe turbulence, ice, wind shear", how: "best", cash: 120, then: "Every Convective SIGMET implies all three, even if not listed." },
+        { say: "Nothing. It lists it all", how: "bad", cash: -100, then: "Severe turbulence, severe icing and wind shear always come with it." } ] },
+    { id: "wx-pirep1", fact: "pirep", src: "Aviation Weather Handbook 24.5.1", quiz: true,
+      q: "You see a pilot report marked UUA. What does it mean?",
+      picks: [
+        { say: "Urgent", how: "best", cash: 120, then: "UUA is urgent, like severe turbulence or hail." },
+        { say: "Routine", how: "bad", cash: -100, then: "Routine is UA. The extra U means urgent." } ] },
+    { id: "wx-pirep2", fact: "pirep", src: "Aviation Weather Handbook 24.5.1", quiz: true,
+      q: "Bumps were forecast. Your ride was smooth. Report it?",
+      picks: [
+        { say: "Yes, good news helps too", how: "best", cash: 120, then: "Reports of good conditions help pilots and forecasters." },
+        { say: "No, only report trouble", how: "bad", cash: -100, then: "Any report helps, good or bad." } ] },
+    { id: "wx-brief1", fact: "brief", src: "AIM 7-1-5", quiz: true,
+      q: "You leave in 8 hours. Which briefing do you ask for?",
+      picks: [
+        { say: "Outlook", how: "best", cash: 120, then: "Outlook is for trips six or more hours away." },
+        { say: "Abbreviated", how: "bad", cash: -100, then: "That one updates an earlier briefing. This is outlook time." },
+        { say: "Standard", how: "bad", cash: -100, then: "Get that one closer to departure. First, the outlook." } ] },
+    { id: "wx-brief2", fact: "brief", src: "AIM 7-1-5", quiz: true,
+      q: "You got a full briefing earlier. You just want the changes.",
+      picks: [
+        { say: "Abbreviated", how: "best", cash: 120, then: "Abbreviated updates what you already have." },
+        { say: "Outlook", how: "bad", cash: -100, then: "Outlook is for trips six or more hours away." } ] },
+    { id: "wx-outlook1", fact: "outlook", src: "Aviation Weather Handbook 27.17.1", quiz: true,
+      q: "Trip is in five days. What shows the severe storm risk?",
+      picks: [
+        { say: "Convective Outlook", how: "best", cash: 120, then: "It covers storm risk for the next eight days." },
+        { say: "Convective SIGMET", how: "bad", cash: -100, then: "Those cover storms happening now, not five days out." } ] },
+    { id: "wx-storm1", fact: "storm20", src: "AIM 7-1-27", quiz: true,
+      q: "Severe storm ahead. How wide do you go around it?",
+      picks: [
+        { say: "At least 20 miles", how: "best", cash: 120, then: "Hail and turbulence reach far outside the cloud." },
+        { say: "5 miles is plenty", how: "bad", cash: -100, then: "Too close. The FAA says at least 20 miles." } ] },
+    { id: "wx-storm2", fact: "storm20", src: "AIM 7-1-27",
+      q: "You can see clear sky on the far side of a storm. Fly under it?",
+      picks: [
+        { say: "No, go around", how: "best", cash: 120, then: "Turbulence and wind shear can hide under a storm." },
+        { say: "Yes, I can see through", how: "bad", risky: true, cash: -250, then: "Seeing through doesn't make it safe. Wind shear hides there." } ] },
+    { id: "wx-lift1", fact: "lift", src: "Aviation Weather Handbook 22.2", quiz: true,
+      q: "Air is humid and unstable. What's missing for a thunderstorm?",
+      picks: [
+        { say: "Something to lift the air", how: "best", cash: 120, then: "Moisture, unstable air and lift. A front can do it." },
+        { say: "Cold ground", how: "bad", cash: -100, then: "The third ingredient is lift, like a front." } ] },
+    { id: "wx-stage1", fact: "stages", src: "Aviation Weather Handbook 22.3", quiz: true,
+      q: "Rain just reached the ground under a building storm. Which stage?",
+      picks: [
+        { say: "Mature, the dangerous one", how: "best", cash: 120, then: "Rain at the ground marks the mature stage. Hazards peak." },
+        { say: "Dissipating, it's dying", how: "bad", cash: -100, then: "It isn't dying yet. Rain reaching the ground means mature." } ] },
+    { id: "wx-micro1", fact: "micro", src: "Aviation Weather Handbook 22.7.3",
+      q: "Virga above the runway, and a ring of blowing dust. Take off?",
+      picks: [
+        { say: "Wait. That's microburst territory", how: "best", cash: 120, then: "Those are classic microburst clues. Most last 5 to 15 minutes." },
+        { say: "Go. No rain on the ground", how: "bad", risky: true, cash: -250, then: "Dry microbursts exist. Virga and dust rings are the clues." } ] },
+    { id: "wx-radar1", fact: "radar", src: "AIM 7-1-27",
+      q: "Tablet radar shows a gap in the storms. It says 2 minutes old.",
+      picks: [
+        { say: "Go around the whole area", how: "best", cash: 120, then: "The real picture may be 15 to 20 minutes older." },
+        { say: "Shoot the gap", how: "bad", risky: true, cash: -250, then: "The gap may be gone. That picture can be old." } ] },
+    { id: "wx-ice1", fact: "ice", src: "Aviation Weather Handbook 20.3", quiz: true,
+      q: "You drift near a cloud. It's minus 5 outside. What's the risk inside?",
+      picks: [
+        { say: "Ice on the wings", how: "best", cash: 120, then: "Liquid water plus below freezing means structural ice." },
+        { say: "None. It's too cold for ice", how: "bad", cash: -100, then: "Cloud drops can stay liquid below freezing, then freeze on you." } ] },
+    { id: "wx-ice2", fact: "ice", src: "Aviation Weather Handbook 20.3", quiz: true,
+      q: "Which ice is more dangerous?",
+      picks: [
+        { say: "Clear ice", how: "best", cash: 120, then: "It spreads, disrupts airflow, and is hard to see." },
+        { say: "Rime ice", how: "bad", cash: -100, then: "Rime is rough and milky. Clear ice is worse." } ] },
+    { id: "wx-frost1", fact: "frost", src: "Aviation Weather Handbook 20.3.10",
+      q: "Cold morning. Thin frost on the wings. The renter is in a hurry.",
+      picks: [
+        { say: "Clean it off first", how: "best", cash: 120, then: "Thin frost can cut lift by 30 percent." },
+        { say: "It'll blow off on takeoff", how: "bad", risky: true, cash: -250, then: "Don't bet on it. Thin frost can cut lift 30 percent." } ] },
+    { id: "wx-front1", fact: "fronts", src: "Aviation Weather Handbook 11.3", quiz: true,
+      q: "A cold front just went through. What do you expect?",
+      picks: [
+        { say: "Clearing, cooler, gusty", how: "best", cash: 120, then: "Fast fronts often clear quickly and leave gusty wind." },
+        { say: "Days of low clouds and drizzle", how: "bad", cash: -100, then: "That's more like a warm front." } ] },
+    { id: "wx-front2", fact: "fronts", src: "Aviation Weather Handbook 11.3", quiz: true,
+      q: "A warm front is coming. What weather leads it in?",
+      picks: [
+        { say: "Low clouds, rain, poor visibility", how: "best", cash: 120, then: "Warm fronts are slow, with wide layers of cloud." },
+        { say: "A quick line of storms, then clear", how: "bad", cash: -100, then: "That's more like a cold front." } ] },
+    { id: "wx-stable1", fact: "stable", src: "PHAK Ch. 12", quiz: true,
+      q: "Puffy clouds, bumps, and you can see forever. What kind of air?",
+      picks: [
+        { say: "Unstable", how: "best", cash: 120, then: "Rising air makes bumps and showers, and clears the haze." },
+        { say: "Stable", how: "bad", cash: -100, then: "Stable air is smooth, with haze or flat clouds." } ] },
+    { id: "wx-stable2", fact: "stable", src: "PHAK Ch. 12", quiz: true,
+      q: "Smooth ride, but hazy with flat gray clouds. What kind of air?",
+      picks: [
+        { say: "Stable", how: "best", cash: 120, then: "Stable air stays put, so it traps the haze." },
+        { say: "Unstable", how: "bad", cash: -100, then: "Unstable air is bumpy, with good visibility." } ] },
+    { id: "wx-fog1", fact: "fogs", src: "Aviation Weather Handbook 18.1.1.1", quiz: true,
+      q: "Clear, calm night over damp ground. Which fog shows up?",
+      picks: [
+        { say: "Radiation fog", how: "best", cash: 120, then: "The ground cools, and chills the air above it." },
+        { say: "Advection fog", how: "bad", cash: -100, then: "That one needs moist air moving over a colder surface." } ] },
+    { id: "wx-fog2", fact: "fogs", src: "Aviation Weather Handbook 18.1.1.1", quiz: true,
+      q: "Moist Gulf air blows over cold winter ground. Which fog?",
+      picks: [
+        { say: "Advection fog", how: "best", cash: 120, then: "Moving moist air over cold ground. It can last." },
+        { say: "Radiation fog", how: "bad", cash: -100, then: "That one likes calm, clear nights. This air is moving." } ] },
+    { id: "wx-iso1", fact: "isobars", src: "PHAK Ch. 12; Aviation Weather Handbook 25.2.3", quiz: true,
+      q: "On the surface chart, isobars are packed tight. What do you expect?",
+      picks: [
+        { say: "Strong wind", how: "best", cash: 120, then: "Close isobars mean pressure changes fast, so wind is strong." },
+        { say: "Calm air", how: "bad", cash: -100, then: "Widely spaced isobars mean light wind. These are tight." } ] },
+    { id: "wx-gfa1", fact: "gfa", src: "Aviation Weather Handbook 28.2", quiz: true,
+      q: "You want clouds, visibility, ice and wind forecasts on one map.",
+      picks: [
+        { say: "Open the GFA", how: "best", cash: 120, then: "Graphical Forecasts for Aviation, at aviationweather.gov." },
+        { say: "Open the TAF", how: "bad", cash: -100, then: "A TAF covers just one airport, in code." } ] },
+    { id: "wx-must1", fact: "must", src: "14 CFR 91.103(a)",
+      q: "A renter is flying to Waco. Sky is blue. Must they check weather?",
+      picks: [
+        { say: "Yes, reports and forecasts", how: "best", cash: 120, then: "Any flight away from the airport area requires both." },
+        { say: "No, it's a clear VFR day", how: "bad", cash: -250, then: "It's still required for any flight leaving the airport area." } ] },
+    { id: "wx-mins1", fact: "mins", src: "FAA-H-8083-2A Ch. 2",
+      q: "Your own limit is a 3,000-foot ceiling. Today it's 2,000. Legal, though.",
+      picks: [
+        { say: "Stay home", how: "best", cash: 120, then: "Your limits are for exactly this moment." },
+        { say: "Legal is legal. Go", how: "bad", risky: true, cash: -250, then: "Legal, but you set that number for a reason." } ] },
+    { id: "wx-vnr1", fact: "vnr", src: "AIM 7-1-5", quiz: true,
+      q: "The briefer says “VFR flight not recommended.” What does that mean?",
+      picks: [
+        { say: "It's advice. I decide", how: "best", cash: 120, then: "The final call is always the pilot's. Take it seriously." },
+        { say: "I'm not allowed to go", how: "bad", cash: -100, then: "It's advice only. But find out why they said it." } ] },
+    { id: "wx-wave1", fact: "wave", src: "Aviation Weather Handbook 16.2", quiz: true,
+      q: "Strong wind across a mountain ridge. Where's the worst turbulence?",
+      picks: [
+        { say: "Downwind, near or below the ridge", how: "best", cash: 120, then: "Rotors form there, with severe to extreme turbulence." },
+        { say: "Upwind side", how: "bad", cash: -100, then: "The danger is downwind, where rotors form." } ] }
+  ],
+
+  /* ============================================================
+     WEATHER: one line of weather that can show up on any trip.
+       bad    what it says when it's a problem
+       trap   looks bad but isn't: [what it says, why it's fine]
+       good   what it says when it's fine.   {d} becomes today's day
+       on     trips where "bad" really is bad
+       hide   trips where this line never shows
+       cold   only December through February
+     ============================================================ */
+  weather: [
+    { id: "w-ceil", fact: "ceiling", label: "METAR at our field (Class D)", src: "14 CFR 91.155(c); Aviation Weather Handbook 24.4.3.9", bad: ["10SM BKN008", "10SM OVC009", "8SM FEW004 BKN007", "6SM BR OVC006"], trap: [["10SM SCT008", "Scattered isn't a ceiling. Just stay clear of those clouds."], ["10SM FEW006 SCT009", "Few and scattered aren't a ceiling. Just stay clear of them."]], good: ["10SM BKN045", "10SM SCT035", "10SM CLR"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight"], why: "A ceiling under 1,000 feet stops VFR in Class D.", legal: "The 1,000-foot ceiling rule is for VFR. This trip is IFR.", fix: {say: "Wait for better weather", cost: 20} },
+    { id: "w-vis", fact: "vismin", label: "METAR at our field (Class D)", src: "14 CFR 91.155(d)", bad: ["2SM BR SCT040", "2 1/2SM HZ CLR", "1 1/2SM BR CLR"], trap: [["3SM HZ SCT060", "Three miles is exactly the Class D minimum. Legal, but marginal."]], good: ["10SM SCT050", "9SM CLR"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight"], why: "VFR takeoffs in Class D need at least 3 miles of visibility.", legal: "The 3-mile rule is for VFR. This trip is IFR.", fix: {say: "Wait for better weather", cost: 20} },
+    { id: "w-conv", fact: "conv", label: "Advisory on your route", src: "AIM 7-1-6", bad: ["Convective SIGMET"], good: ["None"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight", "ifr"], why: "A Convective SIGMET means dangerous storms, severe turbulence and wind shear.", fix: {say: "Wait for better weather", cost: 30} },
+    { id: "w-taf", fact: "taf", label: "TAF where you land, at 2130Z", src: "Aviation Weather Handbook 27.4.2.10.1", bad: ["P6SM SKC FM{d}1900 OVC005", "P6SM SCT040 FM{d}2000 OVC004"], trap: [["P6SM SKC FM{d}2330 OVC005", "That change comes two hours after you land."]], good: ["P6SM SCT050", "P6SM SKC"], on: ["day", "lesson", "rday", "rpax"], hide: ["night", "rnsolo", "rnight", "ifr"], why: "FM means the low clouds replace the clear sky before you land.", fix: {say: "Wait for better weather", cost: 30} },
+    { id: "w-air", fact: "airmet", label: "AIRMET on your route (at 4,500 feet)", src: "AIM 7-1-6", bad: ["Sierra, for IFR conditions"], trap: [["Zulu, ice 12,000 to 16,000 ft", "That ice is far above you. Zulu means icing."]], good: ["None"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight"], hide: ["ifr"], why: "AIRMET Sierra means low ceilings or poor visibility on your route.", fix: {say: "Wait for better weather", cost: 30} },
+    { id: "w-storm", fact: "storm20", label: "Severe storm, distance from route", src: "AIM 7-1-27", bad: ["8 miles", "12 miles", "15 miles"], trap: [["25 miles", "The FAA says stay at least 20 miles away. You are."]], good: ["None anywhere near"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight", "ifr"], why: "Stay at least 20 miles from a severe thunderstorm.", fix: {say: "Wait for better weather", cost: 30} },
+    { id: "w-sig", fact: "sigmet", label: "SIGMET on your route", src: "AIM 7-1-6", bad: ["Severe turbulence", "Severe icing", "Dust storm, 1 mile visibility"], good: ["None"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight", "ifr"], why: "A SIGMET warns of severe weather that isn't a thunderstorm.", fix: {say: "Wait for better weather", cost: 30} },
+    { id: "w-frost", fact: "frost", cold: true, label: "Wings at preflight", src: "Aviation Weather Handbook 20.3.10", bad: ["Thin layer of frost"], good: ["Clean and dry"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight", "ifr"], why: "Frost as thin as sandpaper can cut lift 30 percent.", fix: {say: "Clear off the frost", cost: 20} },
+    { id: "w-fog", fact: "spread", needs: "night", label: "METAR where you land, clear and calm", src: "Aviation Weather Handbook 18.1.1", bad: ["Temp/dewpoint 12/12", "Temp/dewpoint 09/08"], good: ["Temp/dewpoint 18/06"], on: ["night", "rnsolo", "rnight"], hide: ["day", "lesson", "rday", "rpax", "ifr"], why: "Temperature and dewpoint that close means fog is likely.", fix: {say: "Wait for better weather", cost: 30} }
+  ],
+
+  /* ============================================================
+     UPGRADES: pick one after every few good calls. You keep them.
+       rent   extra pay per renter      own    extra on your own trips
+       all    extra on every trip       night  extra on night trips
+       smart  extra per good call       fix, fine, wait, talk, rush: times this
+     ============================================================ */
+  perkEvery: 5,
+  perks: [
+    { id: "dog", icon: "🐕", name: "Office dog", does: "Renters pay $20 more", adds: {rent: 20} },
+    { id: "sign", icon: "🪧", name: "Big road sign", does: "Every trip pays $15 more", adds: {all: 15} },
+    { id: "coffee", icon: "☕", name: "Fresh coffee", does: "Renters pay $20 more", adds: {rent: 20} },
+    { id: "paint", icon: "🎨", name: "New paint", does: "Your own trips pay $30 more", adds: {own: 30} },
+    { id: "mech", icon: "🔧", name: "Friendly mechanic", does: "Every fix costs half", adds: {fix: 0.5} },
+    { id: "snack", icon: "🍫", name: "Snack machine", does: "Every good call pays $15", adds: {smart: 15} },
+    { id: "sock", icon: "🎏", name: "Bigger windsock", does: "Waiting out weather is free", adds: {wait: 0} },
+    { id: "chair", icon: "🪑", name: "Examiner's chair", does: "Examiner visits pay double", adds: {talk: 2} },
+    { id: "insure", icon: "☂️", name: "Good insurance", does: "Fines cost half", adds: {fine: 0.5} },
+    { id: "phone", icon: "☎️", name: "Second phone line", does: "More rush jobs", adds: {rush: 1.7} },
+    { id: "bbq", icon: "🍖", name: "Saturday barbecue", does: "Every trip pays $20 more", adds: {all: 20} },
+    { id: "soap", icon: "🧽", name: "Airplane wash", does: "Your own trips pay $30 more", adds: {own: 30} },
+    { id: "car", icon: "🚗", name: "Loaner car", does: "Renters pay $30 more", adds: {rent: 30} },
+    { id: "lights", icon: "💡", name: "Runway lights", does: "Night trips pay $60 more", adds: {night: 60} },
+    { id: "sofa", icon: "🛋️", name: "Pilot lounge", does: "Renters pay $30 more", adds: {rent: 30} },
+    { id: "shirt", icon: "👕", name: "Team shirts", does: "Every good call pays $25", adds: {smart: 25} }
   ],
 
   /* ============================================================
@@ -716,10 +1158,10 @@ window.CONTENT = {
      ============================================================ */
   mission: "Turn one old airplane into a full flight school.",
   goals: [
-    { id: "night", cost: 900, name: "Night rentals", say: "Night trips pay more. Night rules apply." },
-    { id: "plane", cost: 1800, name: "Second airplane", say: "Twice the trips. Twice the paperwork." },
-    { id: "lesson", cost: 2600, name: "Paid lessons", say: "Your instructors teach in your airplanes. Watch the hours." },
-    { id: "plane", cost: 3800, name: "Third airplane", say: "Another set of clocks starts running." },
-    { id: "ifr", cost: 5000, name: "IFR rentals", say: "The best pay yet. The strictest paperwork." }
+    { id: "night", cost: 1900, name: "Night rentals", say: "Night trips pay more. Night rules apply." },
+    { id: "plane", cost: 2800, name: "Second airplane", say: "Twice the trips. Twice the paperwork." },
+    { id: "lesson", cost: 3800, name: "Paid lessons", say: "Your instructors teach in your airplanes. Watch the hours." },
+    { id: "plane", cost: 5200, name: "Third airplane", say: "Another set of clocks starts running." },
+    { id: "ifr", cost: 6800, name: "IFR rentals", say: "The best pay yet. The strictest paperwork." }
   ]
 };

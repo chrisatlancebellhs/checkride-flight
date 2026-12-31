@@ -25,7 +25,7 @@ const robot = ({ turns, skill, layout, seed, stopAt }) => {
   let lastBad = null, knows = {};
   for (let g = 0; g < turns * 8 && T.state().biz.n <= turns; g++) {
     const S = T.state(), B = S.biz, t = B.t; check(t.type + (t.renter ? "-renter" : "") + "/" + t.phase + (t.shown ? "/shown" : "") + (t.r && t.r.kind ? "/" + t.r.kind : ""));
-    if (stopAt && stopAt === t.type + (t.renter ? "-renter" : "") + "/" + t.phase + (t.r && t.r.kind ? "/" + t.r.kind : "") && (B.n > 25 || ["plan", "meet"].includes(t.type))) return out;
+    if (stopAt && stopAt === t.type + (t.renter ? "-renter" : "") + "/" + t.phase + (t.r && t.r.kind ? "/" + t.r.kind : "") && (B.n > 25 || ["plan", "meet"].includes(t.type)) && (stopAt !== "meet/ask" || t.sky)) return out;
     const good = Math.random() < skill;
     if (t.type === "job" && t.phase === "ask") {
       const p = T.subject(t), rows = t.rows.map(id => T.look(T.PAPER[id], p, t.trip));
@@ -40,7 +40,8 @@ const robot = ({ turns, skill, layout, seed, stopAt }) => {
     } else if (t.type === "job" && t.phase === "fix") $("#do").click();
     else if (t.type === "event" && t.phase === "ask") { out.events++; out.evs[t.id] = (out.evs[t.id] || 0) + 1; const e = C.events.find(e => e.id === t.id), k = good ? e.picks.findIndex(p => p.how === "best") : Math.floor(Math.random() * e.picks.length); $(`[data-k="${k}"]`).click(); }
     else if (t.type === "letter" && t.phase === "ask") { out.letters++; $("#open").click(); }
-    else if (t.type === "buy" && t.phase === "ask") { out.goals.push(B.n); $("#yes").click(); }
+    else if (t.type === "perk" && t.phase === "ask") { (out.perks = out.perks || []).push(B.n); $(".perk, #tip").click(); }
+    else if (t.type === "buy" && t.phase === "ask") { out.metAt = out.metAt || Object.values(S.facts).filter(f => f.seen).length; out.goals.push(B.n); $("#yes").click(); }
     else if (t.type === "oral" && !t.shown) { out.orals++; $("#show").click(); }
     else if (t.type === "oral") { $(good ? "[data-r=ok]" : "[data-r=miss]").click(); }
     else $("#next").click();
@@ -60,11 +61,11 @@ const robot = ({ turns, skill, layout, seed, stopAt }) => {
   const sizes = (w, h, seed) => async () => { const p = await open(w, h), r = await p.evaluate(robot, { turns: 260, skill: .75, layout: true, seed }); if (r.bad.length) console.log(r.bad.slice(0, 14).join("\n")); ok(!r.bad.length && !r.unfair.length && r.turns > 250, `${r.turns} turns fit at ${w}x${h}, ${Object.keys(r.seen).length} kinds of screen, every real problem visible`); await p.context().close(); };
 
   async function balance() {
-    const run = async (skill, seed) => { const p = await open(), r = await p.evaluate(robot, { turns: 120, skill, seed }); await p.context().close(); return r; };
+    const run = async (skill, seed) => { const p = await open(), r = await p.evaluate(robot, { turns: 220, skill, seed }); await p.context().close(); return r; };
     const [a, a2, m, g, g2] = await Promise.all([run(1, 1), run(1, 2), run(.8, 3), run(0, 4), run(0, 5)]);
-    for (const [n, r] of [["knows it all", a], ["knows it all", a2], ["80 percent", m], ["guesses", g], ["guesses", g2]]) console.log(`      ${n}: earned ${r.earned}, bought at turns ${r.goals}, planes ${r.planes}, ${r.jobs} trips, ${r.renters} renters (${r.badJobs} no-go, ${r.legalJobs} with traps), events ${r.events}, examiner ${r.orals}, letters ${r.letters}, topics met ${r.met}, strong ${r.strong}, same problem twice ${r.same}, annual on its last month ${r.annualEdge || 0}`);
+    for (const [n, r] of [["knows it all", a], ["knows it all", a2], ["80 percent", m], ["guesses", g], ["guesses", g2]]) console.log(`      ${n}: earned ${r.earned}, bought at turns ${r.goals}, planes ${r.planes}, ${r.jobs} trips, ${r.renters} renters (${r.badJobs} no-go, ${r.legalJobs} with traps), events ${r.events}, examiner ${r.orals}, letters ${r.letters}, topics met ${r.met}, strong ${r.strong}, same problem twice ${r.same}, annual on its last month ${r.annualEdge || 0}, upgrades at ${(r.perks || []).join()}, topics before night rentals ${r.metAt}`);
     console.log("      papers:", JSON.stringify(a.papers));
-    ok(a.earned > 2 * g.earned && a2.earned > 2 * g2.earned, "knowing the rules earns more than twice what guessing does"); ok(a.goals[0] <= 9, "first purchase within 9 turns"); ok(a.met === 30 && a2.met === 30, "all 30 topics come up within 120 turns " + a.unmet.concat(a2.unmet).join());
+    ok(a.earned > 2 * g.earned && a2.earned > 2 * g2.earned, "knowing the rules earns more than twice what guessing does"); ok(a.perks[0] <= 8 && a2.perks[0] <= 8, "first upgrade within 8 turns"); ok([a, a2].every(r => r.goals[0] >= 12 && r.goals[0] <= 24), "night rentals come after 12 to 24 turns"); ok(a.met === 63 && a2.met === 63, "all 63 topics come up within 220 turns " + a.unmet.concat(a2.unmet).join());
   }
   async function resume() {     // the phone kills the app at every kind of moment
     const p = await open(); let same = 0, n = 0; await shot(p, "00-home"); await p.click("#play");
@@ -72,7 +73,7 @@ const robot = ({ turns, skill, layout, seed, stopAt }) => {
       const s = await st(p), t = s.biz.t; if (i < 14) await shot(p, String(i + 1).padStart(2, "0") + "-" + t.type + "-" + t.phase);
       const a = await p.innerHTML("#app"); await p.goto("about:blank"); await p.goto(url); n++; if (a === await p.innerHTML("#app")) same++; else console.log("changed at", t.type, t.phase);
       if ((await st(p)).biz.n !== s.biz.n) continue;
-      if (t.type === "job" && t.phase === "ask") await p.click(i % 3 === 1 && !t.fixed.includes(t.rows[0]) ? ".file >> nth=0" : "#yes"); else if (t.type === "job" && t.phase === "fix") await p.click("#do"); else if (t.type === "event" && t.phase === "ask") await p.click(".pick >> nth=0"); else if (t.type === "oral") await p.click(t.shown ? "[data-r=ok]" : "#show"); else if (t.phase === "ask" && t.type !== "plan" && t.type !== "meet") await p.click("#open, #yes"); else await p.click("#next", { timeout: 1500 }).catch(() => {});
+      if (t.type === "job" && t.phase === "ask") await p.click(i % 3 === 1 && !t.fixed.includes(t.rows[0]) ? ".file >> nth=0" : "#yes"); else if (t.type === "job" && t.phase === "fix") await p.click("#do"); else if (t.type === "event" && t.phase === "ask") await p.click(".pick >> nth=0"); else if (t.type === "oral") await p.click(t.shown ? "[data-r=ok]" : "#show"); else if (t.phase === "ask" && t.type !== "plan" && t.type !== "meet") await p.click("#open, #yes, #tip, .pick.perk:first-child"); else await p.click("#next", { timeout: 1500 }).catch(() => {});
     }
     ok(same === n, `closed the app at ${n} different moments, came back to the same screen ${same} times`);
     await p.evaluate(() => history.pushState({}, "")); const before = (await st(p)).biz; await p.goBack(); ok((await st(p)).screen === "home", "back button goes home"); await shot(p, "91-home-later"); await settle(p); await p.click("#play"); ok(JSON.stringify((await st(p)).biz) === JSON.stringify(before), "PLAY picks up exactly where it was"); await p.context().close();
@@ -103,7 +104,7 @@ const robot = ({ turns, skill, layout, seed, stopAt }) => {
     await p.click("#play"); await settle(p); ok((await biz()).cash === 200, "a new business starts with $200"); await p.goBack(); await settle(p); await p.click("#again"); await settle(p); await p.click("#old"); await settle(p); ok((await biz()).cash === 777, "the old business can come back"); await p.context().close();
     const q = await open(320, 568); await q.evaluate(robot, { turns: 60, skill: .6, seed: 77 }); const wide = await q.evaluate(async () => { const S = window.__test.state(), out = []; S.screen = "back"; for (S.at = 0; S.at < S.log.length; S.at++) { window.__test.render(); if (document.querySelector(".past").scrollWidth > innerWidth || document.querySelector("#game").getBoundingClientRect().bottom > innerHeight) out.push(S.at); } return [S.log.length, out]; }); ok(wide[0] === 20 && !wide[1].length, "the last 20 answers all fit a small phone"); await q.context().close();
     // a save from the version before renters
-    const o = await open(); await o.evaluate(robot, { turns: 20, skill: 1, seed: 5 }); await o.evaluate(() => { const S = window.__test.state(); delete S.log; delete S.at; delete S.undo; delete S.old; const B = S.biz; delete B.met; delete B.rn; delete B.rkinds; B.t = { type: "plan", phase: "ask" }; S.screen = "home"; localStorage.setItem("checkride-flight-v1", JSON.stringify(S)); Storage.prototype.setItem = () => {}; }); await o.goto("about:blank"); await o.goto(url); const cash = (await st(o)).biz.cash; await o.click("#play"); await settle(o); await o.click("#next"); await settle(o); const z = await st(o); ok(z.biz.cash === cash && ["meet", "letter", "buy", "oral", "event"].includes(z.biz.t.type), "your current business carries on and renters arrive"); await o.context().close();
+    const o = await open(); await o.evaluate(robot, { turns: 20, skill: 1, seed: 5 }); await o.evaluate(() => { const S = window.__test.state(); delete S.log; delete S.at; delete S.undo; delete S.old; const B = S.biz; delete B.met; delete B.rn; delete B.rkinds; B.t = { type: "plan", phase: "ask" }; S.screen = "home"; localStorage.setItem("checkride-flight-v1", JSON.stringify(S)); Storage.prototype.setItem = () => {}; }); await o.goto("about:blank"); await o.goto(url); const cash = (await st(o)).biz.cash; await o.click("#play"); await settle(o); await o.click("#next"); await settle(o); const z = await st(o); ok(z.biz.cash === cash && ["meet", "letter", "buy", "oral", "event", "perk"].includes(z.biz.t.type), "your current business carries on and renters arrive"); await o.context().close();
   }
   async function reopened() {      // a real bug: reopening the link mid-game left no way to start over
     let p = await open(); const c = p.context(); await p.click("#play"); await settle(p); await p.click("#next"); await settle(p); await p.close();
@@ -125,6 +126,17 @@ const robot = ({ turns, skill, layout, seed, stopAt }) => {
       out.push(at(6, 7), at(6, 31), at(7, 1)); T.render(); out.push(document.querySelector("#app").innerText); pl.at.annual = 1 - 12; out.push(at(1, 28)); return out; });
     ok(r[0][0] === "ok" && r[1][0] === "ok" && r[1][1] && r[1][2] === "Jul 8, 2026" && /Good through Jul 31, 2027\nToday: Jul 31, 2027/.test(r[1][3]), "an annual done Jul 8, 2026 is still good on Jul 31, 2027"); ok(r[2][0] === "bad", "and is expired on Aug 1, 2027"); ok(/Today is Aug 1, 2027/.test(r[3]) && /Jul 8, 2026/.test(r[3]) && !/months ago/.test(r[3]), "the trip shows today's date and the inspection date"); ok(/Feb 28, 2027/.test(r[4][3]), "February ends on the 28th"); await p.context().close();
   }
+  async function weather() {      // reading the sky, and earning upgrades
+    const p = await open(), r = await p.evaluate(() => { const T = window.__test, C = window.CONTENT, S = T.state(), out = {}; document.querySelector("#play").click(); const B = S.biz, pl = B.planes[0], at = (k, i, trip) => { const q = T.PAPER["w-ceil"], v = [].concat(q[k][i]); pl.wx = { "w-ceil": [k, v[0], v[1]] }; return T.look(q, pl, trip).how; };
+      out.rules = [at("bad", 0, "day"), at("bad", 0, "ifr"), at("trap", 0, "day"), at("good", 0, "day")];
+      // every line of weather, on every trip it can show up on, says why
+      out.dumb = C.weather.flatMap(q => [...C.trips, ...C.rentals].filter(t => !(q.hide || []).includes(t.id)).filter(t => !q.on.includes(t.id) && !q.legal || (q.trap || []).some(v => !v[1])).map(t => q.id + t.id));
+      const play = (id, good) => { B.t = { type: "event", phase: "ask", id, order: [0, 1] }; T.render(); document.querySelector(`#app [data-k="${good ? 0 : 1}"]`).click(); };
+      B.good = 3; play("wx-air1", true); out.star = B.good; out.once = document.querySelector(".pips").textContent; play("wx-air1", false); out.kept = S.biz.good; out.answer = document.querySelector("#app").innerText; S.undo && document.querySelector("#undo").click();
+      const Z = S.biz; Z.good = 5; Z.cash = 10; T.nextTurn(); while (S.biz.t.type !== "perk") T.nextTurn(); out.two = document.querySelectorAll(".pick.perk").length; document.querySelector(".pick.perk").click(); out.got = S.biz.perks.length; out.left = S.biz.good; return out; });
+    ok(r.rules.join() === "bad,legal,legal,ok", "a low ceiling stops VFR, not IFR; scattered clouds aren't a ceiling"); ok(!r.dumb.length, "every weather call explains itself " + r.dumb.join());
+    ok(r.star === 4 && r.kept === 4 && /4|★★★★☆/.test(r.once), "a good call earns a star and a miss never takes one"); ok(/Answer: Tango/.test(r.answer), "a wrong weather answer shows the right one"); ok(r.two === 2 && r.got === 1 && r.left === 0, "five stars let you pick one of two upgrades"); await p.context().close();
+  }
   async function taps() {      // a real bug: a tap landing just as the screen changes
     const p = await open(); await p.click("#play"); await settle(p); await p.click("#next"); await settle(p);
     await p.evaluate(() => { const B = window.__test.state().biz, m = B.month; B.planes[0].at.xpdr = m; B.planes[0].at.annual = m; });
@@ -136,8 +148,10 @@ const robot = ({ turns, skill, layout, seed, stopAt }) => {
     const w = await p.evaluate(() => window.CONTENT.trips.map(t => t.when)); ok(w.every(x => /^(DAY|NIGHT) (VFR|IFR)/.test(x)), "every trip says day or night, VFR or IFR"); await p.context().close();
   }
   async function offline() { const p = await open(); await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForFunction(async () => (await (await caches.open("checkride-flight")).keys()).length >= 9); await p.context().setOffline(true); await p.goto("about:blank"); await p.goto(url); await p.click("#play"); await settle(p); await p.click("#next"); ok((await st(p)).biz.t.type === "job", "opens and plays with no signal"); await p.context().close(); }
-  async function gallery() { if (!shots) return; await Promise.all(["job/ask", "job/result/caught", "job/result/paid", "event/ask", "event/result", "letter/ask", "letter/result", "buy/ask", "buy/result", "job/result/warn", "job/result/missed", "plan/ask", "job-renter/ask", "job-renter/fix", "job-renter/result/caught", "job-renter/result/paid", "job-renter/result/safe", "meet/ask"].map(async (k, i) => { const p = await open(360, 640); await p.evaluate(robot, { turns: 300, skill: .7, seed: 11 + i, stopAt: k }); await shot(p, "7" + i.toString(36) + "-" + k.replace(/\//g, "-")); await p.context().close(); })); }
+  async function gallery() { if (!shots) return; await Promise.all(["job/ask", "job/result/caught", "job/result/paid", "event/ask", "event/result", "letter/ask", "letter/result", "buy/ask", "buy/result", "job/result/warn", "job/result/missed", "plan/ask", "job-renter/ask", "job-renter/fix", "job-renter/result/caught", "job-renter/result/paid", "job-renter/result/safe", "meet/ask", "perk/ask", "perk/result"].map(async (k, i) => { const p = await open(360, 640); await p.evaluate(robot, { turns: 300, skill: .7, seed: 11 + i, stopAt: k }); await shot(p, "7" + i.toString(36) + "-" + k.replace(/\//g, "-")); await p.context().close(); })); }
 
-  await Promise.all([sizes(320, 568, 21), sizes(360, 640, 22), sizes(412, 780, 23), balance, resume, extras, undoing, reopened, updates, dates, taps, offline, gallery].map(f => f().catch(e => ok(false, e.message.split("\n").slice(0, 4).join(" ")))));
+  // "a" or "b" as the last word runs half the tests, so two can run side by side
+  const half = process.argv[3], A = [sizes(320, 568, 21), sizes(360, 640, 22), sizes(412, 780, 23), gallery], Bs = [balance, resume, extras, undoing, reopened, updates, dates, weather, taps, offline];
+  await Promise.all((half === "a" ? A : half === "b" ? Bs : A.concat(Bs)).map(f => f().catch(e => ok(false, e.message.split("\n").slice(0, 4).join(" ")))));
   ok(!errs.length, "no script errors " + [...new Set(errs)].slice(0, 3).join("; ")); await b.close(); srv.close(); process.exit(fails ? 1 : 0);
 })();
