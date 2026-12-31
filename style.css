@@ -120,6 +120,11 @@ body.home #app { padding-top: calc(16px + env(safe-area-inset-top)); }
 .quick .cash { color: #fff; }
 .fb.meh { background: #E6ECF1; }
 
+/* ---------- learn more: one card for each thing that was on the screen ---------- */
+.card { border: 2px solid var(--line); border-left-width: 9px; border-radius: 10px; margin-top: 12px; background: #fff; color: #0B1520; } .card.ok { border-left-color: #00703C; } .card.bad { border-left-color: #B3261E; } .card.legal { border-left-color: #FFC90E; }
+.card > button, .card.pickd { display: block; width: 100%; text-align: left; font: inherit; font-size: 17px; line-height: 1.35; padding: 11px 12px; } .card > button { background: none; border: 0; color: inherit; } .card span { display: block; } .card .top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; font-size: 18px; } .card em { font-style: normal; font-weight: 800; font-size: 15px; flex: none; } .card.bad em { color: #B3261E; } .card.ok em { color: #00632F; }
+.card .say { margin-top: 5px; } .card .open { margin-top: 7px; color: #0B4FD6; font-weight: 800; font-size: 16px; } .inside { padding: 0 12px 12px; }
+
 /* ---------- chart symbols ---------- */
 .pic { background: #fff; border: 3px solid var(--line); border-radius: 12px; margin-top: 12px; padding: 8px; display: flex; justify-content: center; } .pic svg { width: 200px; max-width: 100%; height: 110px; display: block; }
 .pic.wide svg { width: 100%; height: auto; } .pic.wide + .plainly { margin-top: 14px; }

@@ -31,7 +31,7 @@ window.CONTENT = {
   checked: "2026-12-31",
 
   facts: [
-    { id: "xpdr", name: "Transponder", acs: "PA.I.B.K1b", weak: true,
+    { id: "xpdr", name: "Transponder", also: ["altim"], acs: "PA.I.B.K1b", weak: true,
       learn: "The transponder must be tested every 24 calendar months.",
       what: { say: "The transponder is a radio in your panel. It's where you set the four-digit code, like 1200. Radar on the ground sends out a signal, and your transponder answers by itself with that code. If it reports altitude, it sends that too. That's how a controller can tell which dot is you.", src: "AIM 4-5-2" },
       more: "The rule is about using the transponder, so it covers VFR flights too. Calendar months run through the end of the month: a test done March 5, 2026 is good through March 31, 2028. Don't mix it up with the altimeter and static test. That one also lasts 24 calendar months, but it's for IFR.",
@@ -44,7 +44,7 @@ window.CONTENT = {
           q: "Show me your transponder is legal to use today.",
           a: "I'd find the transponder test entry in the maintenance records and check it is within the last 24 calendar months." } ] },
 
-    { id: "altim", name: "Altimeter test", acs: "PA.I.B.K1b", weak: true,
+    { id: "altim", name: "Altimeter test", also: ["xpdr"], acs: "PA.I.B.K1b", weak: true,
       learn: "IFR needs the altimeter and static system tested every 24 calendar months.",
       what: { say: "The static system is a small hole in the airplane, plus thin tubes behind the panel. The hole is the static port. It lets still outside air reach three instruments: the altimeter, the vertical speed indicator and the airspeed indicator. Air pressure drops as you climb, and the altimeter turns that into feet. If the hole is blocked, the altimeter freezes at one altitude. The test checks for leaks, water and blockages, and checks that the altimeter reads right.", src: "PHAK Ch. 8; 14 CFR Part 43 App. E(a)(1), (a)(2)", pic: "static", tip: "On your next preflight, ask your instructor to show you the static port on your airplane." },
       more: "This test makes sure the altimeter and static system read correctly. It's required to fly IFR in controlled airspace, so an expired one doesn't stop a VFR flight. The transponder test is separate, and that one does apply to VFR.",
@@ -57,7 +57,7 @@ window.CONTENT = {
           q: "What does 91.411 require, and when?",
           a: "Each static system, altimeter, and automatic altitude reporting system tested within 24 calendar months. It is required to fly IFR in controlled airspace." } ] },
 
-    { id: "annual", name: "Annual", acs: "PA.I.B.K1b", weak: true,
+    { id: "annual", name: "Annual", also: ["hundred"], acs: "PA.I.B.K1b", weak: true,
       learn: "An annual is good for 12 calendar months.",
       more: "Go to the month of the last annual, then to the same month a year later. It's good through the last day of that month. Done July 8, 2026? Good through July 31, 2027. Once it runs out, you can't fly, not even to the mechanic, without a special flight permit.",
       src: "14 CFR 91.409(a); PHAK Ch. 9",
@@ -70,7 +70,7 @@ window.CONTENT = {
           q: "Show me this airplane's annual is current.",
           a: "I'd find the annual entry in the maintenance records. It must be within 12 calendar months and approved for return to service by an authorized person." } ] },
 
-    { id: "hundred", name: "100-hour", acs: "PA.I.B.K1b", weak: true,
+    { id: "hundred", name: "100-hour", also: ["annual"], acs: "PA.I.B.K1b", weak: true,
       learn: "Flying for hire, or a rented trainer with instructor, needs 100-hour inspections.",
       more: "Two cases need it: carrying people for hire, and giving instruction for hire in an airplane the instructor or school provides. It counts flight hours, not months. You may go up to 10 hours over, only to reach the place that does the inspection, and those extra hours come off the next 100. An annual can count as a 100-hour. A 100-hour can't count as an annual, unless someone authorized to do annuals does it and enters it as one.",
       src: "14 CFR 91.409(b)",
@@ -83,7 +83,7 @@ window.CONTENT = {
           q: "You overfly the 100-hour by six hours. Is that ever legal?",
           a: "Yes, but only while flying to a place where the inspection can be done, and never more than 10 hours over. The extra time counts against the next 100 hours." } ] },
 
-    { id: "elt", name: "ELT check", acs: "PA.I.B.K1b", weak: true,
+    { id: "elt", name: "ELT check", also: ["eltbat"], acs: "PA.I.B.K1b", weak: true,
       learn: "The ELT must be inspected every 12 calendar months.",
       what: { say: "ELT stands for emergency locator transmitter. It's a small battery-powered radio carried in the airplane. After a crash, it sends out a signal that helps searchers find you. The older ones use 121.5. The newer ones use 406 and can also say whose airplane it is.", src: "AIM 6-2-4" },
       more: "The ELT is the emergency beacon. There are two separate clocks. The inspection is every 12 calendar months. The battery has its own limits: more than 1 hour of use, or half its useful life. If the ELT is taken out for repair, you may fly up to 90 days with a log entry and a placard.",
@@ -96,7 +96,7 @@ window.CONTENT = {
           q: "How do you know your ELT is legal?",
           a: "The records show an ELT inspection within 12 calendar months. I also check the battery replacement date marked on the ELT and in the records." } ] },
 
-    { id: "eltbat", name: "ELT battery", acs: "PA.I.B.K1b", weak: true,
+    { id: "eltbat", name: "ELT battery", also: ["elt"], acs: "PA.I.B.K1b", weak: true,
       learn: "Replace the ELT battery after 1 hour's use or half its life.",
       more: "Whichever comes first: more than 1 hour of total use, or half its useful life gone. The hour adds up over time, so several short accidental activations can count. The new date must be marked on the ELT and entered in the records.",
       src: "14 CFR 91.207(c)",
@@ -105,7 +105,7 @@ window.CONTENT = {
           q: "When must the ELT battery be replaced or recharged?",
           a: "After more than 1 cumulative hour of use, or when 50 percent of its useful life is gone, whichever comes first. The new date goes on the ELT and in the records." } ] },
 
-    { id: "aviate", name: "AV1ATE", acs: "PA.I.B.K1b", weak: true,
+    { id: "aviate", name: "AV1ATE", also: ["annual", "hundred", "altim", "xpdr", "elt"], acs: "PA.I.B.K1b", weak: true,
       learn: "AV1ATE lists the inspections: Annual, VOR, 100-hour, Altimeter, Transponder, ELT.",
       more: "A memory trick for the inspections. Annual: 12 calendar months. VOR: 30 days, IFR use only. 100-hour: for hire. Altimeter and static: 24 calendar months, IFR. Transponder: 24 calendar months, whenever you use it. ELT: 12 calendar months. For a personal VFR day, think annual, transponder and ELT.",
       src: "14 CFR 91.171, 91.207, 91.409, 91.411, 91.413",
@@ -114,7 +114,7 @@ window.CONTENT = {
           q: "Which inspections does this airplane need for a personal VFR flight?",
           a: "The annual and the ELT inspection, each within 12 calendar months, and the transponder within 24 if I'll use it. VOR and altimeter tests are for IFR. The 100-hour is for hire or a provided trainer. ADs must be current too." } ] },
 
-    { id: "inop", name: "Broken items", acs: "PA.I.B.K3a", weak: true,
+    { id: "inop", name: "Broken items", also: ["equip"], acs: "PA.I.B.K3a", weak: true,
       learn: "Something's broken? First ask: does any rule require it for this flight?",
       more: "With no Minimum Equipment List, ask four questions. Is it part of the day VFR equipment the airplane was certified with? Is it required by the equipment list or Kinds of Operations list? Does 91.205 or another rule require it for this flight? Does an AD require it? One yes means no-go. All no? Remove or deactivate it, placard it, and a pilot or mechanic decides it isn't a hazard.",
       src: "14 CFR 91.213(d), 91.205(b)-(c)",
@@ -129,7 +129,7 @@ window.CONTENT = {
           q: "Your required gauge is broken. Is there any legal way home?",
           a: "Fix it, or ask the FAA for a special flight permit. 91.213(e) allows operating with inoperative equipment under a special flight permit." } ] },
 
-    { id: "equip", name: "VFR equipment", acs: "PA.I.B.K3", weak: true,
+    { id: "equip", name: "VFR equipment", also: ["inop"], acs: "PA.I.B.K3", weak: true,
       learn: "91.205 lists required VFR equipment. Night adds more to the day list.",
       more: "Paragraph (b) is day VFR. Paragraph (c) is night VFR, which means everything for day plus a few more items. So the same broken part can be fine at noon and a no-go at night. Position lights are the classic example.",
       src: "14 CFR 91.205(b)-(c)",
@@ -156,7 +156,7 @@ window.CONTENT = {
           q: "Name the day VFR equipment you must have.",
           a: "A TOMATO FLAMES. Altimeter, Tachometer, Oil pressure, Manifold pressure, Airspeed, Temperature, Oil temperature. Fuel gauges, Landing gear indicator, Anticollision lights, Magnetic compass, ELT, Safety belts. Some depend on the airplane. Shoulder harnesses are also required by manufacture date." } ] },
 
-    { id: "arrow", name: "ARROW", acs: "PA.I.B.K1a", weak: false,
+    { id: "arrow", name: "ARROW", also: ["certloc", "expire"], acs: "PA.I.B.K1a", weak: false,
       learn: "ARROW lists the papers that go with the airplane.",
       more: "ARROW is the paperwork that stays with the airplane, not the pilot. The radio license is mainly for flights outside the United States. Operating limitations can be the flight manual, placards, or instrument markings. Weight and balance must be the current one for this exact airplane.",
       src: "14 CFR 91.203, 91.9; 47 CFR 87.18; AFH Ch. 2",
@@ -165,7 +165,7 @@ window.CONTENT = {
           q: "Show me the documents that must be in this airplane.",
           a: "ARROW. Airworthiness certificate, Registration, Radio license if flying internationally, Operating limitations (flight manual, markings, placards), and current Weight and balance." } ] },
 
-    { id: "certloc", name: "Certificate spot", acs: "PA.I.B.S1", weak: false,
+    { id: "certloc", name: "Certificate spot", also: ["arrow"], acs: "PA.I.B.S1", weak: false,
       learn: "Display the airworthiness certificate at the cabin or cockpit entrance.",
       more: "Having it aboard isn't enough. It must be displayed at the cabin or cockpit entrance so passengers or crew can read it. The registration must be aboard too, but it doesn't have the same display rule.",
       src: "14 CFR 91.203(b)",
@@ -174,7 +174,7 @@ window.CONTENT = {
           q: "Where is your airworthiness certificate, and why there?",
           a: "At the cabin or cockpit entrance. 91.203 says it must be displayed there so passengers or crew can read it." } ] },
 
-    { id: "expire", name: "Registration", acs: "PA.I.B.K1a", weak: false,
+    { id: "expire", name: "Registration", also: ["arrow"], acs: "PA.I.B.K1a", weak: false,
       learn: "Registration lasts seven years. A standard airworthiness certificate has no set date.",
       more: "Registration has a date: seven years after the last day of the month it was issued. A standard airworthiness certificate has no date. It stays good as long as the airplane is maintained under the rules and registered in the United States.",
       src: "14 CFR 47.40(a), 21.181(a)",
@@ -183,7 +183,7 @@ window.CONTENT = {
           q: "When do your registration and airworthiness certificates expire?",
           a: "Registration expires seven years after the last day of the month it was issued. The standard airworthiness certificate has no set date. It stays effective while the airplane is maintained under Parts 43 and 91 and registered in the U.S." } ] },
 
-    { id: "who", name: "Who decides", acs: "PA.I.B.K1e", weak: false,
+    { id: "who", name: "Who decides", also: ["ad"], acs: "PA.I.B.K1e", weak: false,
       learn: "Owner or operator keeps it airworthy. The PIC decides if it's safe today.",
       more: "Two people, two jobs. The owner or operator is primarily responsible for keeping the airplane airworthy, including ADs. The pilot in command decides whether it's safe to fly today, and must stop the flight if something unairworthy happens.",
       src: "14 CFR 91.403(a), 91.7(b)",
@@ -208,7 +208,7 @@ window.CONTENT = {
           q: "How do you know this airplane's ADs are done?",
           a: "The maintenance records must show the current status of each applicable AD: the AD number, revision date, how it was complied with, and when any recurring action is next due." } ] },
 
-    { id: "permit", name: "Ferry permit", acs: "PA.I.B.K1d", weak: false,
+    { id: "permit", name: "Ferry permit", also: ["annual"], acs: "PA.I.B.K1d", weak: false,
       learn: "A special flight permit covers an unairworthy plane that can fly safely.",
       more: "People also call it a ferry permit. It's for an airplane that doesn't meet every requirement right now but can still fly safely. Common reasons are flying to a place for repairs or maintenance, or getting out of danger, like a storm. You ask the FAA first, then follow the limits on the permit.",
       src: "14 CFR 21.197(a)",
@@ -230,7 +230,7 @@ window.CONTENT = {
           a: "What I did, the date I finished, and my signature, certificate number, and kind of certificate. My signature approves it for return to service." } ] },
 
     /* ---------- Pilot Qualifications (ACS Area I, Task A) ---------- */
-    { id: "review", name: "Flight review", acs: "PA.I.A.K1", weak: false,
+    { id: "review", name: "Flight review", also: ["pax"], acs: "PA.I.A.K1", weak: false,
       learn: "You need a flight review every 24 calendar months to act as PIC.",
       more: "You need one within 24 calendar months to act as pilot in command, even alone. It's at least 1 hour of ground and 1 hour of flight with an instructor. Passing a checkride for a new certificate or rating in that time counts instead. So your private checkride starts your first clock.",
       src: "14 CFR 61.56(c)",
@@ -242,7 +242,7 @@ window.CONTENT = {
           q: "Is there any way to skip the flight review?",
           a: "Yes. Passing a checkride for a certificate or rating counts. So does finishing a phase of an FAA-sponsored pilot proficiency program. Either one has to be within the same 24 calendar months." } ] },
 
-    { id: "med", name: "Medical", acs: "PA.I.A.K3", weak: true,
+    { id: "med", name: "Medical", also: ["basic"], acs: "PA.I.A.K3", weak: true,
       learn: "A third-class medical lasts 60 calendar months, or 24 from age 40.",
       more: "What matters is your age on the day of the exam, not your age today. Under 40, a third-class lasts 60 calendar months. At 40 or older, 24. It ends on the last day of the month. A first or second-class medical lasts just as long when you're only using private privileges.",
       src: "14 CFR 61.23(d)(3)",
@@ -254,7 +254,7 @@ window.CONTENT = {
           q: "What class of medical does a private pilot need?",
           a: "At least a third-class, unless I'm flying under BasicMed. A first-class or second-class works too. For private flying they last just as long as a third-class." } ] },
 
-    { id: "pax", name: "Passengers", acs: "PA.I.A.K1", weak: false,
+    { id: "pax", name: "Passengers", also: ["nightpax"], acs: "PA.I.A.K1", weak: false,
       learn: "Passengers need you to have 3 takeoffs and landings in 90 days.",
       more: "Three takeoffs and three landings in the last 90 days, as the only one on the controls, in the same category and class. It's 90 days, not calendar months. The rule protects passengers, so you can fly alone to get current. In a tailwheel airplane, the landings must be to a full stop.",
       src: "14 CFR 61.57(a)",
@@ -266,7 +266,7 @@ window.CONTENT = {
           q: "You haven't flown in four months. Can you go fly alone?",
           a: "Yes, as long as my flight review and medical are good. The 90-day rule is about carrying people. I can go alone in the daytime and get my three takeoffs and landings." } ] },
 
-    { id: "nightpax", name: "Night landings", acs: "PA.I.A.K1", weak: true,
+    { id: "nightpax", name: "Night landings", also: ["pax"], acs: "PA.I.A.K1", weak: true,
       learn: "Night passengers need 3 takeoffs and 3 full-stop landings at night.",
       more: "This rule has its own meaning of night. For carrying passengers, it starts 1 hour after sunset and ends 1 hour before sunrise. The three landings must be to a full stop, in that time window. Touch-and-goes don't count.",
       src: "14 CFR 61.57(b)",
@@ -305,7 +305,7 @@ window.CONTENT = {
           q: "Can you ever be paid for a flight as a private pilot?",
           a: "Only in narrow cases. One is a business trip, if the flying is only incidental to my job and I'm not carrying passengers or property for pay." } ] },
 
-    { id: "endorse", name: "Endorsements", acs: "PA.I.A.K2", weak: false,
+    { id: "endorse", name: "Endorsements", also: ["newplane"], acs: "PA.I.A.K2", weak: false,
       learn: "Over 200 horsepower needs a one-time high-performance endorsement.",
       more: "High performance means an engine of more than 200 horsepower. Exactly 200 doesn't count. Complex is a different endorsement: retractable gear, flaps and a controllable propeller. Both are one-time logbook endorsements that don't expire.",
       src: "14 CFR 61.31(f)",
@@ -317,7 +317,7 @@ window.CONTENT = {
           q: "What is a complex airplane?",
           a: "For land airplanes: retractable landing gear, flaps, and a controllable pitch propeller. It also takes training and a one-time endorsement." } ] },
 
-    { id: "sick", name: "Fit to fly", acs: "PA.I.A.K3", weak: false,
+    { id: "sick", name: "Fit to fly", also: ["med"], acs: "PA.I.A.K3", weak: false,
       learn: "A medical condition can ground you even with a current medical certificate.",
       more: "A medical certificate says you were fit on exam day. If you know, or have reason to know, about a condition or medicine that would keep you from qualifying, you can't act as pilot in command. It doesn't matter what date is on the certificate.",
       src: "14 CFR 61.53(a)",
@@ -326,7 +326,7 @@ window.CONTENT = {
           q: "Your medical is current, but you start a new medicine. Can you fly?",
           a: "Not until I know. If the condition or the medicine means I couldn't meet the medical standards, I can't act as pilot in command, no matter what date is on the certificate. I'd ask my aviation medical examiner." } ] },
 
-    { id: "basic", name: "BasicMed", acs: "PA.I.A.K5", weak: false,
+    { id: "basic", name: "BasicMed", also: ["med"], acs: "PA.I.A.K5", weak: false,
       learn: "BasicMed needs a course every 24 calendar months, an exam every 48.",
       more: "BasicMed lets you keep flying without renewing your FAA medical. It isn't a way to skip your first one. You must have held an FAA medical at some point after July 14, 2006. That date is written into the rule and never moves. The medical can be expired, but it can't have been suspended or revoked. After that: a driver's license, a course every 24 calendar months, and a doctor's exam every 48.",
       src: "14 CFR 61.23(c)(3)",
@@ -338,7 +338,7 @@ window.CONTENT = {
           q: "What are the limits when you fly under BasicMed?",
           a: "An airplane authorized for no more than 7 occupants and 12,500 pounds, with no more than 6 passengers. No higher than 18,000 feet MSL, no faster than 250 knots indicated, and inside the United States unless the other country allows it." } ] },
 
-    { id: "logbook", name: "Logbook", acs: "PA.I.A.K1", weak: false,
+    { id: "logbook", name: "Logbook", also: ["pax"], acs: "PA.I.A.K1", weak: false,
       learn: "Log the training and currency you need. You needn't carry your logbook.",
       more: "You only have to log what you use: training and experience for a certificate or rating, a flight review, and the flights that keep you current. An unlogged landing doesn't count toward carrying passengers. As a private pilot you don't have to carry your logbook, but you must show it if the FAA asks.",
       src: "14 CFR 61.51(a), (i)",
@@ -360,7 +360,7 @@ window.CONTENT = {
           q: "What's the difference between being current and being proficient?",
           a: "Current means I've met the FAA's minimums, like three landings in 90 days. Proficient means I can really handle the conditions I expect today. I can be current and still not be ready." } ] },
 
-    { id: "newplane", name: "New airplane", acs: "PA.I.A.R2", weak: false,
+    { id: "newplane", name: "New airplane", also: ["endorse"], acs: "PA.I.A.R2", weak: false,
       learn: "Unfamiliar airplanes and avionics are a risk, even when you're legal.",
       more: "Nothing illegal here, just risk. Things you haven't used before take your attention when you need it most. The FAA suggests raising your personal limits in an unfamiliar airplane, and changing one new thing at a time is a good habit.",
       src: "FAA-H-8083-2A Ch. 2, 3",
@@ -370,20 +370,20 @@ window.CONTENT = {
           a: "I treat it as a real risk. I'd study the handbook and avionics guide, fly with an instructor who knows it, and stick to easy conditions until I can use it without staring inside." } ] },
 
     /* ---------- weather, ACS Area I Task C ---------- */
-    { id: "ceiling", name: "Ceiling", acs: "PA.I.C.K2a", weak: true, learn: "A ceiling is the lowest broken or overcast layer.",
+    { id: "ceiling", name: "Ceiling", also: ["height", "cats"], acs: "PA.I.C.K2a", weak: true, learn: "A ceiling is the lowest broken or overcast layer.",
       more: "Read the sky from left to right and stop at the first BKN, OVC or VV. That's the ceiling. FEW and SCT never count, because at least half the sky is still open. VV appears when fog or something else hides the whole sky.", src: "Aviation Weather Handbook 24.4.3.9",
       oral: [
         { id: "ceiling-oral1", q: "What counts as a ceiling?", a: "The lowest broken or overcast layer. If the sky is totally hidden, like in fog, the vertical visibility is the ceiling. Few and scattered layers don't count." },
         { id: "ceiling-oral2", q: "Read this sky for me: SCT015 BKN028 OVC050. What's the ceiling?", a: "2,800 feet above the ground. The broken layer is the lowest one that counts. The scattered layer at 1,500 isn't a ceiling." } ] },
-    { id: "height", name: "Cloud heights", acs: "PA.I.C.K2a", learn: "METAR cloud heights are above the ground, in hundreds of feet.",
+    { id: "height", name: "Cloud heights", also: ["ceiling"], acs: "PA.I.C.K2a", learn: "METAR cloud heights are above the ground, in hundreds of feet.",
       more: "The number is in hundreds of feet above the ground at that airport: 012 is 1,200 feet. Your altimeter shows feet above sea level. To know what it will read at the cloud base, add the airport's elevation.", src: "Aviation Weather Handbook 24.4.3.9",
       oral: [
         { id: "height-oral1", q: "Are cloud heights in a METAR above the ground or above sea level?", a: "Above the ground, in hundreds of feet. My altimeter reads above sea level, so I add the field elevation to compare them." } ] },
-    { id: "vismin", name: "Class D weather", acs: "PA.I.C.R1", weak: true, learn: "VFR in Class D needs 3 miles and a 1,000-foot ceiling.",
+    { id: "vismin", name: "Class D weather", also: ["ceiling", "svfr"], acs: "PA.I.C.R1", weak: true, learn: "VFR in Class D needs 3 miles and a 1,000-foot ceiling.",
       more: "Around a Class D airport you need both numbers: at least 3 miles visibility and at least a 1,000-foot ceiling. One good number doesn't fix a bad one. ATC can sometimes give a special VFR clearance below that. You also have to keep your distance from clouds.", src: "14 CFR 91.155(c), (d)",
       oral: [
         { id: "vismin-oral1", q: "What weather do you need to take off VFR from a Class D airport?", a: "At least 3 statute miles of ground visibility, and a ceiling of at least 1,000 feet to fly beneath it. The exception is a special VFR clearance." } ] },
-    { id: "cats", name: "Flight categories", acs: "PA.I.C.R1", learn: "Marginal VFR is a 1,000 to 3,000 foot ceiling, or 3 to 5 miles.",
+    { id: "cats", name: "Flight categories", also: ["ceiling", "vismin"], acs: "PA.I.C.R1", learn: "Marginal VFR is a 1,000 to 3,000 foot ceiling, or 3 to 5 miles.",
       more: "The worse number wins. A 10-mile day with an 800-foot ceiling is IFR. Marginal VFR is 1,000 to 3,000 feet, or 3 to 5 miles. VFR needs both: above 3,000 feet and more than 5 miles.", src: "AIM 7-1-7; FAA-H-8083-2A Fig. 2-1",
       oral: [
         { id: "cats-oral1", q: "What is marginal VFR?", a: "A ceiling of 1,000 to 3,000 feet, or visibility of 3 to 5 miles, or both. It can be legal and still be a poor idea for me." } ] },
@@ -391,24 +391,24 @@ window.CONTENT = {
       more: "The first three digits are where the wind comes from. The next two are the speed in knots. G is the gust. If you read it, it's true north. If you hear it on the ATIS or AWOS, it's magnetic, like your runway numbers.", src: "Aviation Weather Handbook 24.4.3.5; AIM 7-1-10",
       oral: [
         { id: "wxwind-oral1", q: "Read this wind: 22015G25KT. Is it true or magnetic?", a: "From 220 degrees at 15 knots, gusting to 25. It's true north in a printed METAR. The ATIS and AWOS voice give magnetic." } ] },
-    { id: "codes", name: "Weather codes", acs: "PA.I.C.K2a", weak: true, learn: "BR is mist, FG is fog, RA is rain, TS is thunderstorm.",
+    { id: "codes", name: "Weather codes", also: ["taf"], acs: "PA.I.C.K2a", weak: true, learn: "BR is mist, FG is fog, RA is rain, TS is thunderstorm.",
       more: "Learn the building blocks. RA rain, SN snow, DZ drizzle, FG fog, BR mist, HZ haze, TS thunderstorm, SH showers, FZ freezing. A plus sign is heavy, a minus sign is light, nothing is moderate. VC means 5 to 10 miles from the airport.", src: "Aviation Weather Handbook 24.4.3.8",
       oral: [
         { id: "codes-oral1", q: "What does +TSRA BR mean in a METAR?", a: "A thunderstorm with heavy rain, and mist. The plus sign means heavy, a minus sign means light, and no sign means moderate." } ] },
-    { id: "zulu", name: "Zulu time", acs: "PA.I.C.K2a", learn: "Weather reports use Zulu time. Texas is 6 hours behind in winter.",
+    { id: "zulu", name: "Zulu time", also: ["eta"], acs: "PA.I.C.K2a", learn: "Weather reports use Zulu time. Texas is 6 hours behind in winter.",
       more: "The first two digits are the day of the month, the next four are the time. Zulu is one clock for the whole world. In Texas, subtract 6 hours in winter and 5 hours during daylight time.", src: "Aviation Weather Handbook 24.4.3.3; AIM 4-2-12",
       oral: [
         { id: "zulu-oral1", q: "A METAR is stamped 121855Z. When was it taken?", a: "The 12th of the month at 1855 Zulu. In Central Standard Time that's 6 hours earlier, 12:55 PM." } ] },
-    { id: "spread", name: "Fog warning", acs: "PA.I.C.K3j", weak: true, learn: "When temperature and dewpoint are close, expect fog.",
+    { id: "spread", name: "Fog warning", also: ["fogs"], acs: "PA.I.C.K3j", weak: true, learn: "When temperature and dewpoint are close, expect fog.",
       more: "Dewpoint is how cool the air must get before its water starts to turn into droplets. When the two numbers meet, you get fog or low cloud. Fog seldom forms when they're more than 2 degrees Celsius apart. Evenings are the time to watch, because the air is cooling.", src: "Aviation Weather Handbook 18.1.1",
       oral: [
         { id: "spread-oral1", q: "The METAR shows 14/13 at sunset. Why do you care?", a: "Temperature and dewpoint are nearly the same, so fog may form as the air cools tonight. Fog seldom forms when the spread is more than 2 degrees Celsius." } ] },
-    { id: "taf", name: "TAF: FM", acs: "PA.I.C.K2c", weak: true, learn: "FM means all the weather after it replaces what came before.",
+    { id: "taf", name: "TAF: FM", also: ["tempo", "codes"], acs: "PA.I.C.K2c", weak: true, learn: "FM means all the weather after it replaces what came before.",
       more: "FM means “from.” It's a full reset: wind, visibility, weather and clouds all start over at that time. The six digits are the day, then the Zulu time. To use a TAF, find the last FM before you land. That line is your weather.", src: "Aviation Weather Handbook 27.4.2.10.1",
       oral: [
         { id: "taf-oral1", q: "What does FM151800 mean in a TAF?", a: "From the 15th at 1800 Zulu, the prevailing weather changes quickly. Everything after it replaces the forecast before it." },
         { id: "taf-oral2", q: "What area and time does a TAF cover?", a: "One airport, usually for 24 or 30 hours. The valid period is in the first line, like 1512/1612. They're issued four times a day." } ] },
-    { id: "tempo", name: "TAF: TEMPO", acs: "PA.I.C.K2c", weak: true, learn: "TEMPO means brief changes, an hour or less each time.",
+    { id: "tempo", name: "TAF: TEMPO", also: ["taf"], acs: "PA.I.C.K2c", weak: true, learn: "TEMPO means brief changes, an hour or less each time.",
       more: "TEMPO is a visitor. It's more likely than not to show up, but stays an hour or less each time. PROB30 is a 30 percent chance of storms or other precipitation in that window. Both sit on top of the main forecast. They don't replace it like FM does.", src: "Aviation Weather Handbook 27.4.2.10.2, 27.4.2.10.3",
       oral: [
         { id: "tempo-oral1", q: "What's the difference between TEMPO and PROB30 in a TAF?", a: "TEMPO is a temporary change, more than 50 percent likely, lasting an hour or less each time. PROB30 is a 30 percent chance of storms or precipitation." } ] },
@@ -416,17 +416,17 @@ window.CONTENT = {
       more: "Take 2130-06. The first two digits are the direction in tens: 210 degrees true. The next two are the speed: 30 knots. The last part is Celsius: minus 6. 9900 means light and variable. There's no temperature given close to the ground.", src: "Aviation Weather Handbook 27.2.1.1.1",
       oral: [
         { id: "fb-oral1", q: "Winds aloft say 2425+08 at 6,000 feet. Read it.", a: "From 240 degrees true at 25 knots, plus 8 degrees Celsius. 9900 would mean light and variable." } ] },
-    { id: "airmet", name: "AIRMET", acs: "PA.I.C.K2g", weak: true, learn: "AIRMETs: Sierra for low visibility, Tango for turbulence, Zulu for ice.",
+    { id: "airmet", name: "AIRMET", also: ["sigmet", "conv"], acs: "PA.I.C.K2g", weak: true, learn: "AIRMETs: Sierra for low visibility, Tango for turbulence, Zulu for ice.",
       more: "Sierra, Tango, Zulu. Sierra: you can't see (IFR conditions and hidden mountains). Tango: turbulence, plus surface winds over 30 knots. Zulu: icing and freezing levels. These are moderate hazards, which matter most to small airplanes and VFR pilots. Step up from AIRMET and you get a SIGMET.", src: "AIM 7-1-6",
       oral: [
         { id: "airmet-oral1", q: "What are the three AIRMETs, and what does each cover?", a: "Sierra: IFR conditions and mountains hidden by weather. Tango: moderate turbulence and surface winds over 30 knots. Zulu: moderate icing and freezing levels." },
         { id: "airmet-oral2", q: "Who should care about AIRMETs?", a: "Every pilot, but especially VFR pilots in light airplanes. They cover hazards below SIGMET strength." } ] },
-    { id: "sigmet", name: "SIGMET", acs: "PA.I.C.K2g", weak: true, learn: "A SIGMET warns of severe icing or turbulence without thunderstorms.",
+    { id: "sigmet", name: "SIGMET", also: ["airmet", "conv"], acs: "PA.I.C.K2g", weak: true, learn: "A SIGMET warns of severe icing or turbulence without thunderstorms.",
       more: "Think of steps. AIRMET is moderate. SIGMET is severe, but not from thunderstorms: severe icing, severe turbulence, big dust storms, volcanic ash. Convective SIGMET is for dangerous thunderstorms. A SIGMET matters to every airplane, not just small ones.", src: "AIM 7-1-6",
       oral: [
         { id: "sigmet-oral1", q: "What gets a SIGMET issued?", a: "Severe icing or severe turbulence not from thunderstorms, dust storms that drop visibility below 3 miles, and volcanic ash." },
         { id: "sigmet-oral2", q: "AIRMET, SIGMET, Convective SIGMET. Tell me the difference.", a: "AIRMET: moderate hazards that matter most to light airplanes. SIGMET: severe hazards without thunderstorms. Convective SIGMET: dangerous thunderstorms." } ] },
-    { id: "conv", name: "Convective SIGMET", acs: "PA.I.C.K2g", weak: true, learn: "A Convective SIGMET is about dangerous thunderstorms.",
+    { id: "conv", name: "Convective SIGMET", also: ["sigmet", "airmet"], acs: "PA.I.C.K2g", weak: true, learn: "A Convective SIGMET is about dangerous thunderstorms.",
       more: "Convective means thunderstorms. One comes out for tornadoes, lines of storms, storms hidden in other clouds, heavy storms over a big area, 50-knot surface winds or three-quarter inch hail. Even if it doesn't say so, it always implies severe turbulence, severe icing and low-level wind shear.", src: "AIM 7-1-6",
       oral: [
         { id: "conv-oral1", q: "What does a Convective SIGMET tell you?", a: "Tornadoes, lines of storms, embedded storms, heavy storms over a large area, 50-knot surface winds, or three-quarter inch hail. It also implies severe turbulence, severe icing and low-level wind shear." } ] },
@@ -439,36 +439,36 @@ window.CONTENT = {
       oral: [
         { id: "brief-oral1", q: "What are the three types of weather briefing?", a: "Standard is the full briefing. Abbreviated updates one I already have, or gives a few items. Outlook is for departures six or more hours away." },
         { id: "brief-oral2", q: "Where do you get your weather?", a: "From Flight Service at 1800wxbrief.com or 1-800-WX-BRIEF, and the National Weather Service at aviationweather.gov." } ] },
-    { id: "outlook", name: "Storm outlook", acs: "PA.I.C.K2f", learn: "The Convective Outlook shows storm risk up to 8 days out.",
+    { id: "outlook", name: "Storm outlook", also: ["conv"], acs: "PA.I.C.K2f", learn: "The Convective Outlook shows storm risk up to 8 days out.",
       more: "This is a planning tool. It shows where thunderstorms may happen over the next eight days, and how likely severe ones are. For storms happening now, use a Convective SIGMET.", src: "Aviation Weather Handbook 27.17.1",
       oral: [
         { id: "outlook-oral1", q: "What is a Convective Outlook?", a: "A forecast of general and severe thunderstorm risk for the next eight days. I use it for planning, not for dodging storms." } ] },
-    { id: "storm20", name: "Storm distance", acs: "PA.I.C.K3h", weak: true, learn: "Stay at least 20 miles from a severe thunderstorm.",
+    { id: "storm20", name: "Storm distance", also: ["micro", "stages"], acs: "PA.I.C.K3h", weak: true, learn: "Stay at least 20 miles from a severe thunderstorm.",
       more: "Hail and rough air can reach far outside the cloud you see. So give any severe storm at least 20 miles, more so under the anvil. Don't fly under a storm, even if you can see through to the other side.", src: "AIM 7-1-27",
       oral: [
         { id: "storm20-oral1", q: "How far do you stay from a severe thunderstorm, and why?", a: "At least 20 miles. Hail and hazardous turbulence can reach far outside the cloud. I also don't fly under the anvil." } ] },
-    { id: "lift", name: "Storm recipe", acs: "PA.I.C.K3h", learn: "Thunderstorms need moisture, unstable air and something to lift it.",
+    { id: "lift", name: "Storm recipe", also: ["stable"], acs: "PA.I.C.K3h", learn: "Thunderstorms need moisture, unstable air and something to lift it.",
       more: "Three ingredients: moisture, unstable air, and something to push the air up. A front, rising ground or a sea breeze can do the pushing. Take one away and storms don't form.", src: "Aviation Weather Handbook 22.2",
       oral: [
         { id: "lift-oral1", q: "What three things does a thunderstorm need?", a: "Enough water vapor, unstable air, and a lifting force such as a front." } ] },
-    { id: "stages", name: "Storm stages", acs: "PA.I.C.K3h", learn: "Rain reaching the ground means a mature storm, the dangerous stage.",
+    { id: "stages", name: "Storm stages", also: ["lift"], acs: "PA.I.C.K3h", learn: "Rain reaching the ground means a mature storm, the dangerous stage.",
       more: "Towering cumulus: strong air going up. Mature: rain reaches the ground, with air going up and down side by side. That's when the hazards peak. Dissipating: mostly air going down as the storm dies. A single cell usually lasts about 30 minutes.", src: "Aviation Weather Handbook 22.3",
       oral: [
         { id: "stages-oral1", q: "Name the three stages of a thunderstorm.", a: "Towering cumulus, with strong updrafts. Mature, when rain reaches the ground and the hazards peak. Dissipating, mostly downdrafts." } ] },
-    { id: "micro", name: "Microbursts", acs: "PA.I.C.K3h", learn: "A microburst is a short, violent downdraft that spreads out.",
+    { id: "micro", name: "Microbursts", also: ["storm20"], acs: "PA.I.C.K3h", learn: "A microburst is a short, violent downdraft that spreads out.",
       more: "Air slams down, hits the ground and spreads out. An airplane flying through first gets a headwind, then loses it, all while sinking. Look for a heavy rain shaft, or streaks of rain that dry up over a ring of blowing dust. Most are over in 5 to 15 minutes, so waiting works.", src: "Aviation Weather Handbook 22.7.3",
       oral: [
         { id: "micro-oral1", q: "What is a microburst, and what might you see?", a: "A small, intense downdraft that spreads out at the ground and lasts about 5 to 15 minutes. I might see a heavy rain shaft, virga or a ring of blowing dust." } ] },
-    { id: "radar", name: "Old radar", acs: "PA.I.C.K4", weak: true, learn: "Tablet radar can be 15 to 20 minutes older than it says.",
+    { id: "radar", name: "Old radar", also: ["storm20"], acs: "PA.I.C.K4", weak: true, learn: "Tablet radar can be 15 to 20 minutes older than it says.",
       more: "The picture is built from several radars, so it's already old when you see it. If the screen says 2 minutes old, the weather in it could be 15 to 20 minutes older than that. Use it to plan a wide path around all of the storms, never to find a gap.", src: "AIM 7-1-27",
       oral: [
         { id: "radar-oral1", q: "Can you use the weather radar on your tablet to pick through storms?", a: "No. It shows where the weather was, and may be 15 to 20 minutes older than the display says. I use it to go around the whole area." } ] },
-    { id: "ice", name: "Icing", acs: "PA.I.C.K3i", weak: true, learn: "Ice needs liquid water and air below freezing.",
+    { id: "ice", name: "Icing", also: ["frost"], acs: "PA.I.C.K3i", weak: true, learn: "Ice needs liquid water and air below freezing.",
       more: "You need two things at once: liquid water you fly through, and air below freezing. Take one away and the ice stops building. Rime is rough and milky. Clear ice is glossy, spreads, is harder to see, and is the more dangerous one.", src: "Aviation Weather Handbook 20.3",
       oral: [
         { id: "ice-oral1", q: "When do you expect structural icing?", a: "Flying through liquid water, like clouds or rain, when it's below freezing. The way out is to leave the wet air or find warmer air." },
         { id: "ice-oral2", q: "What's the difference between rime and clear ice?", a: "Rime is rough and milky, from small drops that freeze at once. Clear is glossy, from large drops that freeze slowly. Clear is more hazardous." } ] },
-    { id: "frost", name: "Frost", acs: "PA.I.C.K3k", weak: true, learn: "Frost as thin as sandpaper can cut lift 30 percent.",
+    { id: "frost", name: "Frost", also: ["ice"], acs: "PA.I.C.K3k", weak: true, learn: "Frost as thin as sandpaper can cut lift 30 percent.",
       more: "Thin frost doesn't look like much, but it's rough, and that matters on a wing. A layer like coarse sandpaper can cut lift by 30 percent and raise drag up to 40 percent. Clean it all off before you fly.", src: "Aviation Weather Handbook 20.3.10",
       oral: [
         { id: "frost-oral1", q: "There's thin frost on the wing. Can you go?", a: "No, I remove it first. Frost no rougher than coarse sandpaper can cut lift by 30 percent and raise drag up to 40 percent." } ] },
@@ -476,11 +476,11 @@ window.CONTENT = {
       more: "A cold front is a snowplow. It's fast and steep, so it makes a narrow band of showers or storms, then often clears. A warm front is a slow ramp. It slides up gently, so it makes wide, low clouds, steady rain and poor visibility.", src: "Aviation Weather Handbook 11.3",
       oral: [
         { id: "fronts-oral1", q: "How does cold front weather differ from warm front weather?", a: "Cold fronts move faster and often bring a narrow band of showers and storms, then clearing and gusty wind. Warm fronts bring wide layers of cloud, steady precipitation and poor visibility." } ] },
-    { id: "stable", name: "Stable air", acs: "PA.I.C.K3a", learn: "Stable air is smooth but hazy. Unstable air is bumpy but clear.",
+    { id: "stable", name: "Stable air", also: ["lift"], acs: "PA.I.C.K3a", learn: "Stable air is smooth but hazy. Unstable air is bumpy but clear.",
       more: "Stable air doesn't want to move up or down. That's smooth, but haze and smoke get trapped, so you can't see well. Unstable air rises. That means puffy clouds, showers and bumps, but it clears the haze.", src: "PHAK Ch. 12",
       oral: [
         { id: "stable-oral1", q: "How can you tell stable air from unstable air?", a: "Stable: flat clouds, fog and poor visibility. Unstable: puffy clouds, showers, turbulence and good visibility." } ] },
-    { id: "fogs", name: "Kinds of fog", acs: "PA.I.C.K3j", learn: "Radiation fog forms on clear, calm nights over land.",
+    { id: "fogs", name: "Kinds of fog", also: ["spread"], acs: "PA.I.C.K3j", learn: "Radiation fog forms on clear, calm nights over land.",
       more: "Radiation fog: the ground cools on a clear, calm night and chills the air above it. It usually burns off in the morning. Advection fog: moist air moves over a colder surface, like Gulf air over cold Texas ground. It can come any time and hang on much longer.", src: "Aviation Weather Handbook 18.1.1.1",
       oral: [
         { id: "fogs-oral1", q: "How do radiation fog and advection fog differ?", a: "Radiation fog forms over land on clear nights with light wind. Advection fog forms when moist air moves over a colder surface. It can arrive any time and last longer." } ] },
@@ -488,11 +488,11 @@ window.CONTENT = {
       more: "Isobars connect places with the same pressure. Close together means pressure changes quickly, so the wind is strong. Far apart means light wind. The chart also shows highs, lows and fronts, so it's good for the big picture.", src: "PHAK Ch. 12; Aviation Weather Handbook 25.2.3",
       oral: [
         { id: "isobars-oral1", q: "What does a surface analysis chart show you?", a: "Pressure lines called isobars, highs and lows, and fronts. Isobars close together mean strong wind. It shows what was observed, not a forecast." } ] },
-    { id: "gfa", name: "GFA tool", acs: "PA.I.C.K2d", learn: "The GFA is one map for clouds, visibility, ice, wind and storms.",
+    { id: "gfa", name: "GFA tool", also: ["taf"], acs: "PA.I.C.K2d", learn: "The GFA is one map for clouds, visibility, ice, wind and storms.",
       more: "It's on aviationweather.gov. You slide through time to see weather now and in the next hours: clouds, flight category, rain, icing, turbulence and wind. One warning: you can turn layers off, and that can hide a hazard on your route.", src: "Aviation Weather Handbook 28.2",
       oral: [
         { id: "gfa-oral1", q: "What is the GFA?", a: "Graphical Forecasts for Aviation, on aviationweather.gov. One map of observations and forecasts, like clouds, flight category, icing, turbulence and wind." } ] },
-    { id: "must", name: "Required weather", acs: "PA.I.C.K1", learn: "Leaving the airport area? Weather reports and forecasts are required.",
+    { id: "must", name: "Required weather", also: ["brief"], acs: "PA.I.C.K1", learn: "Leaving the airport area? Weather reports and forecasts are required.",
       more: "The rule says to know all available information about the flight. For any flight away from the airport area it names weather reports and forecasts, fuel, alternatives and known traffic delays. For every flight, even around the pattern, you need runway lengths and takeoff and landing distances.", src: "14 CFR 91.103(a)",
       oral: [
         { id: "must-oral1", q: "Does a regulation make you check the weather?", a: "Yes, 91.103. For any flight not in the vicinity of an airport, preflight must include weather reports and forecasts." } ] },
@@ -500,7 +500,7 @@ window.CONTENT = {
       more: "The law sets the lowest number for everyone. You set yours for you, today, in this airplane. Pick the numbers calmly at home. The FAA says not to change them to finish a particular flight.", src: "FAA-H-8083-2A Ch. 2",
       oral: [
         { id: "mins-oral1", q: "What are personal minimums?", a: "My own limits, stricter than the rules, based on my experience. I set them before the trip, not while looking at the weather." } ] },
-    { id: "vnr", name: "VFR not advised", acs: "PA.I.C.R2", learn: "“VFR flight not recommended” is advice. You decide.",
+    { id: "vnr", name: "VFR not advised", also: ["brief"], acs: "PA.I.C.R2", learn: "“VFR flight not recommended” is advice. You decide.",
       more: "The briefer says this when VFR flight looks doubtful. It's a recommendation, not an order, and the final decision is the pilot's. Treat it as a strong hint. Ask which weather, where, and when it might improve.", src: "AIM 7-1-5",
       oral: [
         { id: "vnr-oral1", q: "The briefer says VFR flight not recommended. What do you do?", a: "It's advice, and the decision is mine. I'd find out which weather caused it, and would normally wait." } ] },
@@ -508,41 +508,41 @@ window.CONTENT = {
       more: "When strong wind hits a mountain and the air is stable, it makes waves on the far side, like water over a rock. Under those waves you can get a rotor, with severe to extreme turbulence. A rotor cloud can look like a harmless puffy cloud.", src: "Aviation Weather Handbook 16.2",
       oral: [
         { id: "wave-oral1", q: "What's the danger of strong wind across a mountain ridge?", a: "Mountain waves, and rotors on the downwind side. Rotors can hold severe to extreme turbulence." } ] },
-    { id: "vfrfuel", name: "VFR fuel reserve", acs: "PA.I.D.K3c", weak: true, learn: "VFR fuel reserve: 30 minutes by day, 45 minutes at night.",
+    { id: "vfrfuel", name: "VFR fuel reserve", also: ["gallons"], acs: "PA.I.D.K3c", weak: true, learn: "VFR fuel reserve: 30 minutes by day, 45 minutes at night.",
       more: "Plan enough fuel to reach your first landing, then keep flying for 30 minutes by day or 45 at night. Count wind and forecast weather, and use normal cruising speed. This is the legal minimum to begin the flight. Many pilots plan for more, and you can too.", src: "14 CFR 91.151(a)",
       oral: [
         { id: "vfrfuel-oral1", q: "What fuel must you have for a VFR flight?", a: "Enough to reach the first intended landing, considering wind and forecast weather. Then 30 more minutes by day, or 45 at night, at normal cruising speed." },
         { id: "vfrfuel-oral2", q: "You plan to land after dark. How much reserve do you need?", a: "At night the rule is 45 minutes past the first point of intended landing, at normal cruising speed. By day it's 30." } ] },
-    { id: "gallons", name: "Fuel math", acs: "PA.I.D.K3c", learn: "Fuel needed: hours times gallons per hour. Then add the reserve.",
+    { id: "gallons", name: "Fuel math", also: ["vfrfuel"], acs: "PA.I.D.K3c", learn: "Fuel needed: hours times gallons per hour. Then add the reserve.",
       more: "Two steps. First, how long: distance divided by groundspeed. Then hours times gallons per hour. The gallons-per-hour number comes from your airplane's own handbook. Work it backwards too: usable gallons divided by gallons per hour tells you how long you can fly. The numbers in these questions are made up, not your airplane's.", src: "PHAK Ch. 16",
       oral: [
         { id: "gallons-oral1", q: "The examiner says you have 30 usable gallons and burn 10 an hour. How long can you fly?", a: "30 divided by 10 is 3 hours. Take off the reserve: 2 hours 30 minutes by day, 2 hours 15 minutes at night." } ] },
-    { id: "speed", name: "Time and distance", acs: "PA.I.D.K3a", learn: "Time equals distance divided by groundspeed.",
+    { id: "speed", name: "Time and distance", also: ["gs"], acs: "PA.I.D.K3a", learn: "Time equals distance divided by groundspeed.",
       more: "One formula does it all. Time is distance divided by groundspeed. Distance is groundspeed times time. Groundspeed is distance divided by time, which is how you check yourself between two checkpoints. Use nautical miles with knots. For the leftover part of an hour, multiply by 60 to get minutes.", src: "PHAK Ch. 16",
       oral: [
         { id: "speed-oral1", q: "How do you work out how long a leg will take?", a: "Distance divided by groundspeed. 210 nautical miles at 140 knots is 1.5 hours, or 1 hour 30 minutes." } ] },
-    { id: "gs", name: "Groundspeed", acs: "PA.I.D.K3a", learn: "Groundspeed is true airspeed plus or minus the wind.",
+    { id: "gs", name: "Groundspeed", also: ["speed"], acs: "PA.I.D.K3a", learn: "Groundspeed is true airspeed plus or minus the wind.",
       more: "True airspeed is how fast you move through the air. Groundspeed is how fast you move over the ground. With no wind, they're the same. A tailwind adds and a headwind takes away. Groundspeed decides how long the trip takes, so a headwind also means more fuel.", src: "PHAK Ch. 16",
       oral: [
         { id: "gs-oral1", q: "What's the difference between true airspeed and groundspeed?", a: "True airspeed is your speed through the air. Groundspeed is your speed over the ground, after wind. With no wind they're equal." } ] },
-    { id: "headings", name: "True to compass", acs: "PA.I.D.K3a", learn: "True course, then wind, then variation, then deviation.",
+    { id: "headings", name: "True to compass", also: ["vardev"], acs: "PA.I.D.K3a", learn: "True course, then wind, then variation, then deviation.",
       more: "Start with the line on the chart: true course. Correct for wind and you have true heading. Correct for variation and you have magnetic heading. Correct for deviation and you have compass heading, the one you fly. A memory trick: TV Makes Dull Company, for true, variation, magnetic, deviation, compass.", src: "PHAK Ch. 16",
       oral: [
         { id: "headings-oral1", q: "Take me from the line on your chart to the heading you'll fly.", a: "Measure true course. Correct for wind to get true heading. Correct for variation to get magnetic heading. Correct for deviation to get compass heading." } ] },
-    { id: "vardev", name: "Variation and deviation", acs: "PA.I.D.K3a", learn: "Variation is the Earth's error. Deviation is your airplane's error.",
+    { id: "vardev", name: "Variation and deviation", also: ["headings"], acs: "PA.I.D.K3a", learn: "Variation is the Earth's error. Deviation is your airplane's error.",
       more: "Variation is the angle between true north and magnetic north. It depends on where you are, and the magenta isogonic lines on the chart show it. East is least, so subtract. West is best, so add. Deviation comes from magnetic things in your own airplane. The small card near the compass shows it.", src: "PHAK Ch. 16",
       oral: [
         { id: "vardev-oral1", q: "What's the difference between variation and deviation?", a: "Variation is the angle between true and magnetic north, and it's on the chart. Deviation is compass error from your own airplane, and it's on the compass card." } ] },
-    { id: "eta", name: "Arrival time in Zulu", acs: "PA.I.D.K3b", learn: "Arrival time: takeoff time plus flight time, then change to Zulu.",
+    { id: "eta", name: "Arrival time in Zulu", also: ["zulu"], acs: "PA.I.D.K3b", learn: "Arrival time: takeoff time plus flight time, then change to Zulu.",
       more: "Add the flight time first, then change to Zulu. In Texas add 6 hours in winter and 5 during daylight time. Leave at 1 PM in January for a 1:30 flight: you land at 2:30 PM, or 2030Z. Check that number against the forecast where you land.", src: "AIM 4-2-12",
       oral: [
         { id: "eta-oral1", q: "It's January. You leave at 1 PM Central for a 1:30 flight. When do you land, in Zulu?", a: "2:30 PM Central Standard Time. Add 6 hours: 2030 Zulu." } ] },
-    { id: "cruise", name: "VFR cruising altitudes", acs: "PA.I.D.K2", learn: "Eastbound: odd thousands plus 500. Westbound: even thousands plus 500.",
+    { id: "cruise", name: "VFR cruising altitudes", also: ["minalt"], acs: "PA.I.D.K2", learn: "Eastbound: odd thousands plus 500. Westbound: even thousands plus 500.",
       more: "It keeps opposite traffic apart. Magnetic course 0 through 179: odd thousands plus 500, like 3,500 or 5,500. Course 180 through 359: even plus 500, like 4,500 or 6,500. It applies in level cruise more than 3,000 feet above the ground. Notice it's magnetic course, not heading.", src: "14 CFR 91.159(a)",
       oral: [
         { id: "cruise-oral1", q: "You're flying VFR on a magnetic course of 270. What altitudes can you cruise at?", a: "Even thousands plus 500, like 4,500 or 6,500. The rule applies more than 3,000 feet above the surface." },
         { id: "cruise-oral2", q: "When does the VFR cruising altitude rule apply?", a: "In level cruise more than 3,000 feet above the surface. It uses magnetic course: 0 to 179 is odd plus 500, 180 to 359 is even plus 500." } ] },
-    { id: "minalt", name: "Minimum safe altitudes", acs: "PA.I.D.K2", learn: "Over a city: 1,000 feet above the highest obstacle within 2,000 feet.",
+    { id: "minalt", name: "Minimum safe altitudes", also: ["cruise"], acs: "PA.I.D.K2", learn: "Over a city: 1,000 feet above the highest obstacle within 2,000 feet.",
       more: "Three layers. Anywhere: high enough that, if the engine quits, you can land without endangering people or property below. Over a city, town or crowd: 1,000 feet above the highest obstacle within 2,000 feet of you. Elsewhere: 500 feet above the ground. Over water or empty country: 500 feet from any person, vessel, vehicle or structure. Takeoff and landing are excepted.", src: "14 CFR 91.119(a), (b), (c)",
       oral: [
         { id: "minalt-oral1", q: "What are the minimum safe altitudes?", a: "Anywhere: high enough for a safe emergency landing. Congested areas: 1,000 feet above the highest obstacle within 2,000 feet. Elsewhere: 500 feet above the surface." },
@@ -551,7 +551,7 @@ window.CONTENT = {
       more: "Pilotage means looking outside and matching landmarks to the chart. Dead reckoning means figuring heading and time from airspeed, distance and wind. Use them together: the math tells you when to look, and the landmark tells you if the math was right. Pick big checkpoints that something else confirms, like a lake beside a highway.", src: "PHAK Ch. 16",
       oral: [
         { id: "pilotage-oral1", q: "What's the difference between pilotage and dead reckoning?", a: "Pilotage is navigating by landmarks. Dead reckoning uses time, airspeed, distance and direction, corrected for wind. Pilots usually use both together." } ] },
-    { id: "fplan", name: "VFR flight plans", acs: "PA.I.D.K4", learn: "A VFR flight plan isn't normally required, but strongly recommended.",
+    { id: "fplan", name: "VFR flight plans", also: ["follow"], acs: "PA.I.D.K4", learn: "A VFR flight plan isn't normally required, but strongly recommended.",
       more: "It doesn't get you traffic advisories. It's there so someone comes looking if you don't arrive. Once it's active, you get VFR search and rescue services. Inside the continental United States it's normally your choice. Flying to another country, you must file and activate one.", src: "AIM 5-1-5",
       oral: [
         { id: "fplan-oral1", q: "Do you need a flight plan to go VFR to Dallas? Would you file one?", a: "It's not normally required within the continental U.S. I'd file one anyway, because activating it gets me VFR search and rescue services." } ] },
@@ -559,51 +559,51 @@ window.CONTENT = {
       more: "Think about what a searcher would want. Which airplane, and what type? Who's flying, and how many aboard? Where and when did it leave, by what route, altitude and airspeed? Where will it land first, and how long will that take? How much fuel? Fuel goes in as hours, not gallons.", src: "14 CFR 91.153(a)",
       oral: [
         { id: "planparts-oral1", q: "What goes in a VFR flight plan?", a: "Aircraft number and type, pilot's name and address, departure point and time, route, altitude, true airspeed, first landing, time en route, fuel in hours, and people aboard." } ] },
-    { id: "planopen", name: "Opening a flight plan", acs: "PA.I.D.K5", weak: true, learn: "Filing isn't enough. You activate it with Flight Service.",
+    { id: "planopen", name: "Opening a flight plan", also: ["planclose"], acs: "PA.I.D.K5", weak: true, learn: "Filing isn't enough. You activate it with Flight Service.",
       more: "Three steps, all yours: file it, activate it, close it. Activate it with Flight Service by radio or electronically. The control tower won't do it for you. You can also give an assumed departure time, so it opens by itself. If you then leave late, you must update it.", src: "AIM 5-1-5",
       oral: [
         { id: "planopen-oral1", q: "You filed a VFR flight plan. How does it become active?", a: "I activate it with Flight Service, by radio or electronically, or use an assumed departure time. Control towers don't automatically activate it." } ] },
-    { id: "planclose", name: "Closing a flight plan", acs: "PA.I.D.K5", weak: true, learn: "Not closed within 30 minutes after your ETA? They start searching.",
+    { id: "planclose", name: "Closing a flight plan", also: ["planopen"], acs: "PA.I.D.K5", weak: true, learn: "Not closed within 30 minutes after your ETA? They start searching.",
       more: "Closing it is your job. Use the nearest Flight Service Station. If you can't reach one, any ATC facility can pass it along. The tower won't close it for you, because it doesn't know you have one. Running late? Call and give a new arrival time before the half hour runs out.", src: "AIM 5-1-14",
       oral: [
         { id: "planclose-oral1", q: "You land at a tower airport. Is your VFR flight plan closed?", a: "No. Towers don't automatically close it. I close it with Flight Service. If it isn't closed within 30 minutes after my ETA, search and rescue starts." } ] },
-    { id: "icept", name: "If you're intercepted", acs: "PA.I.D.K6", learn: "Intercepted? Follow instructions, call on 121.5, squawk 7700.",
+    { id: "icept", name: "If you're intercepted", also: ["isignal"], acs: "PA.I.D.K6", learn: "Intercepted? Follow instructions, call on 121.5, squawk 7700.",
       more: "Three things, right away. Do what the intercepting aircraft shows or tells you. Call on 121.5 and say who you are, where you are and what kind of flight this is. Set your transponder to 7700, unless ATC tells you something else. Keep complying until you're positively released.", src: "AIM 5-6-13",
       oral: [
         { id: "icept-oral1", q: "A fighter pulls up beside you. What do you do?", a: "Follow its instructions right away. Call on 121.5 with my identity, position and nature of flight. Squawk 7700 unless ATC says otherwise. Comply until released." } ] },
-    { id: "isignal", name: "Intercept signals", acs: "PA.I.D.K6", learn: "Rocking wings means: you've been intercepted, follow me.",
+    { id: "isignal", name: "Intercept signals", also: ["icept"], acs: "PA.I.D.K6", learn: "Rocking wings means: you've been intercepted, follow me.",
       more: "Three signals cover most of it. It rocks its wings, then turns slowly, normally left: follow me. You rock your wings back and follow. It breaks away sharply in a climbing turn: you may go. It circles an airport with its landing gear down: land here. At night, lights are added.", src: "AIM 5-6-14",
       oral: [
         { id: "isignal-oral1", q: "The intercepting aircraft rocks its wings. What does it mean, and what do you do?", a: "It means I've been intercepted, follow me. I rock my wings to show I understand, and follow." } ] },
-    { id: "rarea", name: "Prohibited and restricted areas", acs: "PA.I.D.K1", learn: "Prohibited: keep out. Restricted: not while active, without permission.",
+    { id: "rarea", name: "Prohibited and restricted areas", also: ["moa", "walert"], acs: "PA.I.D.K1", learn: "Prohibited: keep out. Restricted: not while active, without permission.",
       more: "Prohibited areas are for security and national welfare. Restricted areas hide dangers you often can't see, like artillery, aerial gunnery or missiles. You need permission from the using or controlling agency for either one. A restricted area that isn't active may be open, so check with ATC or Flight Service. Permanent ones are on your chart.", src: "14 CFR 91.133(a); AIM 3-4-3",
       oral: [
         { id: "rarea-oral1", q: "What's the difference between a prohibited and a restricted area?", a: "Both need permission. Flight in prohibited areas is prohibited, usually for security. Restricted areas have hazards like artillery or missiles, and limit flight while they're active." } ] },
-    { id: "moa", name: "Military Operations Areas", acs: "PA.I.D.K1", learn: "VFR pilots may enter an active MOA, with extreme caution.",
+    { id: "moa", name: "Military Operations Areas", also: ["rarea", "walert"], acs: "PA.I.D.K1", learn: "VFR pilots may enter an active MOA, with extreme caution.",
       more: "An MOA keeps military training away from IFR traffic. You don't need permission under VFR, but fast jets may be doing aerobatics in there. Check with Flight Service within 100 miles to see if it's active. Before going in, call the controlling agency for traffic advisories. Or simply go around.", src: "AIM 3-4-5",
       oral: [
         { id: "moa-oral1", q: "Can you fly VFR through an active MOA?", a: "Yes, without permission, but with extreme caution. I'd check its status with Flight Service and contact the controlling agency for traffic advisories first." } ] },
-    { id: "walert", name: "Warning and alert areas", acs: "PA.I.D.K1", learn: "Alert areas: lots of training. Warning areas: hazards off the coast.",
+    { id: "walert", name: "Warning and alert areas", also: ["rarea", "moa"], acs: "PA.I.D.K1", learn: "Alert areas: lots of training. Warning areas: hazards off the coast.",
       more: "Alert areas have lots of pilot training or unusual flying. You may go in, but everyone shares the job of not hitting each other. Warning areas start 3 nautical miles out from the coast and can hold real hazards. Think Gulf Coast. Neither one works like a prohibited area.", src: "AIM 3-4-4; AIM 3-4-6",
       oral: [
         { id: "walert-oral1", q: "What's an alert area? What's a warning area?", a: "An alert area may have a high volume of pilot training or unusual activity. A warning area starts 3 nautical miles offshore and may contain hazards." } ] },
-    { id: "tfr", name: "Temporary Flight Restrictions", acs: "PA.I.D.R3", learn: "TFRs come by NOTAM. Check for them before every flight.",
+    { id: "tfr", name: "Temporary Flight Restrictions", also: ["notam"], acs: "PA.I.D.R3", learn: "TFRs come by NOTAM. Check for them before every flight.",
       more: "They pop up for wildfires, disasters, big events, space launches and presidential visits. They're temporary, so your printed chart won't show them. The NOTAM tells you where, when and what's not allowed. Some have narrow exceptions, so read the actual words. Otherwise plan around it.", src: "14 CFR 91.137(a), (b); AIM 3-5-3",
       oral: [
         { id: "tfr-oral1", q: "What's a TFR, and how do you find out about one?", a: "A Temporary Flight Restriction. It keeps aircraft away from things like disasters, big events or the President. It's issued by NOTAM, so I check before every flight." } ] },
-    { id: "notam", name: "NOTAMs", acs: "PA.I.D.S2", learn: "NOTAMs tell you what's temporary: closures, outages, restrictions.",
+    { id: "notam", name: "NOTAMs", also: ["tfr"], acs: "PA.I.D.S2", learn: "NOTAMs tell you what's temporary: closures, outages, restrictions.",
       more: "The chart shows what's normal. A NOTAM shows what's different today: a closed runway, lights out, a radio aid off, a new crane, a TFR. Read them for your departure, your destination, the route, and the ATC center you'll fly through. Checking is part of knowing all available information before you go.", src: "AIM 5-1-3",
       oral: [
         { id: "notam-oral1", q: "What are NOTAMs, and what do you look for?", a: "Time-critical information that's temporary or not on the charts yet. I look for closed runways and taxiways, lighting, navigation aids, obstructions, and flight restrictions." } ] },
-    { id: "charts", name: "Sectional charts", acs: "PA.I.D.S2", learn: "A sectional chart is replaced every 56 days.",
+    { id: "charts", name: "Sectional charts", also: ["chsupp"], acs: "PA.I.D.S2", learn: "A sectional chart is replaced every 56 days.",
       more: "The sectional is the VFR pilot's map: ground features, airports, airspace, radio aids and obstructions. One inch is about 7 nautical miles. The terminal area chart shows more detail around Class B airspace. Both change every 56 days, so check the dates before you use one.", src: "AIM 9-1-5",
       oral: [
         { id: "charts-oral1", q: "How do you know your sectional chart is good?", a: "I check its dates. Sectionals are revised every 56 days. Then I check NOTAMs for anything newer." } ] },
-    { id: "chsupp", name: "Chart Supplement", acs: "PA.I.D.S2", learn: "The Chart Supplement has the airport details a chart can't show.",
+    { id: "chsupp", name: "Chart Supplement", also: ["charts"], acs: "PA.I.D.S2", learn: "The Chart Supplement has the airport details a chart can't show.",
       more: "It's the book of airport facts: hours of operation, types of fuel, runway widths, lighting codes, frequencies and diagrams. Look up every airport you plan to use, plus one or two you might divert to. It's reissued every 56 days, like the sectional.", src: "AIM 9-1-5",
       oral: [
         { id: "chsupp-oral1", q: "Where would you find if an airport sells your fuel, and its hours?", a: "In the Chart Supplement. It has airport hours, fuel types, runway widths, lighting codes and more. It's issued every 56 days." } ] },
-    { id: "follow", name: "Flight following", acs: "PA.I.D.R5", weak: true, learn: "Flight following helps you see traffic. Avoiding it is still your job.",
+    { id: "follow", name: "Flight following", also: ["fplan"], acs: "PA.I.D.R5", weak: true, learn: "Flight following helps you see traffic. Avoiding it is still your job.",
       more: "You ask ATC for traffic advisories, and a controller calls out other airplanes on radar. It depends on their workload, so they can say no or stop. They won't turn you away from traffic unless you ask. Tell them before you change altitude. When it ends, squawk 1200.", src: "AIM 4-1-15",
       oral: [
         { id: "follow-oral1", q: "What does flight following do for you, and what doesn't it do?", a: "ATC points out traffic seen on radar, if workload allows. It doesn't replace looking outside. I still have to see and avoid other aircraft." },
@@ -617,106 +617,106 @@ window.CONTENT = {
       oral: [
         { id: "pave-oral1", q: "How do you look for risk in this trip?", a: "PAVE. Pilot, Aircraft, enVironment and External pressures. I look for hazards in each one and decide what to do about them." },
         { id: "pave-oral2", q: "Your family is waiting at the destination. How is that a risk?", a: "It's an external pressure. It can push me to ignore problems with the pilot, aircraft or weather. I'd tell them early that plans may change." } ] },
-    { id: "clsA", name: "Class A", acs: "PA.I.E.K1", learn: "Class A starts at 18,000 feet. IFR only, so not for you yet.",
+    { id: "clsA", name: "Class A", also: ["clsE", "lines"], acs: "PA.I.E.K1", learn: "Class A starts at 18,000 feet. IFR only, so not for you yet.",
       more: "Class A runs from 18,000 feet above sea level up to flight level 600. Everyone in it flies IFR with a clearance, no matter how nice the weather is. As a VFR private pilot you stay below it. It isn't drawn on your sectional chart, so you just have to know it.", src: "14 CFR 91.135(a); AIM 3-2-2",
       oral: [
         { id: "clsA-oral1", q: "What is Class A airspace, and can you fly in it?", a: "It's from 18,000 feet MSL to flight level 600. Operations there are IFR, with a clearance. As a VFR private pilot, no." } ] },
-    { id: "clsB", name: "Entering Class B", acs: "PA.I.E.K1", weak: true, learn: "Class B: you must hear that you're cleared in.",
+    { id: "clsB", name: "Entering Class B", also: ["clsC", "clsD"], acs: "PA.I.E.K1", weak: true, learn: "Class B: you must hear that you're cleared in.",
       more: "Class B surrounds the busiest airports, like Houston and Dallas. Generally it goes from the surface to 10,000 feet, shaped like an upside-down wedding cake. Talking to the controller isn't enough. You need a clearance: listen for the word “cleared.” Flight following doesn't count as one. No clearance? Stay below, above or outside.", src: "14 CFR 91.131(a)(1); AIM 3-2-3", pics: [["b", "Class B: solid blue line"]],
       oral: [
         { id: "clsB-oral1", q: "What do you need to enter Class B airspace?", a: "An ATC clearance before I enter. Also a two-way radio, a transponder with altitude reporting, ADS-B Out, and at least a private pilot certificate, with limited exceptions." },
         { id: "clsB-oral2", q: "You're on flight following and Class B is ahead. May you enter?", a: "Not without a clearance. Radar advisories don't change that. If I don't hear that I'm cleared into Class B, I stay out." } ] },
-    { id: "clsBgear", name: "What Class B requires", acs: "PA.I.E.K1", learn: "Class B: private certificate, radio, transponder, ADS-B Out.",
+    { id: "clsBgear", name: "What Class B requires", also: ["clsB", "modec", "adsb"], acs: "PA.I.E.K1", learn: "Class B: private certificate, radio, transponder, ADS-B Out.",
       more: "Think pilot and airplane. The pilot: at least a private certificate, or a student with special training and endorsements for that airspace. The airplane: a two-way radio, a transponder that reports altitude, and ADS-B Out. Some of the very busiest airports, including Dallas/Fort Worth, don't allow students to fly there solo at all.", src: "14 CFR 91.131(b)(1), (c)(2), (d)",
       oral: [
         { id: "clsBgear-oral1", q: "What equipment and certificate does Class B require?", a: "A two-way radio, a transponder with altitude reporting, and ADS-B Out. The pilot needs at least a private certificate, or a student needs special training and endorsements." } ] },
-    { id: "clsC", name: "Entering Class C", acs: "PA.I.E.K1", weak: true, learn: "Class C: talk to approach first. They must say your callsign.",
+    { id: "clsC", name: "Entering Class C", also: ["clsB", "clsD"], acs: "PA.I.E.K1", weak: true, learn: "Class C: talk to approach first. They must say your callsign.",
       more: "You need two-way radio communication before you enter, not a clearance. It counts once the controller answers with your callsign, even if the rest is “stand by.” If they say “aircraft calling, stand by,” that isn't you, so stay out. If they say to remain outside, you stay outside, callsign or not.", src: "14 CFR 91.130(c)(1); AIM 3-2-4", pics: [["c", "Class C: solid magenta line"]],
       oral: [
         { id: "clsC-oral1", q: "How do you enter Class C airspace?", a: "Establish two-way radio communication with approach before entering. They must use my callsign. I also need a transponder with altitude reporting and ADS-B Out." },
         { id: "clsC-oral2", q: "Approach says your callsign and “stand by.” Can you enter Class C?", a: "Yes. Communication is established because they used my callsign. If they told me to remain outside, I'd stay out." } ] },
-    { id: "clsCsize", name: "The shape of Class C", acs: "PA.I.E.K1", learn: "Class C usually goes up to 4,000 feet above the airport.",
+    { id: "clsCsize", name: "The shape of Class C", also: ["clsC", "clsD"], acs: "PA.I.E.K1", learn: "Class C usually goes up to 4,000 feet above the airport.",
       more: "Generally it runs from the surface to 4,000 feet above the airport. There's an inner circle 5 miles out that touches the ground, and an outer ring to 10 miles that starts higher up. Each one is adjusted to its airport, so the chart has the final say. The chart shows sea level altitudes.", src: "AIM 3-2-4", pics: [["c", "Class C: solid magenta line"], ["calt", "From 1,500 up to 7,000 feet"]],
       oral: [
         { id: "clsCsize-oral1", q: "Describe typical Class C airspace.", a: "Surface to 4,000 feet above the airport. Usually a 5-mile core that starts at the surface and a 10-mile shelf that starts higher. I'd check the chart for the exact shape." } ] },
-    { id: "clsD", name: "Entering Class D", acs: "PA.I.E.K1", weak: true, learn: "Class D: talk to the tower before you enter.",
+    { id: "clsD", name: "Entering Class D", also: ["clsC", "modec"], acs: "PA.I.E.K1", weak: true, learn: "Class D: talk to the tower before you enter.",
       more: "Class D surrounds an airport with a working control tower. It usually goes up to 2,500 feet above the airport. Same idea as Class C: get two-way radio communication first, with your callsign used. You don't need a transponder just for Class D. You also need the tower's clearance to taxi, take off or land.", src: "14 CFR 91.129(c)(1); AIM 3-2-5", pics: [["d", "Class D: dashed blue line"]],
       oral: [
         { id: "clsD-oral1", q: "What do you need to enter Class D airspace?", a: "Two-way radio communication with the tower before I enter. They must use my callsign. No transponder is required just for Class D." } ] },
-    { id: "partD", name: "When the tower closes", acs: "PA.I.E.K1", learn: "When the tower closes, Class D becomes Class E or G.",
+    { id: "partD", name: "When the tower closes", also: ["clsE", "clsG"], acs: "PA.I.E.K1", learn: "When the tower closes, Class D becomes Class E or G.",
       more: "Many towers go home at night. Then the airspace changes, and the Chart Supplement tells you which kind: “other times Class E” or “other times Class G.” It matters for your weather minimums. Check the tower's hours before you go.", src: "AIM 3-2-5",
       oral: [
         { id: "partD-oral1", q: "The tower at your Class D airport closes at night. What airspace is it then?", a: "Class E or Class G, depending on the airport. The Chart Supplement tells me which, and the hours." } ] },
-    { id: "clsE", name: "Class E", acs: "PA.I.E.K1", learn: "Class E is controlled, but VFR pilots don't have to call anyone.",
+    { id: "clsE", name: "Class E", also: ["clsG"], acs: "PA.I.E.K1", learn: "Class E is controlled, but VFR pilots don't have to call anyone.",
       more: "Most of the sky you'll cruise in is Class E. It protects IFR traffic, so weather minimums are stricter than in Class G. But VFR, you need no clearance and no radio call. It can start at the surface, at 700 feet, or at 1,200 feet above the ground. The chart shows which.", src: "AIM 3-2-6", pics: [["e", "Class E from the surface: dashed magenta"], ["m7", "Class E from 700 feet: faded magenta"]],
       oral: [
         { id: "clsE-oral1", q: "What do you need to fly VFR in Class E?", a: "No clearance and no radio call. I need the VFR weather minimums. At and above 10,000 feet I'd also need a transponder and ADS-B Out." } ] },
-    { id: "clsG", name: "Class G", acs: "PA.I.E.K1", learn: "Class G is uncontrolled. It's usually the air near the ground.",
+    { id: "clsG", name: "Class G", also: ["clsE"], acs: "PA.I.E.K1", learn: "Class G is uncontrolled. It's usually the air near the ground.",
       more: "Class G is whatever hasn't been made A, B, C, D or E. Around most small airports it's a thin layer between the ground and Class E, which starts at 700 or 1,200 feet. There's no controller, but there are still rules, like VFR weather minimums. Seeing and avoiding is all yours.", src: "AIM 3-3-1",
       oral: [
         { id: "clsG-oral1", q: "What is Class G airspace?", a: "Uncontrolled airspace: anything not designated A, B, C, D or E. It's usually from the surface up to where Class E starts, often 700 or 1,200 feet." } ] },
-    { id: "overlap", name: "Overlapping airspace", acs: "PA.I.E.R1", learn: "When two airspaces overlap, follow the stricter rules.",
+    { id: "overlap", name: "Overlapping airspace", also: ["clsC", "clsD"], acs: "PA.I.E.R1", learn: "When two airspaces overlap, follow the stricter rules.",
       more: "The order of strictness is the alphabet: A, B, C, D, E, then G. So if Class D sits inside the edge of Class C, use the Class C rules in the shared part. When you're unsure which one you're in, the stricter one is the safe answer.", src: "AIM 3-1-3",
       oral: [
         { id: "overlap-oral1", q: "Two classes of airspace overlap. Which rules apply?", a: "The more restrictive one. A is strictest, then B, C, D, E and G." } ] },
-    { id: "wxb", name: "Class B weather", acs: "PA.I.E.S1", learn: "Class B VFR weather: 3 miles and clear of clouds.",
+    { id: "wxb", name: "Class B weather", also: ["wx152"], acs: "PA.I.E.S1", learn: "Class B VFR weather: 3 miles and clear of clouds.",
       more: "Every other controlled airspace makes you stay a set distance from clouds. In Class B you only have to stay out of them, because the controller separates everyone. Visibility is still 3 statute miles.", src: "14 CFR 91.155(a)",
       oral: [
         { id: "wxb-oral1", q: "What are the VFR weather minimums in Class B?", a: "3 statute miles visibility and clear of clouds." } ] },
-    { id: "wx152", name: "Cloud distance: 3-152", acs: "PA.I.E.S1", weak: true, learn: "C, D and low E: 3 miles, 1,000 above, 500 below, 2,000 beside.",
+    { id: "wx152", name: "Cloud distance: 3-152", also: ["wxb", "wxhi", "wxg"], acs: "PA.I.E.S1", weak: true, learn: "C, D and low E: 3 miles, 1,000 above, 500 below, 2,000 beside.",
       more: "Remember 3-152: 3 miles visibility, 1,000 feet above clouds, 500 below, 2,000 beside. Picture a Cessna 152. It covers Class C, Class D, and Class E below 10,000 feet. The idea is simple: if an airplane pops out of a cloud, you both have time to see each other.", src: "14 CFR 91.155(a)",
       oral: [
         { id: "wx152-oral1", q: "What are the VFR weather minimums in Class E below 10,000 feet?", a: "3 statute miles visibility. 500 feet below, 1,000 feet above and 2,000 feet horizontally from clouds. Class C and D are the same." },
         { id: "wx152-oral2", q: "Why are there cloud distance rules?", a: "So VFR pilots have time to see and avoid airplanes coming out of the clouds." } ] },
-    { id: "wxhi", name: "Weather up high", acs: "PA.I.E.S1", learn: "Class E at 10,000 feet or higher: 5 miles and 1-1-1.",
+    { id: "wxhi", name: "Weather up high", also: ["wx152", "wxg"], acs: "PA.I.E.S1", learn: "Class E at 10,000 feet or higher: 5 miles and 1-1-1.",
       more: "Airplanes may go faster than 250 knots up there, so everything is bigger. 5 statute miles visibility. 1,000 feet above clouds, 1,000 below, and 1 statute mile to the side. It's measured above sea level.", src: "14 CFR 91.155(a)",
       oral: [
         { id: "wxhi-oral1", q: "VFR at 11,500 feet in Class E. What weather do you need?", a: "5 statute miles visibility. 1,000 feet above, 1,000 below and 1 statute mile horizontally from clouds." } ] },
-    { id: "wxg", name: "Class G weather", acs: "PA.I.E.S1", weak: true, learn: "Low Class G: by day 1 mile, clear of clouds. At night 3-152.",
+    { id: "wxg", name: "Class G weather", also: ["wx152", "wxhi"], acs: "PA.I.E.S1", weak: true, learn: "Low Class G: by day 1 mile, clear of clouds. At night 3-152.",
       more: "This is for 1,200 feet or less above the ground. By day you need just 1 mile and to stay clear of clouds. At night it's 3 miles, 1,000 above, 500 below, 2,000 beside. Higher Class G is stricter by day too. Legal isn't the same as smart: 1 mile is very little to see with.", src: "14 CFR 91.155(a)",
       oral: [
         { id: "wxg-oral1", q: "You're at 800 feet above the ground in Class G. What weather do you need, day and night?", a: "Day: 1 statute mile and clear of clouds. Night: 3 statute miles, 500 below, 1,000 above and 2,000 horizontal." } ] },
-    { id: "svfr", name: "Special VFR", acs: "PA.I.E.K4", weak: true, learn: "Special VFR: a clearance, 1 mile, and clear of clouds.",
+    { id: "svfr", name: "Special VFR", also: ["svfrn", "wx152"], acs: "PA.I.E.K4", weak: true, learn: "Special VFR: a clearance, 1 mile, and clear of clouds.",
       more: "It's a way in or out when the airport's weather is below normal VFR. It only works in airspace that touches the ground around an airport. You have to ask for it. It's handy when a thin layer blocks an otherwise good day, and a trap when the weather is getting worse.", src: "14 CFR 91.157(b), (c); AIM 4-4-6",
       oral: [
         { id: "svfr-oral1", q: "What is special VFR?", a: "A clearance to operate in a surface area when the weather is below basic VFR. I need 1 statute mile visibility and must stay clear of clouds." } ] },
-    { id: "svfrn", name: "Special VFR at night", acs: "PA.I.E.K4", learn: "Special VFR at night takes an instrument rating and IFR airplane.",
+    { id: "svfrn", name: "Special VFR at night", also: ["svfr"], acs: "PA.I.E.K4", learn: "Special VFR at night takes an instrument rating and IFR airplane.",
       more: "By day, a private pilot can ask for special VFR. Between sunset and sunrise, the pilot must be qualified for instrument flight and the airplane must be equipped for it. Without an instrument rating, night special VFR isn't available to you. Some very busy airports don't allow it at all: the chart says NO SVFR.", src: "14 CFR 91.157(b)(4)",
       oral: [
         { id: "svfrn-oral1", q: "Can you get a special VFR clearance at night?", a: "Not without an instrument rating. From sunset to sunrise the pilot must meet instrument requirements and the airplane must be equipped for IFR." } ] },
-    { id: "modec", name: "Where you need a transponder", acs: "PA.I.E.S2", weak: true, learn: "Transponder: A, B, C, 30 miles from Class B, and above 10,000.",
+    { id: "modec", name: "Where you need a transponder", also: ["adsb", "clsC"], acs: "PA.I.E.S2", weak: true, learn: "Transponder: A, B, C, 30 miles from Class B, and above 10,000.",
       more: "The rule means a transponder that reports altitude. You need it in Class A, B and C. Above Class B or C up to 10,000 feet. Within 30 miles of the main Class B airports, even down low. And at 10,000 feet or higher, except close to the ground. If it breaks, call ATC and ask. They can approve it.", src: "14 CFR 91.215(b)(1), (b)(2), (b)(4), (b)(5)(i)", pics: [["veil", "The 30-mile ring: thin solid magenta"]],
       oral: [
         { id: "modec-oral1", q: "Where do you need a transponder with altitude reporting?", a: "Class A, B and C. Above B and C up to 10,000 feet. Within 30 miles of the main Class B airports. And at or above 10,000 feet, except within 2,500 feet of the ground." } ] },
-    { id: "adsb", name: "ADS-B Out", acs: "PA.I.E.S2", learn: "ADS-B Out is needed about everywhere a transponder is.",
+    { id: "adsb", name: "ADS-B Out", also: ["modec"], acs: "PA.I.E.S2", learn: "ADS-B Out is needed about everywhere a transponder is.",
       more: "ADS-B Out sends your position to controllers and other airplanes. You need it in Class A, B and C, above B and C up to 10,000 feet, inside the 30-mile ring around the main Class B airports, and in Class E at 10,000 feet or higher. Texas extra: over the Gulf, from 3,000 feet up, out to 12 miles. If you have it, keep it on.", src: "14 CFR 91.225(d), (f)",
       oral: [
         { id: "adsb-oral1", q: "Where is ADS-B Out required?", a: "Class A, B and C, above B and C to 10,000 feet, within 30 miles of the main Class B airports, Class E at or above 10,000 feet, and over the Gulf from 3,000 feet." } ] },
-    { id: "speed200", name: "Speed limits", acs: "PA.I.E.K1", learn: "Below 10,000 feet: 250 knots. Near a Class C or D airport: 200.",
+    { id: "speed200", name: "Speed limits", also: ["clsB"], acs: "PA.I.E.K1", learn: "Below 10,000 feet: 250 knots. Near a Class C or D airport: 200.",
       more: "These are indicated airspeeds. Below 10,000 feet above sea level: 250 knots. Within 4 miles of the main Class C or D airport, at 2,500 feet or lower: 200 knots. Under Class B, or in a VFR corridor through it: 200 too. You won't reach these in a small airplane, but examiners ask.", src: "14 CFR 91.117(a), (b), (c)",
       oral: [
         { id: "speed200-oral1", q: "What are the speed limits in airspace?", a: "250 knots below 10,000 feet. 200 knots at or below 2,500 feet within 4 miles of a Class C or D primary airport, and 200 under Class B or in its VFR corridors." } ] },
-    { id: "lines", name: "Airspace lines on the chart", acs: "PA.I.E.K2", weak: true, learn: "Solid blue B. Solid magenta C. Dashed blue D. Dashed magenta E.",
+    { id: "lines", name: "Airspace lines on the chart", also: ["clsB", "clsC", "clsD", "clsE"], acs: "PA.I.E.K2", weak: true, learn: "Solid blue B. Solid magenta C. Dashed blue D. Dashed magenta E.",
       more: "Solid lines are the two big ones: blue for B, magenta for C. Dashed lines are the two small ones: blue for D, magenta for Class E that starts at the ground. A memory trick: the solid ones are stricter, because they need more from you. Colors go blue, magenta, blue, magenta: B, C, D, E.", src: "FAA Chart Users' Guide pp. 16, 17, 26, 27", pics: [["b", "Class B: solid blue"], ["c", "Class C: solid magenta"], ["d", "Class D: dashed blue"], ["e", "Class E at the surface: dashed magenta"]],
       oral: [
         { id: "lines-oral1", q: "What line shows each class of airspace on a sectional?", a: "Class B is solid blue. Class C is solid magenta. Class D is dashed blue. Class E starting at the surface is dashed magenta." } ] },
-    { id: "fade", name: "The faded magenta band", acs: "PA.I.E.K2", learn: "Faded magenta: Class E starts 700 feet above the ground.",
+    { id: "fade", name: "The faded magenta band", also: ["clsE", "clsG"], acs: "PA.I.E.K2", learn: "Faded magenta: Class E starts 700 feet above the ground.",
       more: "Inside the faded magenta band, Class E starts at 700 feet above the ground, with Class G below. You'll see it around most airports that have instrument approaches. Outside it, Class E usually starts at 1,200 feet. A faded blue band marks a 1,200-foot or higher floor next to Class G.", src: "FAA Chart Users' Guide p. 17", pics: [["m7", "Faded magenta: Class E from 700 feet"], ["b12", "Faded blue: from 1,200 feet or higher"]],
       oral: [
         { id: "fade-oral1", q: "What does the faded magenta area on a sectional mean?", a: "Class E airspace starts at 700 feet above the ground there. Below that is Class G." } ] },
-    { id: "chalt", name: "Airspace altitudes on the chart", acs: "PA.I.E.K2", learn: "Two stacked numbers: top and bottom, in hundreds of feet.",
+    { id: "chalt", name: "Airspace altitudes on the chart", also: ["lines", "clsB"], acs: "PA.I.E.K2", learn: "Two stacked numbers: top and bottom, in hundreds of feet.",
       more: "Add two zeros. 90 over 20 means the top is 9,000 feet and the bottom is 2,000 feet, both above sea level. SFC means it starts at the surface. One number in a dashed blue box is the top of Class D. A minus sign in that box means up to, but not including.", src: "FAA Chart Users' Guide p. 16", pics: [["balt", "Class B: 2,000 to 9,000 feet"], ["calt", "Class C: 1,500 to 7,000 feet"], ["dalt", "Class D: surface to 3,000 feet"]],
       oral: [
         { id: "chalt-oral1", q: "You see 90 over 20 in blue. What does it tell you?", a: "That part of the Class B goes from 2,000 feet to 9,000 feet, above sea level." } ] },
-    { id: "mef", name: "The big blue numbers", acs: "PA.I.E.K2", learn: "The big blue number: the highest thing in that box of the chart.",
+    { id: "mef", name: "The big blue numbers", also: ["towers", "minalt"], acs: "PA.I.E.K2", learn: "The big blue number: the highest thing in that box of the chart.",
       more: "It's called the maximum elevation figure. The big digit is thousands and the small one is hundreds, above sea level. It covers ground, trees and towers in that box, and it's rounded up. Fly above it, with some extra, and you'll clear what the FAA knows about. New towers may not be on it yet.", src: "FAA Chart Users' Guide p. 12", pics: [["mef", "12,500 feet"]],
       oral: [
         { id: "mef-oral1", q: "What's the big blue number in each box of the sectional?", a: "The maximum elevation figure. It's the highest terrain or obstacle in that box, in thousands and hundreds of feet above sea level, rounded up." } ] },
-    { id: "towers", name: "Towers on the chart", acs: "PA.I.E.K2", learn: "Tower numbers: top one above sea level, one in parentheses above ground.",
+    { id: "towers", name: "Towers on the chart", also: ["mef"], acs: "PA.I.E.K2", learn: "Tower numbers: top one above sea level, one in parentheses above ground.",
       more: "The top number is what your altimeter would read at the top of the tower. The number in parentheses is how tall it stands. A small symbol means shorter than 1,000 feet. The tall, spired one means 1,000 feet or more. UC means under construction or not verified yet. Watch for wires stretching outward.", src: "FAA Chart Users' Guide p. 11", pics: [["tower", "Under 1,000 feet tall"], ["tower2", "1,000 feet tall or more"]],
       oral: [
         { id: "towers-oral1", q: "A tower symbol has 1473 with 394 in parentheses. What does that mean?", a: "The top is 1,473 feet above sea level, and the tower is 394 feet tall." } ] },
-    { id: "aptsym", name: "Airport symbols", acs: "PA.I.E.K2", learn: "Blue airport: control tower. Magenta airport: no tower.",
+    { id: "aptsym", name: "Airport symbols", also: ["chsupp"], acs: "PA.I.E.K2", learn: "Blue airport: control tower. Magenta airport: no tower.",
       more: "Color comes first: blue has a control tower, magenta doesn't. Little ticks around the circle mean fuel is available. A star on top means a beacon at night. An open circle with no runway lines means a soft surface, like grass. Look in the Chart Supplement for the details, like fuel types and hours.", src: "FAA Chart Users' Guide pp. 14, 15", pics: [["aptb", "Blue: has a tower"], ["aptm", "Magenta: no tower. Ticks: fuel"], ["aptg", "Open circle: not a hard surface"]],
       oral: [
         { id: "aptsym-oral1", q: "What do blue and magenta airports mean, and the ticks around them?", a: "Blue has a control tower. Magenta doesn't. Ticks around the symbol mean fuel is available." } ] },

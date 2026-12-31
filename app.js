@@ -298,7 +298,8 @@ function logJob(t, you, right) {
   const p = subject(t), rows = t.rows.map(id => look(PAPER[id], p, t.trip)), key = rows.filter(x => x.how !== "ok"), bad = rows.filter(x => x.how === "bad"), main = PAPER[(bad[0] || key[0] || rows.find(x => x.edge) || {}).id];
   const until = (bad.length ? bad : key.length ? key : rows.filter(x => x.edge)).filter(x => x.sub && !PAPER[x.id].months.noEdge).map(x => PAPER[x.id].label + ": good through " + lastDay(p.at[x.id] + PAPER[x.id].months.limit) + ".").join(" ");
   const a = (bad.length ? "No-go. " + bad.map(x => PAPER[x.id].why).join(" ") : "Go. " + (key.length ? key.map(x => legalWhy(PAPER[x.id], x)).join(" ") : "Everything was legal.")) + (until ? " " + until : "");
-  logIt({ when: TRIP[t.trip].when, today: todayText(), q: tripName(t), rows: rows.map(x => [PAPER[x.id].label, x.text, x.how]), you, right, a, src: [...new Set((bad.length ? bad : key).map(x => PAPER[x.id].src))].join("; "),
+  t.all = rows.map(x => { const q = PAPER[x.id], end = q.months && x.sub && !q.months.noEdge ? "Good through " + lastDay(p.at[x.id] + q.months.limit) + ". " : ""; return [q.label, x.text, x.how, x.id, x.how === "bad" ? q.why : x.how === "legal" ? legalWhy(q, x) : end + FACTS[q.fact].learn]; });
+  logIt({ when: TRIP[t.trip].when, today: todayText(), q: tripName(t), rows: t.all, you, right, a, src: [...new Set((bad.length ? bad : key).map(x => PAPER[x.id].src))].join("; "),
     flag: main ? paperFlag(t, main, rows.find(x => x.id === main.id).text, a) : null });
 }
 
@@ -427,28 +428,49 @@ const won = () => S.biz && S.biz.goal >= C.goals.length;
 const PICS = window.PICS || {};
 const DOCS = window.SOURCES || { docs: {}, cites: {} };
 const shortSrc = s => esc(s.replace("Aviation Weather Handbook", "Weather Handbook"));
-const infoButton = (fact, src) => `<button class="info" data-info="${esc(fact)}" data-src="${esc(src)}"><b>i</b><span>${FACTS[fact].what ? "What is it?" : "Learn more"}<small>${shortSrc(src)}</small></span></button>`;
-function openInfo(fact, src) { S.info = { fact, src }; buzz(12); save(); render(); history.pushState({ s: "info" }, ""); }
+/* extra = what else was on the screen: { rows: every item on the clipboard } or { ev: the question, with all its choices } */
+let infoExtra = null;
+function infoButton(fact, src, extra) {
+  infoExtra = extra || null; const n = extra ? (extra.rows || EVENT[extra.ev].picks).length : 0;
+  return `<button class="info" data-info="${esc(fact)}" data-src="${esc(src)}"><b>i</b><span>${n ? `Learn all ${n}` : FACTS[fact].what ? "What is it?" : "Learn more"}<small>${shortSrc(src)}</small></span></button>`;
+}
+function openInfo(fact, src, extra) { S.info = Object.assign({ fact, src }, extra); buzz(12); save(); render(); history.pushState({ s: "info" }, ""); }
 function closeInfo() { S.info = null; save(); render(); }
-function wireInfo() { $$("[data-info]").forEach(b => b.onclick = e => { e.stopPropagation(); openInfo(b.dataset.info, b.dataset.src); }); }
+function wireInfo() { const extra = infoExtra; $$("[data-info]").forEach(b => b.onclick = e => { e.stopPropagation(); openInfo(b.dataset.info, b.dataset.src, extra); }); }
+const MARKS = { ok: "Fine", legal: "Legal", bad: "Problem" }, PICKS = { best: "Right", costly: "Costs more", bad: "Wrong" };
 function sheet() {
-  let el = document.getElementById("sheet"); const f = S.info && FACTS[S.info.fact];
+  let el = document.getElementById("sheet"); const I = S.info, f = I && FACTS[I.fact];
   if (!f) { if (el) el.remove(); S.info = null; return; }
   if (el) return;
-  const src = S.info.src; let cites = DOCS.cites[src + "|" + f.id] || DOCS.cites[src] || []; const all = [src]; if (f.what) { cites = cites.concat(DOCS.cites[f.what.src + "|" + f.id] || DOCS.cites[f.what.src] || []); all.push(f.what.src); }
+  const shown = [], e = I.ev && EVENT[I.ev], rows = (I.rows || []).filter(r => PAPER[r[3]]);
   // a line is indented by how deep it sits in the rule: (a), (1), (i), (A)
   const line = (d, i, hot) => `<p class="d${d.reg && d.p[i][0] ? Math.min(3, d.p[i][0].split("/").length - 1) : 0} ${hot ? "hot" : ""}">${esc(d.p[i][1])}</p>`;
-  const part = ([id, hot, lead], n) => { const d = DOCS.docs[id]; return `<section><h3>${esc(d.t)}</h3><div class="law">${hot.concat(lead).sort((a, b) => a - b).map(i => line(d, i, hot.includes(i))).join("")}</div>${d.reg && hot.length + lead.length < d.p.length ? `<button class="plain" data-whole="${n}">Show the whole rule</button>` : ""}</section>`; };
+  const part = c => { const [id, hot, lead] = c, d = DOCS.docs[id], n = shown.push(c) - 1; return `<section><h3>${esc(d.t)}</h3><div class="law">${hot.concat(lead).sort((a, b) => a - b).map(i => line(d, i, hot.includes(i))).join("")}</div>${d.reg && hot.length + lead.length < d.p.length ? `<button class="plain" data-whole="${n}">Show the whole rule</button>` : ""}</section>`; };
+  const plain = f => `${f.what ? `<h2>What it is</h2>${PICS[f.what.pic] ? `<div class="pic wide">${PICS[f.what.pic]}</div>` : ""}<p class="plainly">${esc(f.what.say)}</p>${f.what.tip ? `<p class="heads"><b>Try this:</b> ${esc(f.what.tip)}</p>` : ""}<h2>The rule</h2>` : ""}<p class="plainly">${esc(f.more || f.learn)}</p>${f.pics ? `<div class="legend">${f.pics.map(([k, say]) => `<figure>${PICS[k] || ""}<figcaption>${esc(say)}</figcaption></figure>`).join("")}</div>` : ""}${f.watch ? `<p class="heads"><b>Heads up:</b> ${esc(f.watch)}</p>` : ""}`;
+  const law = (f, src) => {
+    let cites = DOCS.cites[src + "|" + f.id] || DOCS.cites[src] || []; const all = [src];
+    if (f.what) { cites = cites.concat(DOCS.cites[f.what.src + "|" + f.id] || DOCS.cites[f.what.src] || []); all.push(f.what.src); }
+    return cites.length ? `<h2>The official words</h2>${cites.map(part).join("")}<p class="src">Saved in the game, so it works offline. ${cites.some(c => DOCS.docs[c[0]].reg) ? "Regulations from eCFR.gov as of " + esc(new Date(DOCS.date + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })) + ". " : ""}Source: ${esc(all.join("; "))}.</p>` : `<p class="src">Source: ${esc(src)}</p>`;
+  };
+  // a card shows its short version; a tap opens the full explanation and the official words right there
+  const card = (fact, src, name, mark, how, text, why) => `<article class="card ${how}"><button data-card="${esc(fact)}" data-src="${esc(src)}" aria-expanded="false"><span class="top"><b>${esc(name)}</b>${mark ? `<em>${mark}</em>` : ""}</span>${text ? `<span>${esc(text)}</span>` : ""}<span class="say">${esc(why)}</span><span class="open">Tap to learn more</span></button><div class="inside" hidden></div></article>`;
+  const also = (f.also || []).filter(id => FACTS[id]).map(id => card(id, FACTS[id].src, FACTS[id].name, "", "", "", FACTS[id].learn)).join("");
   el = document.createElement("div"); el.id = "sheet"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "More about " + f.name);
-  el.innerHTML = `<div class="read" tabindex="0"><p class="tag">LEARN MORE</p><h1 class="q">${esc(f.name)}</h1>${f.what ? `<h2>What it is</h2>${PICS[f.what.pic] ? `<div class="pic wide">${PICS[f.what.pic]}</div>` : ""}<p class="plainly">${esc(f.what.say)}</p>${f.what.tip ? `<p class="heads"><b>Try this:</b> ${esc(f.what.tip)}</p>` : ""}<h2>The rule</h2>` : ""}<p class="plainly">${esc(f.more || f.learn)}</p>${f.pics ? `<div class="legend">${f.pics.map(([k, say]) => `<figure>${PICS[k] || ""}<figcaption>${esc(say)}</figcaption></figure>`).join("")}</div>` : ""}${f.watch ? `<p class="heads"><b>Heads up:</b> ${esc(f.watch)}</p>` : ""}
-    ${cites.length ? `<h2>The official words</h2>${cites.map(part).join("")}<p class="src">Saved in the game, so it works offline. ${cites.some(c => DOCS.docs[c[0]].reg) ? "Regulations from eCFR.gov as of " + esc(new Date(DOCS.date + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })) + ". " : ""}Source: ${esc(all.join("; "))}.</p>` : `<p class="src">Source: ${esc(src)}</p>`}</div><button class="big" id="shut">CLOSE</button>`;
+  el.innerHTML = `<div class="read" tabindex="0"><p class="tag">LEARN MORE</p>${rows.length ? `<h1 class="q">Everything on this one</h1>${rows.map(r => card(PAPER[r[3]].fact, PAPER[r[3]].src, r[0], MARKS[r[2]], r[2], r[1], r[4])).join("")}`
+    : `${e ? `<h1 class="q">${esc(e.q)}</h1>${PICS[e.pic] ? `<div class="pic">${PICS[e.pic]}</div>` : ""}${e.picks.slice().sort((a, b) => (b.how === "best") - (a.how === "best")).map(k => `<div class="card pickd ${k.how === "best" ? "ok" : k.how === "bad" ? "bad" : "legal"}"><span class="top"><b>${esc(k.say)}</b><em>${k.risky ? "Risky" : PICKS[k.how] || "Not best"}</em></span><span class="say">${esc(k.then)}</span></div>`).join("")}<h2>${esc(f.name)}</h2>` : `<h1 class="q">${esc(f.name)}</h1>`}${plain(f)}${also ? `<h2>Goes with this</h2>${also}` : ""}${law(f, I.src)}`}</div><button class="big" id="shut">CLOSE</button>`;
   document.body.append(el);
   el.querySelector("#shut").onclick = closeInfo;
-  el.querySelectorAll("[data-whole]").forEach(b => b.onclick = () => {
-    const [id, hot] = cites[+b.dataset.whole], d = DOCS.docs[id], box = b.previousElementSibling, whole = b.dataset.open !== "1";
-    if (whole) { box.innerHTML = d.p.map((_, i) => line(d, i, hot.includes(i))).join(""); b.dataset.open = "1"; b.textContent = "Show only this part"; }
-    else { box.innerHTML = hot.concat(cites[+b.dataset.whole][2]).sort((x, y) => x - y).map(i => line(d, i, hot.includes(i))).join(""); b.dataset.open = ""; b.textContent = "Show the whole rule"; }
-    box.querySelector(".hot").scrollIntoView({ block: "center" });
+  const wireWhole = box => box.querySelectorAll("[data-whole]").forEach(b => b.onclick = () => {
+    const [id, hot, lead] = shown[+b.dataset.whole], d = DOCS.docs[id], text = b.previousElementSibling, whole = b.dataset.open !== "1";
+    text.innerHTML = whole ? d.p.map((_, i) => line(d, i, hot.includes(i))).join("") : hot.concat(lead).sort((x, y) => x - y).map(i => line(d, i, hot.includes(i))).join("");
+    b.dataset.open = whole ? "1" : ""; b.textContent = whole ? "Show only this part" : "Show the whole rule";
+    text.querySelector(".hot").scrollIntoView({ block: "center" });
+  });
+  wireWhole(el);
+  el.querySelectorAll("[data-card]").forEach(b => b.onclick = () => {
+    const box = b.nextElementSibling, show = box.hidden, g = FACTS[b.dataset.card]; buzz(12);
+    if (show && !box.innerHTML) { box.innerHTML = plain(g) + law(g, b.dataset.src); wireWhole(box); }
+    box.hidden = !show; b.setAttribute("aria-expanded", show); b.querySelector(".open").textContent = show ? "Tap to close" : "Tap to learn more"; b.scrollIntoView({ block: "start" });
   });
 }
 
@@ -468,13 +490,14 @@ const oops = q => q.oops || (q.id === "w-frost" ? "Barely got off the ground" : 
 const isRenter = fact => FACTS[fact].acs.startsWith("PA.I.A");
 function outcome(o) {
   if (S.biz.t.renter) o.rent = true;
-  const d = S.biz.t.delta || 0;
+  const d = S.biz.t.delta || 0, T = S.biz.t, extra = T.type === "job" && T.all ? { rows: T.all } : T.type === "event" ? { ev: T.id } : null, first = extra && extra.rows && PAPER[extra.rows[0][3]];
   app.innerHTML = `<div class="fb ${o.tone}"><div class="head">${o.icon || ""}<span>${esc(o.head)}</span></div>
     ${d ? `<p class="cash ${d < 0 ? "minus" : ""}">${d > 0 ? "+" : ""}${$$$(d)}${d > 0 && o.rent ? "<small>for renting your airplane</small>" : ""}</p>` : ""}
     ${o.row ? `<div class="exhibit"><b>${esc(o.row[0])}</b><span>${esc(o.row[1])}</span>${o.row[2] ? `<i>${esc(o.row[2])}</i>` : ""}</div>` : ""}${o.why ? `<p class="why">${esc(o.why)}</p>` : ""}${o.note ? `<p class="ans">${esc(o.note)}</p>` : ""}</div>
-    ${o.src || S.undo && !o.fixed ? `<div class="under">${o.src ? infoButton(o.flag.info.fact, o.src) : "<span></span>"}${S.undo && !o.fixed ? `<button class="flag" id="undo">Undo</button>` : ""}${o.src ? flagButton(o.flag.id) : ""}</div>` : ""}<button class="big" id="next">NEXT${pips()}</button>`;
+    ${o.src || first || S.undo && !o.fixed ? `<div class="under">${o.src ? infoButton(o.flag.info.fact, o.src, extra) : first ? infoButton(first.fact, "Everything on the clipboard", extra) : "<span></span>"}${S.undo && !o.fixed ? `<button class="flag" id="undo">Undo</button>` : ""}${o.src ? flagButton(o.flag.id) : ""}</div>` : ""}<button class="big" id="next">NEXT${pips()}</button>`;
   if ($("#undo")) $("#undo").onclick = e => { e.stopPropagation(); undo(); };
-  if (o.src) { wireFlag(o.flag.id, o.flag.info); wireInfo(); }
+  if (o.src) wireFlag(o.flag.id, o.flag.info);
+  if (o.src || first) wireInfo();
   tapOn(nextTurn);
 }
 const paperFlag = (t, q, text, a) => ({ id: "paper:" + q.id + ":" + t.trip, info: { q: "Today is " + todayText() + ". " + tripText(t) + " " + q.label + ": " + text + ". Can it go?", a, src: q.src, fact: q.fact } });
@@ -683,11 +706,11 @@ function more() {
 function back() {
   const i = Math.min(S.at, S.log.length - 1), e = S.log[i];
   if (!e) { S.screen = "play"; return render(); }
-  const go = to => { S.at = to; save(); render(); }, MARK = { ok: "Fine", legal: "Legal", bad: "Problem" };
+  const go = to => { S.at = to; save(); render(); }, all = e.rows && e.rows[0] && e.rows[0][3] ? { rows: e.rows } : e.flag && EVENT[e.flag.id] ? { ev: e.flag.id } : null;
   app.innerHTML = `<div class="past" tabindex="0"><p class="tag">${i === 0 ? "YOUR LAST ONE" : i + 1 + " AGO"}</p>${e.when ? whenTag(e.when) : ""}<h1 class="q">${esc(e.q)}</h1>${e.today ? `<p class="today">Today is ${esc(e.today)}</p>` : ""}
-    ${(e.rows || []).map(r => `<div class="was ${r[2]}"><div><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div><em>${MARK[r[2]]}</em></div>`).join("")}
+    ${(e.rows || []).map(r => `<div class="was ${r[2]}"><div><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div><em>${MARKS[r[2]]}</em></div>`).join("")}
     <p class="lead">You: <b>${esc(e.you)}</b> ${e.right ? "✓" : "✗"}</p><p class="why">${esc(e.a)}</p>
-    ${e.flag ? infoButton(e.flag.info.fact, e.flag.info.src) : ""}<div class="tools">${i === 0 && S.undo ? `<button class="flag" id="undo">Undo this choice</button>` : ""}${e.flag ? flagButton(e.flag.id) : ""}</div></div>
+    ${e.flag ? infoButton(e.flag.info.fact, e.flag.info.src, all) : all ? infoButton(PAPER[all.rows[0][3]].fact, "Everything on the clipboard", all) : ""}<div class="tools">${i === 0 && S.undo ? `<button class="flag" id="undo">Undo this choice</button>` : ""}${e.flag ? flagButton(e.flag.id) : ""}</div></div>
     <div class="row"><button class="choice" id="older" ${i >= S.log.length - 1 ? "disabled" : ""}>OLDER</button><button class="choice" id="newer" ${i === 0 ? "disabled" : ""}>NEWER</button></div><button class="big" id="game">BACK TO GAME</button>`;
   $("#older").onclick = () => go(i + 1); $("#newer").onclick = () => go(i - 1);
   $("#game").onclick = () => { S.screen = "play"; save(); render(); };
