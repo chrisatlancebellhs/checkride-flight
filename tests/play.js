@@ -30,6 +30,7 @@ const robot = ({ turns, skill, layout, seed, stopAt }) => {
     if (t.type === "job" && t.phase === "ask") {
       const p = T.subject(t), rows = t.rows.map(id => T.look(T.PAPER[id], p, t.trip));
       if (t.renter) { if (!t.fixed.length) out.renters++; const o = t.renter.off; if (o["p-land"] && t.rows.includes("p-night")) out.unfair.push("contradiction"); if (rows.length < 2) out.unfair.push("short list"); }
+      if (t.rows.includes("annual") && rows.find(r => r.id === "annual").edge) out.annualEdge = (out.annualEdge || 0) + 1;
       const hidden = T.papersFor(t).map(q => T.look(q, p, t.trip)).filter(l => l.how === "bad" && !t.rows.includes(l.id));
       if (hidden.length) out.unfair.push(hidden[0].id);
       const bad = rows.filter(r => r.how === "bad");
@@ -61,7 +62,7 @@ const robot = ({ turns, skill, layout, seed, stopAt }) => {
   async function balance() {
     const run = async (skill, seed) => { const p = await open(), r = await p.evaluate(robot, { turns: 120, skill, seed }); await p.context().close(); return r; };
     const [a, a2, m, g, g2] = await Promise.all([run(1, 1), run(1, 2), run(.8, 3), run(0, 4), run(0, 5)]);
-    for (const [n, r] of [["knows it all", a], ["knows it all", a2], ["80 percent", m], ["guesses", g], ["guesses", g2]]) console.log(`      ${n}: earned ${r.earned}, bought at turns ${r.goals}, planes ${r.planes}, ${r.jobs} trips, ${r.renters} renters (${r.badJobs} no-go, ${r.legalJobs} with traps), events ${r.events}, examiner ${r.orals}, letters ${r.letters}, topics met ${r.met}, strong ${r.strong}, same problem twice ${r.same}`);
+    for (const [n, r] of [["knows it all", a], ["knows it all", a2], ["80 percent", m], ["guesses", g], ["guesses", g2]]) console.log(`      ${n}: earned ${r.earned}, bought at turns ${r.goals}, planes ${r.planes}, ${r.jobs} trips, ${r.renters} renters (${r.badJobs} no-go, ${r.legalJobs} with traps), events ${r.events}, examiner ${r.orals}, letters ${r.letters}, topics met ${r.met}, strong ${r.strong}, same problem twice ${r.same}, annual on its last month ${r.annualEdge || 0}`);
     console.log("      papers:", JSON.stringify(a.papers));
     ok(a.earned > 2 * g.earned && a2.earned > 2 * g2.earned, "knowing the rules earns more than twice what guessing does"); ok(a.goals[0] <= 9, "first purchase within 9 turns"); ok(a.met === 30 && a2.met === 30, "all 30 topics come up within 120 turns " + a.unmet.concat(a2.unmet).join());
   }
@@ -118,6 +119,12 @@ const robot = ({ turns, skill, layout, seed, stopAt }) => {
     await new Promise(r => mk.listen(0, r)); const u = `http://localhost:${mk.address().port}/`, c = await b.newContext({ viewport: { width: 360, height: 740 } }); let p = await c.newPage(); await p.goto(u); await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForFunction(async () => (await (await caches.open("checkride-flight")).keys()).length >= 9); await p.click("#play"); await settle(p); await p.click("#next"); await settle(p); const was = JSON.stringify((await st(p)).biz); await p.close();
     extra = "\nwindow.__newer = true;"; p = await c.newPage(); await p.goto(u); const got = await p.waitForFunction(() => window.__newer === true, null, { timeout: 8000 }).then(() => true, () => false); ok(got && JSON.stringify((await st(p)).biz) === was, "an update loads by itself mid-game and keeps your exact spot"); await c.close(); mk.close();
   }
+  async function dates() {      // calendar months run through the last day of the month
+    const p = await open(), r = await p.evaluate(() => { const T = window.__test, out = []; document.querySelector("#play").click(); const B = T.state().biz, pl = B.planes[0], q = T.PAPER.annual; pl.on = { annual: 8 }; pl.at.annual = 6 - 12;
+      const at = (m, d) => { B.month = m; B.t = { type: "job", phase: "ask", day: d, plane: 0, trip: "day", city: "Waco", rows: ["annual", "xpdr", "oil"], fixed: [], pay: 1 }; const x = T.look(q, pl, "day"); return [x.how, x.edge, x.text, x.sub]; };
+      out.push(at(6, 7), at(6, 31), at(7, 1)); T.render(); out.push(document.querySelector("#app").innerText); pl.at.annual = 1 - 12; out.push(at(1, 28)); return out; });
+    ok(r[0][0] === "ok" && r[1][0] === "ok" && r[1][1] && r[1][2] === "Jul 8, 2026" && /Good through Jul 31, 2027\nToday: Jul 31, 2027/.test(r[1][3]), "an annual done Jul 8, 2026 is still good on Jul 31, 2027"); ok(r[2][0] === "bad", "and is expired on Aug 1, 2027"); ok(/Today is Aug 1, 2027/.test(r[3]) && /Jul 8, 2026/.test(r[3]) && !/months ago/.test(r[3]), "the trip shows today's date and the inspection date"); ok(/Feb 28, 2027/.test(r[4][3]), "February ends on the 28th"); await p.context().close();
+  }
   async function taps() {      // a real bug: a tap landing just as the screen changes
     const p = await open(); await p.click("#play"); await settle(p); await p.click("#next"); await settle(p);
     await p.evaluate(() => { const B = window.__test.state().biz, m = B.month; B.planes[0].at.xpdr = m; B.planes[0].at.annual = m; });
@@ -131,6 +138,6 @@ const robot = ({ turns, skill, layout, seed, stopAt }) => {
   async function offline() { const p = await open(); await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForFunction(async () => (await (await caches.open("checkride-flight")).keys()).length >= 9); await p.context().setOffline(true); await p.goto("about:blank"); await p.goto(url); await p.click("#play"); await settle(p); await p.click("#next"); ok((await st(p)).biz.t.type === "job", "opens and plays with no signal"); await p.context().close(); }
   async function gallery() { if (!shots) return; await Promise.all(["job/ask", "job/result/caught", "job/result/paid", "event/ask", "event/result", "letter/ask", "letter/result", "buy/ask", "buy/result", "job/result/warn", "job/result/missed", "plan/ask", "job-renter/ask", "job-renter/fix", "job-renter/result/caught", "job-renter/result/paid", "job-renter/result/safe", "meet/ask"].map(async (k, i) => { const p = await open(360, 640); await p.evaluate(robot, { turns: 300, skill: .7, seed: 11 + i, stopAt: k }); await shot(p, "7" + i.toString(36) + "-" + k.replace(/\//g, "-")); await p.context().close(); })); }
 
-  await Promise.all([sizes(320, 568, 21), sizes(360, 640, 22), sizes(412, 780, 23), balance, resume, extras, undoing, reopened, updates, taps, offline, gallery].map(f => f().catch(e => ok(false, e.message.split("\n").slice(0, 4).join(" ")))));
+  await Promise.all([sizes(320, 568, 21), sizes(360, 640, 22), sizes(412, 780, 23), balance, resume, extras, undoing, reopened, updates, dates, taps, offline, gallery].map(f => f().catch(e => ok(false, e.message.split("\n").slice(0, 4).join(" ")))));
   ok(!errs.length, "no script errors " + [...new Set(errs)].slice(0, 3).join("; ")); await b.close(); srv.close(); process.exit(fails ? 1 : 0);
 })();

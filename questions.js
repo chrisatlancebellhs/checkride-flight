@@ -385,6 +385,9 @@ window.CONTENT = {
     { id: "regdesk", fact: "arrow", label: "Registration paper", src: "14 CFR 91.203(a)(2)",
       good: "In the airplane", off: "Current, but at home on your desk", on: ["day", "night", "ifr", "lesson"],
       why: "The registration must be inside the airplane.", fix: { say: "Drive home and get it", cost: 20 } },
+    { id: "oiltemp", fact: "tomato", label: "Oil temp gauge (air-cooled engine)", src: "14 CFR 91.205(b)(7)",
+      good: "Works", off: "Dead", on: ["day", "night", "ifr", "lesson"],
+      why: "Air-cooled engines need a working oil temperature gauge.", fix: { say: "Replace the gauge", cost: 140 } },
     { id: "ad", fact: "ad", label: "Airworthiness Directives (ADs)", src: "14 CFR 39.7",
       good: "All complied with", off: "One overdue. It's a small one", on: ["day", "night", "ifr", "lesson"],
       why: "Every AD that applies is mandatory, small or not.", fix: { say: "Comply with the AD", cost: 190 } },
@@ -420,10 +423,7 @@ window.CONTENT = {
       why: "No flying until the maintenance entry is made.", fix: { say: "Write the log entry", cost: 5 } },
     { id: "saib", fact: "ad", label: "Special info bulletin (SAIB)", src: "FAA SAIB page",
       good: "None apply", off: "One not followed", on: [],
-      why: "", legal: "SAIBs are advice. Only ADs are mandatory.", fix: { say: "Do what it suggests", cost: 170 } },
-    { id: "oiltemp", fact: "tomato", label: "Oil temp gauge (air-cooled engine)", src: "14 CFR 91.205(b)(7)",
-      good: "Works", off: "Dead", on: ["day", "night", "ifr", "lesson"],
-      why: "Air-cooled engines need a working oil temperature gauge.", fix: { say: "Replace the gauge", cost: 140 } }
+      why: "", legal: "SAIBs are advice. Only ADs are mandatory.", fix: { say: "Do what it suggests", cost: 170 } }
   ],
 
   /* ============================================================
