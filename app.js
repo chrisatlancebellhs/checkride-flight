@@ -122,7 +122,7 @@ function sky(p, trip, clean) {
   const B = S.biz; p.wx = {};
   if (!B.sky || B.wn && Math.random() < (B.route ? .1 : .25)) return;
   B.wn = (B.wn || 0) + 1;
-  if (B.wn % 2 === 0 && Object.values(S.facts).filter(r => r.back).length <= 3) { const q = (B.route ? C.route.concat(C.weather) : C.weather).find(q => !B.wkinds.includes(q.id) && has(q.needs)); if (q) { B.wkinds.push(q.id); B.wfresh = q.id; } }
+  if (B.wn % 2 === 0 && Object.values(S.facts).filter(r => r.back).length <= 3) { const q = (B.route ? C.route.filter(q => !q.air || B.air).concat(C.weather) : C.weather).find(q => !B.wkinds.includes(q.id) && has(q.needs)); if (q) { B.wkinds.push(q.id); B.wfresh = q.id; } }
   const some = B.wkinds.map(k => PAPER[k]).filter(q => q && has(q.needs) && !(q.hide || []).includes(trip) && (!q.cold || [11, 0, 1].includes(((B.month % 12) + 12) % 12)));
   // the plan and the sky take turns
   const plan = some.filter(q => q.route), can = plan.length && Math.random() < .6 ? plan : some;
@@ -219,11 +219,12 @@ function nextTurn() {
   if (B.n - B.talk >= 6) { const o = examiner(); if (o) { B.talk = B.n; return turn({ type: "oral", id: o.id, shown: false }); } }
   if (B.n - B.ev >= 2 && Math.random() < .62) {
     const e = best(C.events.filter(e => (S.used[e.id] === undefined || B.n - S.used[e.id] > 10 || S.used[e.id] > B.n)
-      && (B.sky || !isSky(e.fact)) && (B.route || !isRoute(e.fact)) && (e.fact !== "hundred" || has("lesson")) && (e.fact !== "flaps" || has("night"))), e => want(e.fact) + (rec(e.fact).seen ? 0 : S.biz.n > 25 ? 5 : 1.5) - (S.used[e.id] !== undefined ? 2 : 0))[0];
+      && (B.sky || !isSky(e.fact)) && (B.route || !isRoute(e.fact)) && (B.air || !isAir(e.fact)) && (e.fact !== "hundred" || has("lesson")) && (e.fact !== "flaps" || has("night"))), e => want(e.fact) + (rec(e.fact).seen ? 0 : S.biz.n > 25 ? 5 : 1.5) - (S.used[e.id] !== undefined ? 2 : 0))[0];
     if (e) { B.ev = B.n; S.used[e.id] = B.n; return turn({ type: "event", id: e.id, order: shuffle(e.picks.map((_, i) => i)) }); }
   }
   if (B.n >= 9 && B.met && !B.sky) { B.sky = true; B.wn = 0; B.wkinds = ["w-ceil", "w-vis"]; return turn({ type: "meet", sky: true }); }
-  if (B.sky && !B.route && B.wn >= 7 && B.n >= 26) { B.route = true; B.wkinds.push("r-fuel"); B.wfresh = "r-fuel"; return turn({ type: "meet", route: true }); }
+  if (B.sky && !B.route && B.wn >= 7 && B.n >= 26) { B.route = true; B.routeAt = B.n; B.wkinds.push("r-fuel"); B.wfresh = "r-fuel"; return turn({ type: "meet", route: true }); }
+  if (B.route && !B.air && B.n >= Math.max(45, (B.routeAt || 0) + 16)) { B.air = true; B.wkinds.push("a-b"); B.wfresh = "a-b"; return turn({ type: "meet", air: true }); }
   // renters start walking in once the airplane side makes sense
   if (B.n >= 5) {
     if (!B.met) { B.met = true; B.rn = 0; B.rkinds = ["p-review", "p-med40", "p-land"]; return turn({ type: "meet" }); }
@@ -423,6 +424,7 @@ function ladder() {
 const won = () => S.biz && S.biz.goal >= C.goals.length;
 
 /* ---------- the round i: a plain explanation, then the official words, all inside the game ---------- */
+const PICS = window.PICS || {};
 const DOCS = window.SOURCES || { docs: {}, cites: {} };
 const shortSrc = s => esc(s.replace("Aviation Weather Handbook", "Weather Handbook"));
 const infoButton = (fact, src) => `<button class="info" data-info="${esc(fact)}" data-src="${esc(src)}"><b>i</b><span>Learn more<small>${shortSrc(src)}</small></span></button>`;
@@ -438,7 +440,7 @@ function sheet() {
   const line = (d, i, hot) => `<p class="d${d.reg && d.p[i][0] ? Math.min(3, d.p[i][0].split("/").length - 1) : 0} ${hot ? "hot" : ""}">${esc(d.p[i][1])}</p>`;
   const part = ([id, hot, lead], n) => { const d = DOCS.docs[id]; return `<section><h3>${esc(d.t)}</h3><div class="law">${hot.concat(lead).sort((a, b) => a - b).map(i => line(d, i, hot.includes(i))).join("")}</div>${d.reg && hot.length + lead.length < d.p.length ? `<button class="plain" data-whole="${n}">Show the whole rule</button>` : ""}</section>`; };
   el = document.createElement("div"); el.id = "sheet"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "More about " + f.name);
-  el.innerHTML = `<div class="read" tabindex="0"><p class="tag">LEARN MORE</p><h1 class="q">${esc(f.name)}</h1><p class="plainly">${esc(f.more || f.learn)}</p>${f.watch ? `<p class="heads"><b>Heads up:</b> ${esc(f.watch)}</p>` : ""}
+  el.innerHTML = `<div class="read" tabindex="0"><p class="tag">LEARN MORE</p><h1 class="q">${esc(f.name)}</h1><p class="plainly">${esc(f.more || f.learn)}</p>${f.pics ? `<div class="legend">${f.pics.map(([k, say]) => `<figure>${PICS[k] || ""}<figcaption>${esc(say)}</figcaption></figure>`).join("")}</div>` : ""}${f.watch ? `<p class="heads"><b>Heads up:</b> ${esc(f.watch)}</p>` : ""}
     ${cites.length ? `<h2>The official words</h2>${cites.map(part).join("")}<p class="src">Saved in the game, so it works offline. ${cites.some(c => DOCS.docs[c[0]].reg) ? "Regulations from eCFR.gov as of " + esc(new Date(DOCS.date + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })) + ". " : ""}Source: ${esc(src)}.</p>` : `<p class="src">Source: ${esc(src)}</p>`}</div><button class="big" id="shut">CLOSE</button>`;
   document.body.append(el);
   el.querySelector("#shut").onclick = closeInfo;
@@ -461,7 +463,7 @@ function wireFlag(id, info) {
   };
 }
 /* the shared result screen */
-const isSky = fact => FACTS[fact].acs.startsWith("PA.I.C"), isRoute = fact => FACTS[fact].acs.startsWith("PA.I.D");
+const isSky = fact => FACTS[fact].acs.startsWith("PA.I.C"), isRoute = fact => FACTS[fact].acs.startsWith("PA.I.D"), isAir = fact => FACTS[fact].acs.startsWith("PA.I.E");
 const oops = q => q.oops || (q.id === "w-frost" ? "Barely got off the ground" : "Turned back by weather");
 const isRenter = fact => FACTS[fact].acs.startsWith("PA.I.A");
 function outcome(o) {
@@ -497,6 +499,10 @@ const SCREEN = {
   },
 
   meet(t) {
+    if (t.air) {
+      app.innerHTML = `<div class="mid left"><p class="tag">NEW</p><h1 class="q">Now read the chart too.</h1><div class="pic">${PICS.b}</div><p class="lead">Busy airports have airspace around them. Each kind has its own way in.</p></div><button class="big" id="next">OPEN THE CHART</button>`;
+      return tapOn(nextTurn);
+    }
     if (t.route) {
       app.innerHTML = `<div class="mid left"><p class="tag">NEW</p><h1 class="q">Now check the flight plan too.</h1><p class="lead">Fuel, altitude, airspace. If the plan won't work, tap that line to change it.</p></div><button class="big" id="next">OPEN THE MAP</button>`;
       return tapOn(nextTurn);
@@ -537,7 +543,7 @@ const SCREEN = {
         head: e.quiz ? (k.how === "best" ? "That's right" : t.first ? "New one. This one's free." : "Not quite") : k.how === "best" ? "Smart call" : k.how === "costly" ? "Legal, but pricey" : k.risky ? "Legal, but risky" : t.first ? "Not legal. This one's free." : "Not legal", why: k.then, note: e.quiz && k.how !== "best" ? "Answer: " + good.say + "." : "", src: e.src, rent: isRenter(e.fact),
         flag: { id: e.id, info: { q: e.q, a: good.say + ". " + good.then, src: e.src, fact: e.fact } } });
     }
-    app.innerHTML = `<div class="mid left">${isRenter(e.fact) ? `<p class="tag">A RENTER IS AT THE COUNTER</p>` : isSky(e.fact) ? `<p class="tag">WEATHER DESK</p>` : isRoute(e.fact) ? `<p class="tag">PLANNING TABLE</p>` : ""}<h1 class="q">${esc(e.q)}</h1></div><div class="picks">${t.order.map(i => `<button class="big pick" data-k="${i}">${esc(e.picks[i].say)}</button>`).join("")}</div>`;
+    app.innerHTML = `<div class="mid left">${isRenter(e.fact) ? `<p class="tag">A RENTER IS AT THE COUNTER</p>` : isSky(e.fact) ? `<p class="tag">WEATHER DESK</p>` : isRoute(e.fact) ? `<p class="tag">PLANNING TABLE</p>` : isAir(e.fact) ? `<p class="tag">CHART TABLE</p>` : ""}<h1 class="q">${esc(e.q)}</h1>${PICS[e.pic] ? `<div class="pic">${PICS[e.pic]}</div>` : ""}</div><div class="picks">${t.order.map(i => `<button class="big pick" data-k="${i}">${esc(e.picks[i].say)}</button>`).join("")}</div>`;
     $$(".pick").forEach(b => b.onclick = () => {
       mark(); t.k = +b.dataset.k; const k = e.picks[t.k], top = e.picks.find(x => x.how === "best");
       logIt({ q: e.q, you: k.say, right: k.how === "best", a: top.say + ". " + top.then, src: e.src, flag: { id: e.id, info: { q: e.q, a: top.say + ". " + top.then, src: e.src, fact: e.fact } } });
@@ -625,7 +631,7 @@ function jobResult(t) {
   outcome(q ? { tone: "meh", icon: WARN, head: q.wx ? "It was fine to go" : "It was legal", row, why: legalWhy(q, r.show), note: "Someone else took the " + $$$(t.pay) + ".", src: q.src, flag }
     : { tone: "meh", icon: WARN, head: "It was good to go", why: "Everything on the clipboard was legal.", note: "Someone else took the " + $$$(t.pay) + "." });
 }
-const AREAS = [["PA.I.A", "Pilot qualifications"], ["PA.I.B", "Airworthiness"], ["PA.I.C", "Weather"], ["PA.I.D", "Cross-country planning"]];
+const AREAS = [["PA.I.A", "Pilot qualifications"], ["PA.I.B", "Airworthiness"], ["PA.I.C", "Weather"], ["PA.I.D", "Cross-country planning"], ["PA.I.E", "Airspace"]];
 function board(area) {
   return `<div class="board">${Object.keys(FACTS).filter(id => FACTS[id].acs.startsWith(area)).map(id => { const n = strength(id); return `<div class="cell s${n}"><span>${n ? esc(FACTS[id].name) : "?"}</span></div>`; }).join("")}</div>`;
 }

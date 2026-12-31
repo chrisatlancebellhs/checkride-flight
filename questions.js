@@ -613,7 +613,118 @@ window.CONTENT = {
       more: "Four buckets for finding risk before you go. Pilot: am I rested, healthy and current? Aircraft: is it ready, with enough fuel and performance? Environment: weather, terrain, airports, airspace, darkness. External pressures: who's waiting, and why must it be today? The last one makes good pilots ignore the other three.", src: "FAA-H-8083-2A Ch. 3",
       oral: [
         { id: "pave-oral1", q: "How do you look for risk in this trip?", a: "PAVE. Pilot, Aircraft, enVironment and External pressures. I look for hazards in each one and decide what to do about them." },
-        { id: "pave-oral2", q: "Your family is waiting at the destination. How is that a risk?", a: "It's an external pressure. It can push me to ignore problems with the pilot, aircraft or weather. I'd tell them early that plans may change." } ] }
+        { id: "pave-oral2", q: "Your family is waiting at the destination. How is that a risk?", a: "It's an external pressure. It can push me to ignore problems with the pilot, aircraft or weather. I'd tell them early that plans may change." } ] },
+    { id: "clsA", name: "Class A", acs: "PA.I.E.K1", learn: "Class A starts at 18,000 feet. IFR only, so not for you yet.",
+      more: "Class A runs from 18,000 feet above sea level up to flight level 600. Everyone in it flies IFR with a clearance, no matter how nice the weather is. As a VFR private pilot you stay below it. It isn't drawn on your sectional chart, so you just have to know it.", src: "14 CFR 91.135(a); AIM 3-2-2",
+      oral: [
+        { id: "clsA-oral1", q: "What is Class A airspace, and can you fly in it?", a: "It's from 18,000 feet MSL to flight level 600. Operations there are IFR, with a clearance. As a VFR private pilot, no." } ] },
+    { id: "clsB", name: "Entering Class B", acs: "PA.I.E.K1", weak: true, learn: "Class B: you must hear that you're cleared in.",
+      more: "Class B surrounds the busiest airports, like Houston and Dallas. Generally it goes from the surface to 10,000 feet, shaped like an upside-down wedding cake. Talking to the controller isn't enough. You need a clearance: listen for the word “cleared.” Flight following doesn't count as one. No clearance? Stay below, above or outside.", src: "14 CFR 91.131(a)(1); AIM 3-2-3", pics: [["b", "Class B: solid blue line"]],
+      oral: [
+        { id: "clsB-oral1", q: "What do you need to enter Class B airspace?", a: "An ATC clearance before I enter. Also a two-way radio, a transponder with altitude reporting, ADS-B Out, and at least a private pilot certificate, with limited exceptions." },
+        { id: "clsB-oral2", q: "You're on flight following and Class B is ahead. May you enter?", a: "Not without a clearance. Radar advisories don't change that. If I don't hear that I'm cleared into Class B, I stay out." } ] },
+    { id: "clsBgear", name: "What Class B requires", acs: "PA.I.E.K1", learn: "Class B: private certificate, radio, transponder, ADS-B Out.",
+      more: "Think pilot and airplane. The pilot: at least a private certificate, or a student with special training and endorsements for that airspace. The airplane: a two-way radio, a transponder that reports altitude, and ADS-B Out. Some of the very busiest airports, including Dallas/Fort Worth, don't allow students to fly there solo at all.", src: "14 CFR 91.131(b)(1), (c)(2), (d)",
+      oral: [
+        { id: "clsBgear-oral1", q: "What equipment and certificate does Class B require?", a: "A two-way radio, a transponder with altitude reporting, and ADS-B Out. The pilot needs at least a private certificate, or a student needs special training and endorsements." } ] },
+    { id: "clsC", name: "Entering Class C", acs: "PA.I.E.K1", weak: true, learn: "Class C: talk to approach first. They must say your callsign.",
+      more: "You need two-way radio communication before you enter, not a clearance. It counts once the controller answers with your callsign, even if the rest is “stand by.” If they say “aircraft calling, stand by,” that isn't you, so stay out. If they say to remain outside, you stay outside, callsign or not.", src: "14 CFR 91.130(c)(1); AIM 3-2-4", pics: [["c", "Class C: solid magenta line"]],
+      oral: [
+        { id: "clsC-oral1", q: "How do you enter Class C airspace?", a: "Establish two-way radio communication with approach before entering. They must use my callsign. I also need a transponder with altitude reporting and ADS-B Out." },
+        { id: "clsC-oral2", q: "Approach says your callsign and “stand by.” Can you enter Class C?", a: "Yes. Communication is established because they used my callsign. If they told me to remain outside, I'd stay out." } ] },
+    { id: "clsCsize", name: "The shape of Class C", acs: "PA.I.E.K1", learn: "Class C usually goes up to 4,000 feet above the airport.",
+      more: "Generally it runs from the surface to 4,000 feet above the airport. There's an inner circle 5 miles out that touches the ground, and an outer ring to 10 miles that starts higher up. Each one is adjusted to its airport, so the chart has the final say. The chart shows sea level altitudes.", src: "AIM 3-2-4", pics: [["c", "Class C: solid magenta line"], ["calt", "From 1,500 up to 7,000 feet"]],
+      oral: [
+        { id: "clsCsize-oral1", q: "Describe typical Class C airspace.", a: "Surface to 4,000 feet above the airport. Usually a 5-mile core that starts at the surface and a 10-mile shelf that starts higher. I'd check the chart for the exact shape." } ] },
+    { id: "clsD", name: "Entering Class D", acs: "PA.I.E.K1", weak: true, learn: "Class D: talk to the tower before you enter.",
+      more: "Class D surrounds an airport with a working control tower. It usually goes up to 2,500 feet above the airport. Same idea as Class C: get two-way radio communication first, with your callsign used. You don't need a transponder just for Class D. You also need the tower's clearance to taxi, take off or land.", src: "14 CFR 91.129(c)(1); AIM 3-2-5", pics: [["d", "Class D: dashed blue line"]],
+      oral: [
+        { id: "clsD-oral1", q: "What do you need to enter Class D airspace?", a: "Two-way radio communication with the tower before I enter. They must use my callsign. No transponder is required just for Class D." } ] },
+    { id: "partD", name: "When the tower closes", acs: "PA.I.E.K1", learn: "When the tower closes, Class D becomes Class E or G.",
+      more: "Many towers go home at night. Then the airspace changes, and the Chart Supplement tells you which kind: “other times Class E” or “other times Class G.” It matters for your weather minimums. Check the tower's hours before you go.", src: "AIM 3-2-5",
+      oral: [
+        { id: "partD-oral1", q: "The tower at your Class D airport closes at night. What airspace is it then?", a: "Class E or Class G, depending on the airport. The Chart Supplement tells me which, and the hours." } ] },
+    { id: "clsE", name: "Class E", acs: "PA.I.E.K1", learn: "Class E is controlled, but VFR pilots don't have to call anyone.",
+      more: "Most of the sky you'll cruise in is Class E. It protects IFR traffic, so weather minimums are stricter than in Class G. But VFR, you need no clearance and no radio call. It can start at the surface, at 700 feet, or at 1,200 feet above the ground. The chart shows which.", src: "AIM 3-2-6", pics: [["e", "Class E from the surface: dashed magenta"], ["m7", "Class E from 700 feet: faded magenta"]],
+      oral: [
+        { id: "clsE-oral1", q: "What do you need to fly VFR in Class E?", a: "No clearance and no radio call. I need the VFR weather minimums. At and above 10,000 feet I'd also need a transponder and ADS-B Out." } ] },
+    { id: "clsG", name: "Class G", acs: "PA.I.E.K1", learn: "Class G is uncontrolled. It's usually the air near the ground.",
+      more: "Class G is whatever hasn't been made A, B, C, D or E. Around most small airports it's a thin layer between the ground and Class E, which starts at 700 or 1,200 feet. There's no controller, but there are still rules, like VFR weather minimums. Seeing and avoiding is all yours.", src: "AIM 3-3-1",
+      oral: [
+        { id: "clsG-oral1", q: "What is Class G airspace?", a: "Uncontrolled airspace: anything not designated A, B, C, D or E. It's usually from the surface up to where Class E starts, often 700 or 1,200 feet." } ] },
+    { id: "overlap", name: "Overlapping airspace", acs: "PA.I.E.R1", learn: "When two airspaces overlap, follow the stricter rules.",
+      more: "The order of strictness is the alphabet: A, B, C, D, E, then G. So if Class D sits inside the edge of Class C, use the Class C rules in the shared part. When you're unsure which one you're in, the stricter one is the safe answer.", src: "AIM 3-1-3",
+      oral: [
+        { id: "overlap-oral1", q: "Two classes of airspace overlap. Which rules apply?", a: "The more restrictive one. A is strictest, then B, C, D, E and G." } ] },
+    { id: "wxb", name: "Class B weather", acs: "PA.I.E.S1", learn: "Class B VFR weather: 3 miles and clear of clouds.",
+      more: "Every other controlled airspace makes you stay a set distance from clouds. In Class B you only have to stay out of them, because the controller separates everyone. Visibility is still 3 statute miles.", src: "14 CFR 91.155(a)",
+      oral: [
+        { id: "wxb-oral1", q: "What are the VFR weather minimums in Class B?", a: "3 statute miles visibility and clear of clouds." } ] },
+    { id: "wx152", name: "Cloud distance: 3-152", acs: "PA.I.E.S1", weak: true, learn: "C, D and low E: 3 miles, 1,000 above, 500 below, 2,000 beside.",
+      more: "Remember 3-152: 3 miles visibility, 1,000 feet above clouds, 500 below, 2,000 beside. Picture a Cessna 152. It covers Class C, Class D, and Class E below 10,000 feet. The idea is simple: if an airplane pops out of a cloud, you both have time to see each other.", src: "14 CFR 91.155(a)",
+      oral: [
+        { id: "wx152-oral1", q: "What are the VFR weather minimums in Class E below 10,000 feet?", a: "3 statute miles visibility. 500 feet below, 1,000 feet above and 2,000 feet horizontally from clouds. Class C and D are the same." },
+        { id: "wx152-oral2", q: "Why are there cloud distance rules?", a: "So VFR pilots have time to see and avoid airplanes coming out of the clouds." } ] },
+    { id: "wxhi", name: "Weather up high", acs: "PA.I.E.S1", learn: "Class E at 10,000 feet or higher: 5 miles and 1-1-1.",
+      more: "Airplanes may go faster than 250 knots up there, so everything is bigger. 5 statute miles visibility. 1,000 feet above clouds, 1,000 below, and 1 statute mile to the side. It's measured above sea level.", src: "14 CFR 91.155(a)",
+      oral: [
+        { id: "wxhi-oral1", q: "VFR at 11,500 feet in Class E. What weather do you need?", a: "5 statute miles visibility. 1,000 feet above, 1,000 below and 1 statute mile horizontally from clouds." } ] },
+    { id: "wxg", name: "Class G weather", acs: "PA.I.E.S1", weak: true, learn: "Low Class G: by day 1 mile, clear of clouds. At night 3-152.",
+      more: "This is for 1,200 feet or less above the ground. By day you need just 1 mile and to stay clear of clouds. At night it's 3 miles, 1,000 above, 500 below, 2,000 beside. Higher Class G is stricter by day too. Legal isn't the same as smart: 1 mile is very little to see with.", src: "14 CFR 91.155(a)",
+      oral: [
+        { id: "wxg-oral1", q: "You're at 800 feet above the ground in Class G. What weather do you need, day and night?", a: "Day: 1 statute mile and clear of clouds. Night: 3 statute miles, 500 below, 1,000 above and 2,000 horizontal." } ] },
+    { id: "svfr", name: "Special VFR", acs: "PA.I.E.K4", weak: true, learn: "Special VFR: a clearance, 1 mile, and clear of clouds.",
+      more: "It's a way in or out when the airport's weather is below normal VFR. It only works in airspace that touches the ground around an airport. You have to ask for it. It's handy when a thin layer blocks an otherwise good day, and a trap when the weather is getting worse.", src: "14 CFR 91.157(b), (c); AIM 4-4-6",
+      oral: [
+        { id: "svfr-oral1", q: "What is special VFR?", a: "A clearance to operate in a surface area when the weather is below basic VFR. I need 1 statute mile visibility and must stay clear of clouds." } ] },
+    { id: "svfrn", name: "Special VFR at night", acs: "PA.I.E.K4", learn: "Special VFR at night takes an instrument rating and IFR airplane.",
+      more: "By day, a private pilot can ask for special VFR. Between sunset and sunrise, the pilot must be qualified for instrument flight and the airplane must be equipped for it. Without an instrument rating, night special VFR isn't available to you. Some very busy airports don't allow it at all: the chart says NO SVFR.", src: "14 CFR 91.157(b)(4)",
+      oral: [
+        { id: "svfrn-oral1", q: "Can you get a special VFR clearance at night?", a: "Not without an instrument rating. From sunset to sunrise the pilot must meet instrument requirements and the airplane must be equipped for IFR." } ] },
+    { id: "modec", name: "Where you need a transponder", acs: "PA.I.E.S2", weak: true, learn: "Transponder: A, B, C, 30 miles from Class B, and above 10,000.",
+      more: "The rule means a transponder that reports altitude. You need it in Class A, B and C. Above Class B or C up to 10,000 feet. Within 30 miles of the main Class B airports, even down low. And at 10,000 feet or higher, except close to the ground. If it breaks, call ATC and ask. They can approve it.", src: "14 CFR 91.215(b)(1), (b)(2), (b)(4), (b)(5)(i)", pics: [["veil", "The 30-mile ring: thin solid magenta"]],
+      oral: [
+        { id: "modec-oral1", q: "Where do you need a transponder with altitude reporting?", a: "Class A, B and C. Above B and C up to 10,000 feet. Within 30 miles of the main Class B airports. And at or above 10,000 feet, except within 2,500 feet of the ground." } ] },
+    { id: "adsb", name: "ADS-B Out", acs: "PA.I.E.S2", learn: "ADS-B Out is needed about everywhere a transponder is.",
+      more: "ADS-B Out sends your position to controllers and other airplanes. You need it in Class A, B and C, above B and C up to 10,000 feet, inside the 30-mile ring around the main Class B airports, and in Class E at 10,000 feet or higher. Texas extra: over the Gulf, from 3,000 feet up, out to 12 miles. If you have it, keep it on.", src: "14 CFR 91.225(d), (f)",
+      oral: [
+        { id: "adsb-oral1", q: "Where is ADS-B Out required?", a: "Class A, B and C, above B and C to 10,000 feet, within 30 miles of the main Class B airports, Class E at or above 10,000 feet, and over the Gulf from 3,000 feet." } ] },
+    { id: "speed200", name: "Speed limits", acs: "PA.I.E.K1", learn: "Below 10,000 feet: 250 knots. Near a Class C or D airport: 200.",
+      more: "These are indicated airspeeds. Below 10,000 feet above sea level: 250 knots. Within 4 miles of the main Class C or D airport, at 2,500 feet or lower: 200 knots. Under Class B, or in a VFR corridor through it: 200 too. You won't reach these in a small airplane, but examiners ask.", src: "14 CFR 91.117(a), (b), (c)",
+      oral: [
+        { id: "speed200-oral1", q: "What are the speed limits in airspace?", a: "250 knots below 10,000 feet. 200 knots at or below 2,500 feet within 4 miles of a Class C or D primary airport, and 200 under Class B or in its VFR corridors." } ] },
+    { id: "lines", name: "Airspace lines on the chart", acs: "PA.I.E.K2", weak: true, learn: "Solid blue B. Solid magenta C. Dashed blue D. Dashed magenta E.",
+      more: "Solid lines are the two big ones: blue for B, magenta for C. Dashed lines are the two small ones: blue for D, magenta for Class E that starts at the ground. A memory trick: the solid ones are stricter, because they need more from you. Colors go blue, magenta, blue, magenta: B, C, D, E.", src: "FAA Chart Users' Guide pp. 16, 17, 26, 27", pics: [["b", "Class B: solid blue"], ["c", "Class C: solid magenta"], ["d", "Class D: dashed blue"], ["e", "Class E at the surface: dashed magenta"]],
+      oral: [
+        { id: "lines-oral1", q: "What line shows each class of airspace on a sectional?", a: "Class B is solid blue. Class C is solid magenta. Class D is dashed blue. Class E starting at the surface is dashed magenta." } ] },
+    { id: "fade", name: "The faded magenta band", acs: "PA.I.E.K2", learn: "Faded magenta: Class E starts 700 feet above the ground.",
+      more: "Inside the faded magenta band, Class E starts at 700 feet above the ground, with Class G below. You'll see it around most airports that have instrument approaches. Outside it, Class E usually starts at 1,200 feet. A faded blue band marks a 1,200-foot or higher floor next to Class G.", src: "FAA Chart Users' Guide p. 17", pics: [["m7", "Faded magenta: Class E from 700 feet"], ["b12", "Faded blue: from 1,200 feet or higher"]],
+      oral: [
+        { id: "fade-oral1", q: "What does the faded magenta area on a sectional mean?", a: "Class E airspace starts at 700 feet above the ground there. Below that is Class G." } ] },
+    { id: "chalt", name: "Airspace altitudes on the chart", acs: "PA.I.E.K2", learn: "Two stacked numbers: top and bottom, in hundreds of feet.",
+      more: "Add two zeros. 90 over 20 means the top is 9,000 feet and the bottom is 2,000 feet, both above sea level. SFC means it starts at the surface. One number in a dashed blue box is the top of Class D. A minus sign in that box means up to, but not including.", src: "FAA Chart Users' Guide p. 16", pics: [["balt", "Class B: 2,000 to 9,000 feet"], ["calt", "Class C: 1,500 to 7,000 feet"], ["dalt", "Class D: surface to 3,000 feet"]],
+      oral: [
+        { id: "chalt-oral1", q: "You see 90 over 20 in blue. What does it tell you?", a: "That part of the Class B goes from 2,000 feet to 9,000 feet, above sea level." } ] },
+    { id: "mef", name: "The big blue numbers", acs: "PA.I.E.K2", learn: "The big blue number: the highest thing in that box of the chart.",
+      more: "It's called the maximum elevation figure. The big digit is thousands and the small one is hundreds, above sea level. It covers ground, trees and towers in that box, and it's rounded up. Fly above it, with some extra, and you'll clear what the FAA knows about. New towers may not be on it yet.", src: "FAA Chart Users' Guide p. 12", pics: [["mef", "12,500 feet"]],
+      oral: [
+        { id: "mef-oral1", q: "What's the big blue number in each box of the sectional?", a: "The maximum elevation figure. It's the highest terrain or obstacle in that box, in thousands and hundreds of feet above sea level, rounded up." } ] },
+    { id: "towers", name: "Towers on the chart", acs: "PA.I.E.K2", learn: "Tower numbers: top one above sea level, one in parentheses above ground.",
+      more: "The top number is what your altimeter would read at the top of the tower. The number in parentheses is how tall it stands. A small symbol means shorter than 1,000 feet. The tall, spired one means 1,000 feet or more. UC means under construction or not verified yet. Watch for wires stretching outward.", src: "FAA Chart Users' Guide p. 11", pics: [["tower", "Under 1,000 feet tall"], ["tower2", "1,000 feet tall or more"]],
+      oral: [
+        { id: "towers-oral1", q: "A tower symbol has 1473 with 394 in parentheses. What does that mean?", a: "The top is 1,473 feet above sea level, and the tower is 394 feet tall." } ] },
+    { id: "aptsym", name: "Airport symbols", acs: "PA.I.E.K2", learn: "Blue airport: control tower. Magenta airport: no tower.",
+      more: "Color comes first: blue has a control tower, magenta doesn't. Little ticks around the circle mean fuel is available. A star on top means a beacon at night. An open circle with no runway lines means a soft surface, like grass. Look in the Chart Supplement for the details, like fuel types and hours.", src: "FAA Chart Users' Guide pp. 14, 15", pics: [["aptb", "Blue: has a tower"], ["aptm", "Magenta: no tower. Ticks: fuel"], ["aptg", "Open circle: not a hard surface"]],
+      oral: [
+        { id: "aptsym-oral1", q: "What do blue and magenta airports mean, and the ticks around them?", a: "Blue has a control tower. Magenta doesn't. Ticks around the symbol mean fuel is available." } ] },
+    { id: "turns", name: "Which way to turn", acs: "PA.I.E.S2", learn: "No tower? Make left turns, unless marked for right.",
+      more: "At an airport with no tower in Class G or E, all turns when approaching to land are to the left, unless light signals or markings show right. On the chart, RP and a runway number means right pattern for that runway. RP 18 means right traffic for runway 18. The asterisk means see the Chart Supplement.", src: "14 CFR 91.126(b)(1); FAA Chart Users' Guide p. 16",
+      oral: [
+        { id: "turns-oral1", q: "Which way do you turn in the pattern at an airport without a tower?", a: "Left, unless light signals or markings show right. RP on the chart means right pattern for the runway listed." } ] },
+    { id: "sfra", name: "Special flight rules areas", acs: "PA.I.E.K3", learn: "Some places have their own rules. Washington, DC is the big one.",
+      more: "A Special Flight Rules Area has extra rules in Part 93, and it's marked on the chart. Around Washington, DC, pilots need special awareness training and must follow security rules published by NOTAM. You probably won't go there soon, but examiners want you to know such places exist and how to find their rules.", src: "AIM 3-5-7; AIM 3-5-8",
+      oral: [
+        { id: "sfra-oral1", q: "What is a Special Flight Rules Area?", a: "Airspace with its own rules in 14 CFR part 93. Washington, DC has one that needs special training. They're marked on the charts." } ] }
   ],
 
   /* ============================================================
@@ -1556,7 +1667,242 @@ window.CONTENT = {
       q: "In PAVE, where do terrain and airspace go?",
       picks: [
         { say: "V, environment", how: "best", cash: 120, then: "Along with weather, airports and time of day." },
-        { say: "A, aircraft", how: "bad", cash: -100, then: "Terrain and airspace are environment, the V." } ] }
+        { say: "A, aircraft", how: "bad", cash: -100, then: "Terrain and airspace are environment, the V." } ] },
+    { id: "as-clsA1", fact: "clsA", src: "14 CFR 91.135(a); AIM 3-2-2", quiz: true,
+      q: "Beautiful clear day. Can you cruise VFR at 18,500 feet?",
+      picks: [
+        { say: "No", how: "best", cash: 120, then: "That's Class A. It's IFR only, even in clear skies." },
+        { say: "Yes, if it stays clear", how: "bad", cash: -100, then: "Class A starts at 18,000 feet. IFR only." } ] },
+    { id: "as-clsA2", fact: "clsA", src: "14 CFR 91.135(a); AIM 3-2-2", quiz: true,
+      q: "Which airspace is never drawn on your sectional?",
+      picks: [
+        { say: "Class A", how: "best", cash: 120, then: "You just have to know it starts at 18,000 feet." },
+        { say: "Class C", how: "bad", cash: -100, then: "Class C is drawn in magenta. Class A isn't shown." } ] },
+    { id: "as-clsB1", fact: "clsB", src: "14 CFR 91.131(a)(1); AIM 3-2-3", quiz: true,
+      q: "Houston Approach says, “radar contact.” Can you enter Class B?",
+      picks: [
+        { say: "No, wait for a clearance", how: "best", cash: 120, then: "You need to hear that you're cleared into Class B." },
+        { say: "Yes, they're talking to you", how: "bad", cash: -100, then: "That works for Class C. Class B needs a clearance." } ] },
+    { id: "as-clsB2", fact: "clsB", src: "14 CFR 91.131(a)(1); AIM 3-2-3", quiz: true,
+      q: "What must you hear before entering Class B?",
+      picks: [
+        { say: "Cleared into the Class B", how: "best", cash: 120, then: "Talking isn't enough. You need the clearance." },
+        { say: "Your callsign", how: "bad", cash: -100, then: "That's enough for C and D. B needs a clearance." } ] },
+    { id: "as-clsB3", fact: "clsB", src: "14 CFR 91.131(a)(1); AIM 3-2-3", quiz: true,
+      q: "You want no part of Class B today. What works?",
+      picks: [
+        { say: "Fly below its floor", how: "best", cash: 120, then: "Below, above or outside. No clearance needed there." },
+        { say: "Fly through quickly", how: "bad", cash: -100, then: "Any time inside needs a clearance." } ] },
+    { id: "as-clsBgear1", fact: "clsBgear", src: "14 CFR 91.131(b)(1), (c)(2), (d)", quiz: true,
+      q: "Which pilot certificate lets you fly in Class B without extra endorsements?",
+      picks: [
+        { say: "Private", how: "best", cash: 120, then: "Students, sport and recreational pilots have extra requirements." },
+        { say: "Student", how: "bad", cash: -100, then: "Students need special training and endorsements first." } ] },
+    { id: "as-clsBgear2", fact: "clsBgear", src: "14 CFR 91.131(b)(1), (c)(2), (d)", quiz: true,
+      q: "VFR into Class B. Do you need a VOR?",
+      picks: [
+        { say: "No", how: "best", cash: 120, then: "The VOR or RNAV rule there is for IFR." },
+        { say: "Yes", how: "bad", cash: -100, then: "That's only for IFR in Class B." } ] },
+    { id: "as-clsC1", fact: "clsC", src: "14 CFR 91.130(c)(1); AIM 3-2-4", quiz: true,
+      q: "Approach says: “Three Four Alpha, stand by.” That's you. Enter Class C?",
+      picks: [
+        { say: "Yes", how: "best", cash: 120, then: "They used your callsign. Communication is established." },
+        { say: "No, wait for a clearance", how: "bad", cash: -100, then: "Class C needs communication, not a clearance. Callsign used means yes." } ] },
+    { id: "as-clsC2", fact: "clsC", src: "14 CFR 91.130(c)(1); AIM 3-2-4", quiz: true,
+      q: "Approach says: “Aircraft calling, stand by.” Enter Class C?",
+      picks: [
+        { say: "No", how: "best", cash: 120, then: "They didn't use your callsign. Stay outside." },
+        { say: "Yes", how: "bad", cash: -100, then: "No callsign means communication isn't established yet." } ] },
+    { id: "as-clsC3", fact: "clsC", src: "14 CFR 91.130(c)(1); AIM 3-2-4", quiz: true,
+      q: "Who do you call before entering Class C?",
+      picks: [
+        { say: "Approach control", how: "best", cash: 120, then: "Its frequency is on the chart, in a magenta box." },
+        { say: "Ground control", how: "bad", cash: -100, then: "Ground handles taxiing. Call approach before you enter." } ] },
+    { id: "as-clsCsize1", fact: "clsCsize", src: "AIM 3-2-4", quiz: true,
+      q: "How high does Class C usually go?",
+      picks: [
+        { say: "4,000 feet above the airport", how: "best", cash: 120, then: "The chart gives it in feet above sea level." },
+        { say: "10,000 feet above sea level", how: "bad", cash: -100, then: "That's typical of Class B. Class C is about 4,000 above." } ] },
+    { id: "as-clsD1", fact: "clsD", src: "14 CFR 91.129(c)(1); AIM 3-2-5", quiz: true,
+      q: "Who do you call before entering Class D to land?",
+      picks: [
+        { say: "The tower", how: "best", cash: 120, then: "Call early enough that you're answered before the edge." },
+        { say: "Ground", how: "bad", cash: -100, then: "Ground is for taxiing. Call the tower before you enter." } ] },
+    { id: "as-clsD2", fact: "clsD", src: "14 CFR 91.129(c)(1); AIM 3-2-5", quiz: true,
+      q: "Does Class D by itself require a transponder?",
+      picks: [
+        { say: "No, just a two-way radio", how: "best", cash: 120, then: "Other nearby airspace might, like a 30-mile veil." },
+        { say: "Yes", how: "bad", cash: -100, then: "Class D needs a radio. A, B and C need the transponder." } ] },
+    { id: "as-clsD3", fact: "clsD", src: "14 CFR 91.129(c)(1); AIM 3-2-5", quiz: true,
+      q: "How high does Class D usually go?",
+      picks: [
+        { say: "2,500 feet above the airport", how: "best", cash: 120, then: "Check the chart. It shows the top above sea level." },
+        { say: "4,000 feet above the airport", how: "bad", cash: -100, then: "That's Class C. Class D is usually 2,500." } ] },
+    { id: "as-partD1", fact: "partD", src: "AIM 3-2-5", quiz: true,
+      q: "Tower's closed. How do you find out what airspace it is now?",
+      picks: [
+        { say: "Chart Supplement", how: "best", cash: 120, then: "It will say other times Class E, or Class G." },
+        { say: "It's still Class D", how: "bad", cash: -100, then: "No tower, no Class D. It becomes E or G." } ] },
+    { id: "as-clsE1", fact: "clsE", src: "AIM 3-2-6", quiz: true,
+      q: "You're cruising VFR through Class E. Who must you talk to?",
+      picks: [
+        { say: "Nobody", how: "best", cash: 120, then: "No radio call is required, but flight following is smart." },
+        { say: "Center", how: "bad", cash: -100, then: "Class E requires no communication for VFR." } ] },
+    { id: "as-clsE2", fact: "clsE", src: "AIM 3-2-6", quiz: true,
+      q: "Class E is which kind of airspace?",
+      picks: [
+        { say: "Controlled", how: "best", cash: 120, then: "A, B, C, D and E are controlled. G isn't." },
+        { say: "Uncontrolled", how: "bad", cash: -100, then: "Only Class G is uncontrolled." } ] },
+    { id: "as-clsG1", fact: "clsG", src: "AIM 3-3-1", quiz: true,
+      q: "Which airspace is uncontrolled?",
+      picks: [
+        { say: "Class G", how: "best", cash: 120, then: "It's whatever hasn't been made A through E." },
+        { say: "Class E", how: "bad", cash: -100, then: "Class E is controlled, even though you needn't call." } ] },
+    { id: "as-overlap1", fact: "overlap", src: "AIM 3-1-3", quiz: true,
+      q: "Class C and Class D overlap on your route. Whose rules?",
+      picks: [
+        { say: "Class C", how: "best", cash: 120, then: "The stricter airspace wins. Closer to A is stricter." },
+        { say: "Class D", how: "bad", cash: -100, then: "The stricter one wins, and that's Class C." } ] },
+    { id: "as-wxb1", fact: "wxb", src: "14 CFR 91.155(a)", quiz: true,
+      q: "In Class B, how far must you stay from clouds?",
+      picks: [
+        { say: "Just clear of them", how: "best", cash: 120, then: "Plus 3 miles visibility. ATC separates everyone there." },
+        { say: "500 below, 1,000 above", how: "bad", cash: -100, then: "That's Class C, D and most E. Class B: clear of clouds." } ] },
+    { id: "as-wx1521", fact: "wx152", src: "14 CFR 91.155(a)", quiz: true,
+      q: "Class E, 4,500 feet. How far below a cloud must you stay?",
+      picks: [
+        { say: "500 feet", how: "best", cash: 120, then: "1,000 above, 500 below, 2,000 beside." },
+        { say: "1,000 feet", how: "bad", cash: -100, then: "That's above. Below a cloud, it's 500 feet." } ] },
+    { id: "as-wx1522", fact: "wx152", src: "14 CFR 91.155(a)", quiz: true,
+      q: "Class D. How far to the side of a cloud?",
+      picks: [
+        { say: "2,000 feet", how: "best", cash: 120, then: "1,000 above, 500 below, 2,000 beside." },
+        { say: "500 feet", how: "bad", cash: -100, then: "That's below a cloud. Beside, it's 2,000 feet." } ] },
+    { id: "as-wx1523", fact: "wx152", src: "14 CFR 91.155(a)", quiz: true,
+      q: "Class E below 10,000 feet. How much visibility for VFR?",
+      picks: [
+        { say: "3 miles", how: "best", cash: 120, then: "3 miles, and 1,000, 500, 2,000 from clouds." },
+        { say: "1 mile", how: "bad", cash: -100, then: "That's daytime Class G. Class E needs 3." } ] },
+    { id: "as-wxhi1", fact: "wxhi", src: "14 CFR 91.155(a)", quiz: true,
+      q: "VFR at 11,500 feet in Class E. How much visibility?",
+      picks: [
+        { say: "5 miles", how: "best", cash: 120, then: "And 1,000 above, 1,000 below, 1 mile beside." },
+        { say: "3 miles", how: "bad", cash: -100, then: "That's below 10,000 feet. Up here it's 5." } ] },
+    { id: "as-wxg1", fact: "wxg", src: "14 CFR 91.155(a)", quiz: true,
+      q: "Daytime, Class G, 800 feet above the ground. Minimum visibility?",
+      picks: [
+        { say: "1 mile", how: "best", cash: 120, then: "And clear of clouds. Legal, but hardly comfortable." },
+        { say: "3 miles", how: "bad", cash: -100, then: "That's at night. By day down low, it's 1." } ] },
+    { id: "as-wxg2", fact: "wxg", src: "14 CFR 91.155(a)", quiz: true,
+      q: "Night, Class G, 800 feet above the ground. Minimum visibility?",
+      picks: [
+        { say: "3 miles", how: "best", cash: 120, then: "And 1,000 above, 500 below, 2,000 beside." },
+        { say: "1 mile", how: "bad", cash: -100, then: "That's the daytime number. At night it's 3." } ] },
+    { id: "as-svfr1", fact: "svfr", src: "14 CFR 91.157(b), (c); AIM 4-4-6", quiz: true,
+      q: "Class D airport, 2 miles visibility, clear of clouds. How might you leave VFR?",
+      picks: [
+        { say: "Ask for special VFR", how: "best", cash: 120, then: "With a clearance you need 1 mile, clear of clouds." },
+        { say: "Just go, it's 2 miles", how: "bad", cash: -100, then: "Class D needs 3 miles, unless you're cleared special VFR." } ] },
+    { id: "as-svfr2", fact: "svfr", src: "14 CFR 91.157(b), (c); AIM 4-4-6", quiz: true,
+      q: "Special VFR needs how much visibility?",
+      picks: [
+        { say: "1 mile", how: "best", cash: 120, then: "Plus a clearance, and stay clear of clouds." },
+        { say: "3 miles", how: "bad", cash: -100, then: "That's normal VFR. Special VFR needs 1 mile." } ] },
+    { id: "as-svfrn1", fact: "svfrn", src: "14 CFR 91.157(b)(4)", quiz: true,
+      q: "It's after sunset. You have no instrument rating. Special VFR?",
+      picks: [
+        { say: "Not allowed", how: "best", cash: 120, then: "Night special VFR needs a rating and an IFR-equipped airplane." },
+        { say: "Fine with a clearance", how: "bad", cash: -100, then: "A clearance isn't enough at night. You need the rating." } ] },
+    { id: "as-modec1", fact: "modec", src: "14 CFR 91.215(b)(1), (b)(2), (b)(4), (b)(5)(i)", quiz: true,
+      q: "Small airport, 20 miles from Houston's main airport. Transponder required?",
+      picks: [
+        { say: "Yes", how: "best", cash: 120, then: "Within 30 miles of the main Class B airports." },
+        { say: "No, it's a small airport", how: "bad", cash: -100, then: "The 30-mile ring covers it, right down to the ground." } ] },
+    { id: "as-modec2", fact: "modec", src: "14 CFR 91.215(b)(1), (b)(2), (b)(4), (b)(5)(i)", quiz: true,
+      q: "You cross above Class C, at 6,000 feet. Transponder required?",
+      picks: [
+        { say: "Yes", how: "best", cash: 120, then: "Above Class C, up to 10,000 feet, it's required." },
+        { say: "No, you're above it", how: "bad", cash: -100, then: "It's required above B and C too, up to 10,000." } ] },
+    { id: "as-adsb1", fact: "adsb", src: "14 CFR 91.225(d), (f)", quiz: true,
+      q: "Your airplane has ADS-B Out. Flying far from any big airport. On or off?",
+      picks: [
+        { say: "On", how: "best", cash: 120, then: "If you have it, it transmits at all times." },
+        { say: "Off, it isn't required here", how: "bad", cash: -100, then: "If it's installed, the rule says keep it transmitting." } ] },
+    { id: "as-adsb2", fact: "adsb", src: "14 CFR 91.225(d), (f)", quiz: true,
+      q: "You fly 5 miles offshore over the Gulf at 4,500 feet. ADS-B Out?",
+      picks: [
+        { say: "Required", how: "best", cash: 120, then: "Over the Gulf it's required from 3,000 feet up." },
+        { say: "Not required", how: "bad", cash: -100, then: "The Gulf has its own rule: 3,000 feet and up." } ] },
+    { id: "as-speed2001", fact: "speed200", src: "14 CFR 91.117(a), (b), (c)", quiz: true,
+      q: "Speed limit in the airspace underneath Class B?",
+      picks: [
+        { say: "200 knots", how: "best", cash: 120, then: "And 250 knots below 10,000 feet in general." },
+        { say: "250 knots", how: "bad", cash: -100, then: "That's the general limit. Under Class B it's 200." } ] },
+    { id: "as-lines1", fact: "lines", src: "FAA Chart Users' Guide pp. 16, 17, 26, 27", quiz: true, pic: "b",
+      q: "Which airspace is this?",
+      picks: [
+        { say: "Class B", how: "best", cash: 120, then: "Solid blue. You need a clearance." },
+        { say: "Class D", how: "bad", cash: -100, then: "Class D is a dashed blue line. This one's solid." } ] },
+    { id: "as-lines2", fact: "lines", src: "FAA Chart Users' Guide pp. 16, 17, 26, 27", quiz: true, pic: "c",
+      q: "Which airspace is this?",
+      picks: [
+        { say: "Class C", how: "best", cash: 120, then: "Solid magenta. Talk to approach first." },
+        { say: "Class E", how: "bad", cash: -100, then: "Class E at the surface is dashed. This one's solid." } ] },
+    { id: "as-lines3", fact: "lines", src: "FAA Chart Users' Guide pp. 16, 17, 26, 27", quiz: true, pic: "d",
+      q: "Which airspace is this?",
+      picks: [
+        { say: "Class D", how: "best", cash: 120, then: "Dashed blue. Talk to the tower first." },
+        { say: "Class B", how: "bad", cash: -100, then: "Class B is a solid blue line. This one's dashed." } ] },
+    { id: "as-lines4", fact: "lines", src: "FAA Chart Users' Guide pp. 16, 17, 26, 27", quiz: true, pic: "e",
+      q: "Which airspace is this?",
+      picks: [
+        { say: "Class E, from the surface", how: "best", cash: 120, then: "Dashed magenta. No radio call needed when VFR." },
+        { say: "Class C", how: "bad", cash: -100, then: "Class C is solid magenta. This one's dashed." } ] },
+    { id: "as-fade1", fact: "fade", src: "FAA Chart Users' Guide p. 17", quiz: true, pic: "m7",
+      q: "Inside this faded magenta band, where does Class E start?",
+      picks: [
+        { say: "700 feet above the ground", how: "best", cash: 120, then: "Below that, it's Class G." },
+        { say: "At the surface", how: "bad", cash: -100, then: "That's a dashed magenta line. Faded means 700 feet." } ] },
+    { id: "as-chalt1", fact: "chalt", src: "FAA Chart Users' Guide p. 16", quiz: true, pic: "balt",
+      q: "You see this inside Class B. Which altitude keeps you underneath it?",
+      picks: [
+        { say: "1,500 feet", how: "best", cash: 120, then: "The floor is 2,000 feet above sea level." },
+        { say: "2,500 feet", how: "bad", cash: -100, then: "The bottom number is the floor: 2,000. You'd be inside." } ] },
+    { id: "as-chalt2", fact: "chalt", src: "FAA Chart Users' Guide p. 16", quiz: true, pic: "dalt",
+      q: "This is the top of a Class D. How high is it?",
+      picks: [
+        { say: "3,000 feet above sea level", how: "best", cash: 120, then: "Add two zeros. Charts use sea level altitudes." },
+        { say: "3,000 feet above the ground", how: "bad", cash: -100, then: "The number is above sea level, not the ground." } ] },
+    { id: "as-mef1", fact: "mef", src: "FAA Chart Users' Guide p. 12", quiz: true, pic: "mef",
+      q: "What does this big number mean?",
+      picks: [
+        { say: "Highest thing here: 12,500 feet", how: "best", cash: 120, then: "Terrain and obstacles, above sea level, rounded up." },
+        { say: "Fly exactly 12,500 feet", how: "bad", cash: -100, then: "It's the highest obstacle or terrain. Stay well above it." } ] },
+    { id: "as-towers1", fact: "towers", src: "FAA Chart Users' Guide p. 11", quiz: true, pic: "tower",
+      q: "How tall is this tower, from the ground?",
+      picks: [
+        { say: "394 feet", how: "best", cash: 120, then: "Parentheses are above ground. 1,473 is above sea level." },
+        { say: "1,473 feet", how: "bad", cash: -100, then: "That's its top above sea level. Parentheses give the height." } ] },
+    { id: "as-aptsym1", fact: "aptsym", src: "FAA Chart Users' Guide pp. 14, 15", quiz: true, pic: "aptb",
+      q: "What does this airport have?",
+      picks: [
+        { say: "A control tower", how: "best", cash: 120, then: "Blue has a tower. Magenta doesn't." },
+        { say: "No tower", how: "bad", cash: -100, then: "Blue means tower. Magenta means no tower." } ] },
+    { id: "as-aptsym2", fact: "aptsym", src: "FAA Chart Users' Guide pp. 14, 15", quiz: true, pic: "aptm",
+      q: "What do the little ticks around this airport mean?",
+      picks: [
+        { say: "Fuel is available", how: "best", cash: 120, then: "Check the Chart Supplement for types and hours." },
+        { say: "It has four runways", how: "bad", cash: -100, then: "Ticks mean fuel. The lines inside show the runways." } ] },
+    { id: "as-turns1", fact: "turns", src: "14 CFR 91.126(b)(1); FAA Chart Users' Guide p. 16", quiz: true,
+      q: "The chart says RP 18. You're landing on runway 18. Pattern turns?",
+      picks: [
+        { say: "Right", how: "best", cash: 120, then: "RP means right pattern for that runway." },
+        { say: "Left", how: "bad", cash: -100, then: "Left is normal, but RP 18 means right for 18." } ] },
+    { id: "as-sfra1", fact: "sfra", src: "AIM 3-5-7; AIM 3-5-8", quiz: true,
+      q: "You plan a trip near Washington, DC. What's different there?",
+      picks: [
+        { say: "Special rules and training", how: "best", cash: 120, then: "It's a Special Flight Rules Area." },
+        { say: "Nothing, just call the tower", how: "bad", cash: -100, then: "It has its own rules, and required training." } ] }
   ],
 
   /* ============================================================
@@ -1590,7 +1936,12 @@ window.CONTENT = {
     { id: "r-tfr", fact: "tfr", label: "TFR on your route", src: "14 CFR 91.137(a), (b); AIM 3-5-3", bad: ["Chemical spill, active now"], trap: [["Ended yesterday", "That restriction is over. It doesn't affect you."]], good: ["None"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight"], hide: ["ifr"], why: "Only relief aircraft directed by the official in charge may enter.", oops: "The FAA calls about that TFR", fix: { say: "Plan around it", cost: 20 } },
     { id: "r-plan", fact: "fplan", label: "VFR flight plan", src: "AIM 5-1-5", bad: ["Not filed"], good: ["Filed"], on: [], hide: ["ifr"], why: "", legal: "It's strongly recommended, but not normally required.", fix: { say: "File one", cost: 0 } },
     { id: "r-notam", fact: "notam", label: "NOTAMs where you land", src: "AIM 5-1-3", bad: ["Only runway closed all day"], trap: [["One of two taxiways closed", "You can still land and taxi. Good to know first."]], good: ["None"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight", "ifr"], why: "You can't land there today. Pick another airport.", oops: "Nowhere to land, so back home", fix: { say: "Choose another airport", cost: 20 } },
-    { id: "r-ff", fact: "follow", label: "Flight following", src: "AIM 4-1-15", bad: ["Controller is too busy"], good: ["Available"], on: [], hide: ["ifr"], why: "", legal: "It's optional and depends on workload. You still look for traffic.", fix: { say: "Wait and ask again", cost: 0 } }
+    { id: "r-ff", fact: "follow", label: "Flight following", src: "AIM 4-1-15", bad: ["Controller is too busy"], good: ["Available"], on: [], hide: ["ifr"], why: "", legal: "It's optional and depends on workload. You still look for traffic.", fix: { say: "Wait and ask again", cost: 0 } },
+    { id: "a-b", fact: "clsB", label: "Class B on your route", src: "14 CFR 91.131(a)(1); AIM 3-2-3", bad: ["Flight following, no clearance"], trap: [["Route stays below its floor", "Below the floor you aren't in Class B."]], good: ["Cleared into Class B"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight"], hide: ["ifr"], why: "Class B needs a clearance. Flight following isn't one.", oops: "ATC gives you a number to call", fix: { say: "Go around it", cost: 20 }, air: true },
+    { id: "a-c", fact: "clsC", label: "Approach answers, Class C ahead", src: "14 CFR 91.130(c)(1); AIM 3-2-4", bad: ["“Aircraft calling, stand by”"], trap: [["Your callsign, “stand by”", "They used the callsign. That's enough for Class C."]], good: ["Callsign, “radar contact”"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight"], hide: ["ifr"], why: "No callsign means you aren't in contact. Stay out of Class C.", oops: "ATC gives you a number to call", fix: { say: "Wait outside", cost: 0 }, air: true },
+    { id: "a-cl", fact: "wx152", label: "Class E, clouds above your altitude", src: "14 CFR 91.155(a)", bad: ["Bases 300 feet above you", "Bases 200 feet above you"], trap: [["Bases 500 feet above you", "Exactly 500 feet below the clouds is the minimum."]], good: ["Bases 3,000 feet above you"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight"], hide: ["ifr"], why: "In Class E, stay at least 500 feet below clouds.", oops: "A jet drops out of that cloud", fix: { say: "Plan a lower altitude", cost: 0 }, air: true },
+    { id: "a-x", fact: "modec", label: "Broken transponder, 20 miles from Houston", src: "14 CFR 91.215(b)(2), (d)(2)", bad: ["ATC hasn't been asked"], trap: [["ATC approved the flight", "ATC can approve a flight with a broken transponder."]], good: ["Fixed this morning"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight"], hide: ["ifr"], why: "Within 30 miles of Houston you need it, or ATC's approval.", oops: "ATC asks where your signal is", fix: { say: "Call ATC and ask", cost: 0 }, air: true },
+    { id: "a-sv", fact: "svfrn", label: "Special VFR out, no instrument rating", src: "14 CFR 91.157(b)(4)", needs: "night", bad: ["ATC might clear it"], good: ["Not needed, clear skies"], on: ["night", "rnsolo", "rnight"], hide: ["ifr"], why: "Special VFR at night needs an instrument rating and IFR airplane.", legal: "By day no rating is needed. Get the clearance first.", oops: "Lost sight of the ground", fix: { say: "Wait for clear skies", cost: 30 }, air: true }
   ],
 
   /* ============================================================

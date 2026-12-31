@@ -120,6 +120,10 @@ body.home #app { padding-top: calc(16px + env(safe-area-inset-top)); }
 .quick .cash { color: #fff; }
 .fb.meh { background: #E6ECF1; }
 
+/* ---------- chart symbols ---------- */
+.pic { background: #fff; border: 3px solid var(--line); border-radius: 12px; margin-top: 12px; padding: 8px; display: flex; justify-content: center; } .pic svg { width: 200px; max-width: 100%; height: 110px; display: block; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; } .legend figure { flex: 1 1 130px; margin: 0; background: #fff; border: 2px solid var(--line); border-radius: 10px; padding: 8px; } .legend svg { width: 100%; height: 80px; display: block; } .legend figcaption { font-size: 14px; font-weight: 700; text-align: center; margin-top: 5px; line-height: 1.2; }
+
 /* ---------- learn more: the round i ---------- */
 .info { flex: 1 1 0; min-width: 0; min-height: 48px; display: flex; align-items: center; gap: 9px; padding: 0 2px; border: 0; background: none; text-align: left; }
 .info b, .dot { flex: 0 0 30px; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #0050D8; color: #fff; font: 900 20px/1 Georgia, serif; font-style: normal; }
@@ -197,6 +201,7 @@ body.more #app > * + * { margin-top: 12px; }
   #bar { padding-top: calc(7px + env(safe-area-inset-top)); padding-bottom: 7px; }
 }
 @media (max-height: 600px) {
+  .pic svg { height: 84px; } .pic { margin-top: 8px; padding: 5px; }
   .today { font-size: 16px; margin-top: 2px; } .job .tip { display: none; } .tip + .today::after { content: " \00b7  tap to fix"; font-size: 14px; font-weight: 600; } .exhibit i { font-size: 13.5px; }
   .ladder { margin-top: 8px; } .ladder li { padding: 4px 8px; font-size: 17px; } .ladder b { height: 25px; flex-basis: 25px; font-size: 14px; } .when { font-size: 14px; padding: 2px 7px; margin-bottom: 3px; }
   .big { min-height: 60px; font-size: 23px; } .fly { min-height: 104px; font-size: 52px; } .pick { font-size: 18px; min-height: 64px; }

@@ -30,6 +30,7 @@ Open the app with signal and wait a few seconds on the first screen. It updates 
 | --- | --- |
 | `questions.js` | Every fact, airplane part, event, price, answer and source |
 | `sources.js` | The official FAA wording shown by the round i button (made by a script, do not edit) |
+| `pics.js` | Chart symbols, drawn to match the FAA Chart Users' Guide |
 | `app.js` | The game |
 | `style.css` | The look |
 | `sw.js` | Offline support |

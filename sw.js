@@ -3,7 +3,7 @@
    used right away if you have not started tapping, or the next time the app is opened. It is all or nothing, so a weak
    signal can never leave a half-updated game. */
 const CACHE = "checkride-flight";
-const FILES = ["./", "index.html", "style.css", "questions.js", "sources.js", "app.js",
+const FILES = ["./", "index.html", "style.css", "questions.js", "sources.js", "pics.js", "app.js",
   "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable.png"];
 
 /* returns true when a game file actually changed */
