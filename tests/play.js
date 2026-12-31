@@ -1,162 +1,93 @@
 /* Plays the game in a phone-sized browser. Run: node tests/play.js [screenshot folder] */
 const { chromium } = require("playwright"), http = require("http"), fs = require("fs"), path = require("path");
-const root = path.join(__dirname, ".."), shots = process.argv[2];
+const root = path.join(__dirname, ".."), shots = process.argv[2], KEY = "checkride-flight-v1";
 const mime = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".png": "image/png", ".webmanifest": "application/manifest+json" };
-const srv = http.createServer((q, r) => {
-  let f = path.join(root, decodeURIComponent(q.url.split("?")[0])); if (f.endsWith("/")) f += "index.html";
-  fs.readFile(f, (e, d) => { r.writeHead(e ? 404 : 200, { "Content-Type": mime[path.extname(f)] || "text/plain" }); r.end(d); });
-});
+const srv = http.createServer((q, r) => { let f = path.join(root, decodeURIComponent(q.url.split("?")[0])); if (f.endsWith("/")) f += "index.html"; fs.readFile(f, (e, d) => { r.writeHead(e ? 404 : 200, { "Content-Type": mime[path.extname(f)] || "text/plain" }); r.end(d); }); });
 let fails = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); if (!c) fails++; };
-const st = p => p.evaluate(() => { const s = window.__test.state(), F = s.flight; return { screen: s.screen, phase: F && F.phase, i: F && F.i, queue: F && F.queue, ui: F && F.ui, snags: F && F.snags, item: F && window.__test.current(), kase: F && F.case, flights: s.flights }; });
-async function solve(p, right) {
-  const s = await st(p), it = s.item;
-  if (it.type === "case") {
-    for (const f of s.kase.files) if (!(s.ui.open || []).includes(f.id)) await p.click(`[data-f=${f.id}]`);
-    const bad = s.kase.files.find(f => f.how === "bad");
-    if (bad ? right : !right) { await p.click("#no"); await p.click(`[data-f=${bad ? bad.id : s.kase.files[0].id}]`); } else await p.click("#yes");
-    return;
-  }
-  if (it.type === "gonogo") await p.click(`[data-c=${right === (it.answer === "go") ? "go" : "nogo"}]`);
-  if (it.type === "pic") { const t = right ? it.target : await p.$$eval("[data-spot]", (e, t) => e.map(x => x.dataset.spot).find(x => x !== t), it.target); await p.click(`[data-spot=${t}]`); }
-  if (it.type === "dial") { await p.focus("#knob"); const n = it.values.indexOf(it.answer), to = right ? n : (n ? 0 : 1); await p.keyboard.press("ArrowRight"); for (let k = 1; k < to; k++) await p.keyboard.press("ArrowRight"); if (to === 0) await p.keyboard.press("ArrowLeft"); await p.click("#set"); if (!right) await p.click("#set"); }
-  if (it.type === "sort") for (;;) { const u = (await st(p)).ui; const c = it.cards[u.order[u.n]]; await p.click(`[data-b="${right ? c[1] : (c[1] + 1) % it.bins.length}"]`); if ((await st(p)).phase === "feedback") break; }
-  if (it.type === "build") { const n = it.slots.length, o = [...Array(n).keys()]; if (!right) o.reverse(); for (const k of o) await p.click(`[data-t="${k}"]`); await p.click("#check"); }
-  if (it.type === "oral") { await p.click("#show"); await p.waitForTimeout(370); await p.click(`[data-r=${right ? "ok" : "miss"}]`); return; }
-}
-const nxt = async p => { await p.waitForTimeout(370); if (await p.locator("#next").count()) await p.click("#next", { timeout: 2000 }).catch(() => {}); };
-/* anything clipped, off screen, or too small to tap? */
-const layout = p => p.evaluate(() => {
-  const bad = [], W = innerWidth, H = innerHeight;
-  document.querySelectorAll("#app button, #app .q, #app .card, #app svg.pic, #app .slot, #app .cell, #app .stamp").forEach(e => {
-    const r = e.getBoundingClientRect(); if (!r.width) return;
-    if (r.left < -1 || r.right > W + 1 || r.bottom > H + 1 || r.top < -1) bad.push((e.id || e.className) + " off screen " + Math.round(r.top) + "-" + Math.round(r.bottom));
-    if (e.tagName === "BUTTON" && r.height < 40 && !e.classList.contains("slot")) bad.push((e.id || e.className) + " only " + Math.round(r.height) + "px tall");
-    if (e.scrollWidth > e.clientWidth + 2 && e.tagName === "BUTTON") bad.push(e.textContent + " text overflows");
-  });
-  const m = document.querySelector("#app .mid"), q = document.querySelector("#app .card");
-  if (m && m.scrollHeight > m.clientHeight + 2) bad.push("middle area scrolls by " + (m.scrollHeight - m.clientHeight));
-  if (q && q.scrollHeight > q.clientHeight + 2) bad.push("card text clipped");
-  const sm = [...document.querySelectorAll("#app .file, #app .cell")].filter(e => e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1).map(e => e.textContent + " is clipped"); bad.push(...sm);
-  return bad;
-});
-(async () => {
-  await new Promise(r => srv.listen(0, r)); const url = `http://localhost:${srv.address().port}/`;
-  const b = await chromium.launch(), errs = [];
-  const open = async (w, h) => { const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 }); const p = await c.newPage(); p.on("pageerror", e => errs.push(e.message)); p.on("console", m => m.type() === "error" && errs.push(m.text())); await p.goto(url); return p; };
-  const shot = async (p, n) => { if (shots) { await p.waitForTimeout(1150); await p.screenshot({ path: path.join(shots, n + ".png") }); } };
 
-  async function firstRound() {
-    const p = await open(360, 740); let n = 0; await shot(p, "00-home");
-    await p.click("#fly"); let missed = false, types = new Set();
-    for (let guard = 0; guard < 60; guard++) {
-      const s = await st(p); if (s.screen !== "flight") break;
-      types.add(s.item.type);
-      await shot(p, String(++n).padStart(2, "0") + "-" + s.phase + "-" + s.item.type);
-      // killed at any moment: a full reload must return the same thing
-      const strip = () => p.evaluate(() => { const e = document.querySelector("#app").cloneNode(true); e.querySelectorAll(".just").forEach(x => x.classList.remove("just")); return e.innerHTML; });
-      const before = await strip(); await p.reload(); if (before !== await strip()) ok(false, "reload changed the screen at " + n);
-      if (s.phase === "feedback") await nxt(p);
-      else { const right = !(s.item.id === "arrow-reg" && !missed) && n > 1; if (s.item.id === "arrow-reg" && !right) missed = true;
-        await solve(p, right);
-        const t = await st(p);
-        if (s.item.id === "arrow-reg" && !right) ok(t.snags.includes("arrow") && t.queue.slice(t.i + 1, t.i + 4).some(q => q.startsWith("arrow")), "missed fact returns within 3 screens");
-        if (n === 1) ok(!t.snags.length && /Now you know/.test(await p.innerText(".head")), "a wrong first guess on something new is not a miss"); }
-    }
-    const s = await st(p); ok(s.screen === "landed" && types.has("case") && types.has("oral"), "round ends after a case and an examiner question"); await shot(p, "90-landed"); await p.click("#fly"); ok((await st(p)).screen === "flight", "one tap starts the next case"); await p.context().close();
-  }
-
-  async function partial() {   // lock or kill the phone halfway through one challenge
-    const p = await open(360, 740); await p.click("#fly");
-    const jump = async id => { await p.evaluate(id => { const F = window.__test.state().flight; F.queue[F.i] = id; F.phase = "ask"; F.ui = null; F.fresh = false; F.gen = window.__test.items[id].nums ? { answer: "nogo", n: 30 } : null; localStorage.setItem("checkride-flight-v1", JSON.stringify(window.__test.state())); }, id); await reopen(); };
-    const reopen = async () => { const c = p.context(); await p.goto("about:blank"); await p.goto(url); };
-    await jump("arrow-whole"); await p.click('[data-t="0"]'); await p.click('[data-t="1"]'); await reopen(); await shot(p, "92-long"); ok(await p.locator(".slot.full").count() === 2, "half-built acronym survives closing the app");
-    await p.click(".slot.full >> nth=0"); ok(await p.locator(".slot.full").count() === 1, "tap a placed tile to take it back");
-    await jump("altim-dial"); await p.focus("#knob"); for (let i = 0; i < 3; i++) await p.keyboard.press("ArrowRight"); await reopen(); ok(await p.innerText("#read") === "24", "dial position survives closing the app");
-    await jump("aviate-sort"); await p.click('[data-b="0"]'); await p.click('[data-b="0"]'); const c1 = await p.innerText("#card"); await reopen(); ok(await p.innerText("#card") === c1, "half-sorted cards survive closing the app");
-    await jump("inop-oral1"); await p.click("#show"); await reopen(); await shot(p, "98-oral"); ok(await p.locator(".answer").count() === 1, "revealed model answer survives closing the app");
-    await jump("certloc-pic"); await p.click("[data-spot=tail]"); await shot(p, "93-missed-side");
-    await jump("equip-pic1"); await shot(p, "94-panel4"); await p.click("[data-spot=com]"); await shot(p, "95-missed-panel");
-    await jump("certloc-pic"); await shot(p, "96-side"); await jump("xpdr-pic"); await shot(p, "97-panel");
-    await jump("altim-dial"); await p.focus("#knob"); await p.keyboard.press("ArrowRight"); await p.click("#set"); ok(/Higher/.test(await p.innerText(".hint")), "wrong dial gives a hint and a second try"); await reopen(); await shot(p, "89-hint"); ok(/Higher/.test(await p.innerText(".hint")), "hint survives closing the app");
-    // real drags
-    const drag = async (sel, dx, dy) => { const r = await p.locator(sel).boundingBox(); const x = r.x + r.width / 2, y = r.y + r.height / 2; await p.mouse.move(x, y); await p.mouse.down(); for (let i = 1; i <= 8; i++) await p.mouse.move(x + dx * i / 8, y + dy * i / 8); await p.mouse.up(); };
-    await jump("xpdr-no"); await drag("#card", -30, 0); ok((await st(p)).phase === "ask", "tiny accidental swipe does nothing"); await drag("#card", -130, 5); ok((await p.innerText(".head")) === "Right", "swipe left is no-go");
-    await jump("aviate-sort"); await drag("#card", 5, 140); ok((await st(p)).ui.n === 1, "fling down picks the middle bin");
-    await jump("annual-dial"); const k = await p.locator("#knob").boundingBox(), cx = k.x + k.width / 2, cy = k.y + k.height / 2, R = 70; await p.mouse.move(cx + R * Math.cos(2.4), cy + R * Math.sin(2.4)); await p.mouse.down(); for (let a = 2.4; a <= 4.6; a += .05) await p.mouse.move(cx + R * Math.cos(a), cy + R * Math.sin(a)); await p.mouse.up(); const v = await p.innerText("#read"); ok(["12"].includes(v), "dragging the knob turns the dial (read " + v + ")");
-    // back button, flags, backup
-    await jump("xpdr-go"); await p.click("[data-c=nogo]"); await p.click("#flag"); await reopen(); ok(await p.innerText("#flag") === "Flagged", "flag is saved");
-    await p.evaluate(() => { history.pushState({}, ""); }); await p.goBack(); ok((await st(p)).screen === "home", "back button goes home"); await p.click("#fly"); ok(await p.innerText("#flag") === "Flagged", "FLY resumes the same challenge");
-    await p.evaluate(() => { history.pushState({}, ""); }); await p.goBack(); await p.click("#more"); ok(await p.locator(".fitem").count() === 1, "flag shows in the list"); await shot(p, "91-flags");
-    const [dl] = await Promise.all([p.waitForEvent("download"), p.click("#out")]); const f = await dl.path(); const before = await p.evaluate(() => JSON.stringify(window.__test.state().facts));
-    await p.evaluate(() => localStorage.clear()); await p.reload(); await p.click("#more"); await p.setInputFiles("#file", { name: "x.json", mimeType: "application/json", buffer: Buffer.from("{}") }); await p.waitForFunction(() => /Nothing changed/.test(document.querySelector("#note").textContent)); ok(true, "bad backup file is refused");
-    await p.setInputFiles("#file", { name: "b.json", mimeType: "application/json", buffer: fs.readFileSync(f) }); await p.waitForFunction(() => /again/.test(document.querySelector("#in").textContent)); await p.click("#in"); ok(await p.evaluate(() => JSON.stringify(window.__test.state().facts)) === before, "backup restores progress"); await p.context().close();
-  }
-
-  async function offline() {
-    const p = await open(360, 740); await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForFunction(async () => (await (await caches.open("checkride-flight")).keys()).length >= 9);
-    await p.context().setOffline(true); await p.goto("about:blank"); await p.goto(url); await p.click("#fly"); ok((await st(p)).phase === "ask", "opens and plays with no signal"); await p.context().close();
-  }
-
-  async function sizes(w, h) {   // every question at this size, before and after answering
-    const p = await open(w, h); await p.emulateMedia({ reducedMotion: "reduce" }); const ids = await p.evaluate(() => Object.keys(window.__test.items)); const probs = [];
-    for (const id of ids) {
-      for (const phase of ["fresh", "ask", "answered"]) {
-        await p.evaluate(([id, phase]) => { const T = window.__test, s = T.state(), it = T.items[id]; s.screen = "flight"; s.flight = { kind: "round", queue: [id, "case", "inop-oral1"], i: 0, run: 0, before: {}, snags: [], missed: [], stepped: [], fresh: phase === "fresh", gen: it.nums ? { n: 34, answer: "nogo" } : null, phase: phase === "answered" ? (it.type === "oral" ? "ask" : "feedback") : "ask", ui: phase === "answered" && it.type === "oral" ? { shown: true } : null, result: { ok: false } }; T.render(); }, [id, phase]);
-        for (const x of await layout(p)) probs.push(`${id}/${phase}: ${x}`);
-      }
-    }
-    // the biggest cases, unopened, opened, blaming and answered, plus the end screen
-    for (let k = 0; k < 60; k++) {
-      for (const phase of ["shut", "open", "blame", "feedback"]) {
-        await p.evaluate(([k, phase]) => { const T = window.__test, s = T.state(), F = s.flight;
-          if (phase === "shut") { s.solved = 12; T.state().facts = Object.fromEntries(Object.keys(T.facts).map(f => [f, { lv: k % 5, step: 1, due: 0, seen: true, back: false, days: k % 3 ? [] : [1, 2] }])); s.tease = T.tease(); F.queue = ["case", "inop-oral1"]; F.i = 0; F.fresh = false; F.case = T.buildCase(); F.phase = "ask"; }
-          F.ui = { open: phase === "shut" ? [] : F.case.files.map(f => f.id), blame: phase === "blame" };
-          if (phase === "feedback") { F.phase = "feedback"; F.result = { ok: k % 2 === 0, picked: F.case.files[0].id }; } T.render(); }, [k, phase]);
-        for (const x of await layout(p)) probs.push(`case/${phase}: ${x}`); if (k === 3 && w === 360) await shot(p, "85-case-" + phase);
-      }
-    }
-    await p.evaluate(() => { const s = window.__test.state(); s.flight.solved = false; s.screen = "landed"; window.__test.render(); }); for (const x of await layout(p)) probs.push("end: " + x); await shot(p, "80-end-" + w);
-    await p.evaluate(() => { const s = window.__test.state(); s.screen = "home"; window.__test.render(); }); for (const x of await layout(p)) probs.push("home: " + x);
-    if (probs.length) console.log(probs.slice(0, 25).join("\n")); ok(!probs.length, `all ${ids.length} questions and 60 cases fit at ${w}x${h} (${probs.length} problems)`); await p.context().close();
-  }
-
-  async function oldSave() {   // progress from the first version carries over
-    const p = await open(360, 740);
-    await p.evaluate(() => { localStorage.setItem("checkride-flight-v1", JSON.stringify({ v: 1, screen: "flight", flights: 3, facts: { xpdr: { lv: 2, step: 1, due: 0, seen: true, back: false, days: [] } }, got: { "xpdr-pic": 1 }, used: { "xpdr-pic": 0 }, flags: [{ id: "xpdr-no", on: "2026-12-30" }], flight: { queue: ["xpdr-pic"], i: 0, base: 6, phase: "learn", snags: [] } })); Storage.prototype.setItem = () => {}; });
-    await p.goto("about:blank"); await p.goto(url); const s = await p.evaluate(() => window.__test.state()); ok(s.screen === "home" && s.facts.xpdr.lv === 2 && s.flights === 3, "progress from the old version is kept");
-    await p.click("#more"); ok(await p.locator(".fitem").count() === 1, "old flags still show"); await p.click("#back"); await p.click("#fly"); ok((await st(p)).screen === "flight", "old save plays the new game"); await p.context().close();
-  }
-
-  async function month() {   // 60 flights over 30 days, about 15% missed
-    const p = await open(360, 740);
-    const r = await p.evaluate(() => {
-      const T = window.__test, real = Date.now, D = Date; let day = 0; const base = real();
-      window.Date = class extends D { constructor(...a) { super(...(a.length ? a : [base + day * 864e5])); } static now() { return base + day * 864e5; } };
-      const out = { types: 0, adj: 0, newMax: 0, notReused: 0, long: 0, news: [], flights: 0, missedNotBack: 0, missedNotNext: 0, leveljump: 0 }; let pend = [];
-      let ms = 0;
-      out.cases = 0; out.unfair = 0; out.legal = 0; out.traps = 0; out.repeat = 0; let lastBad = null;
-      for (let n = 0; n < 60; n++) {
-        day = Math.floor(n / 2); const seen = new Set(Object.keys(T.state().facts)); const t0 = performance.now(); T.start(); ms = Math.max(ms, performance.now() - t0);
-        const F = T.state().flight, q0 = F.queue.filter(i => i !== "case").map(i => T.items[i]); if (new Set(q0.map(i => i.type)).size === 6) out.types++;
-        const news = [...new Set(q0.map(i => i.fact))].filter(f => !seen.has(f)); out.newMax = Math.max(out.newMax, news.length); out.news.push(news.length);
-        for (const f of news) { const a = q0.findIndex(i => i.fact === f); if (!q0.slice(a + 1, a + 4).some(i => i.fact === f)) out.notReused++; }
-        const early = pend.filter(f => !q0.some(i => i.fact === f)); out.missedNotNext += early.length; out.pend = (out.pend || 0) + pend.length;
-        while (T.state().screen === "flight") { const F = T.state().flight, it = T.current(); const good = Math.random() > .15;
-          if (it.type === "case") {
-            const bads = F.case.files.filter(f => f.how === "bad"), defs = window.CONTENT.cases.files; out.cases++; if (!bads.length) out.legal++; out.traps += F.case.files.filter(f => f.how === "trap").length;
-            if (bads.length > 1 || new Set(F.case.files.map(f => defs.find(d => d.id === f.id).label)).size !== F.case.files.length || F.case.files.some(f => f.how !== "ok" && (!defs.find(d => d.id === f.id)[f.how].on.includes(F.case.mission) || !T.state().facts[defs.find(d => d.id === f.id).fact]?.seen))) out.unfair++;
-            if (bads[0] && bads[0].id === lastBad) out.repeat++; lastBad = bads[0] && bads[0].id;
-            T.solve(good ? (bads[0] ? bads[0].id : null) : (bads[0] ? null : F.case.files[0].id)); T.next(); continue; }
-          if (it.type === "oral") T.rate(good ? "ok" : "miss"); else { T.answer(good); if (!good && F.queue.length < 9 && !F.queue.slice(F.i + 1, F.i + 4).some(i => T.items[i] && T.items[i].fact === it.fact)) out.missedNotBack++; T.next(); } }
-        out.long = Math.max(out.long, F.queue.length); for (let i = 1; i < F.queue.length; i++) if (T.items[F.queue[i]] && T.items[F.queue[i - 1]] && T.items[F.queue[i]].type === T.items[F.queue[i - 1]].type) out.adj++;
-        pend = F.missed.slice(); out.flights++;
-      }
-      out.seen = Object.keys(T.state().facts).length; out.mastered = Object.keys(T.facts).filter(T.mastered).length; out.planMs = Math.round(ms); return out;
+/* runs inside the page: plays real buttons, checks layout and fairness on every screen */
+const robot = ({ turns, skill, layout, seed, stopAt }) => {
+  let x = seed; Math.random = () => { x = (x * 1664525 + 1013904223) % 4294967296; return x / 4294967296; };
+  const real = Date.now; let skew = 0; Date.now = () => real() + skew;          // skip the double-tap guard
+  const T = window.__test, $ = s => document.querySelector("#app " + s), C = window.CONTENT;
+  const out = { seen: {}, bad: [], unfair: [], jobs: 0, badJobs: 0, legalJobs: 0, clean: 0, goals: [], letters: 0, orals: 0, events: 0, papers: {}, evs: {}, same: 0, broke: 0 };
+  const check = name => {
+    out.seen[name] = (out.seen[name] || 0) + 1; if (!layout) return;
+    const W = innerWidth, H = innerHeight, say = m => { m = name + ": " + m; if (!out.bad.includes(m)) out.bad.push(m); };
+    document.querySelectorAll("#app button, #app h1, #app .hint, #app .pay, #app .cell, #app .head, #app .exhibit, #app .why, #app .ans, #app .cash, #app .stamp, #app .lead, #bar b").forEach(e => {
+      const r = e.getBoundingClientRect(); if (!r.width) return;
+      if (r.left < -1 || r.right > W + 1 || r.top < -1 || r.bottom > H + 1) say("off screen: " + e.textContent.slice(0, 40));
+      if (e.tagName === "BUTTON" && r.height < 47) say("small button " + Math.round(r.height) + ": " + e.textContent.slice(0, 30));
+      if (e.tagName === "BUTTON" || e.className.includes("cell")) if (e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1) say("clipped: " + e.textContent.slice(0, 60));
     });
-    console.log("     ", JSON.stringify(r));
-    ok(r.types >= r.flights - 1, "every round has all 6 types"); ok(r.newMax <= 3 && r.notReused === 0, "new facts: at most 3, each reused within 3"); ok(r.missedNotBack === 0 && r.long <= 9, "misses return the same round, 9 screens max"); ok(r.missedNotNext <= r.pend * .1, `missed facts lead the next flight (${r.pend - r.missedNotNext} of ${r.pend})`); ok(r.adj <= 6, "same type twice in a row: " + r.adj); ok(r.seen === 18, "all facts introduced"); ok(r.unfair === 0, `${r.cases} cases, none unfair: ${r.legal} legal, ${r.traps} traps`); ok(r.repeat <= 8, "same culprit twice in a row: " + r.repeat); await p.context().close();
+    document.querySelectorAll("#app .fb, #app .files, #app .mid").forEach(e => { if (e.scrollHeight > e.clientHeight + 2) say("overflows by " + (e.scrollHeight - e.clientHeight)); });
+  };
+  if (document.body.className === "home") { check("home"); $("#play").click(); }
+  let lastBad = null, knows = {};
+  for (let g = 0; g < turns * 8 && T.state().biz.n <= turns; g++) {
+    const S = T.state(), B = S.biz, t = B.t; check(t.type + "/" + t.phase + (t.shown ? "/shown" : "") + (t.r && t.r.kind ? "/" + t.r.kind : ""));
+    if (stopAt && stopAt === t.type + "/" + t.phase + (t.r && t.r.kind ? "/" + t.r.kind : "") && B.n > 25) return out;
+    const good = Math.random() < skill;
+    if (t.type === "job" && t.phase === "ask") {
+      const p = B.planes[t.plane], rows = t.rows.map(id => T.look(C.papers.find(q => q.id === id), p, t.trip));
+      const hidden = B.kinds.map(k => C.papers.find(q => q.id === k)).filter(q => !q.needs || B.open.includes(q.needs)).map(q => T.look(q, p, t.trip)).filter(l => l.how === "bad" && !t.rows.includes(l.id));
+      if (hidden.length) out.unfair.push(hidden[0].id);
+      const bad = rows.filter(r => r.how === "bad");
+      if (!t.fixed.length) { out.jobs++; if (bad.length) out.badJobs++; else if (rows.some(r => r.how === "legal")) out.legalJobs++; rows.filter(r => r.how !== "ok").forEach(r => out.papers[r.id + ":" + r.how] = (out.papers[r.id + ":" + r.how] || 0) + 1); const b = bad.map(r => r.id).join(); if (b && b === lastBad) out.same++; lastBad = b; }
+      if (good) { if (bad.length) $(`[data-f=${bad[0].id}]`).click(); else $("#yes").click(); }
+      else { const k = Math.random(); if (k < .6) $("#yes").click(); else if (k < .8) $("#no").click(); else { const l = rows.find(r => !t.fixed.includes(r.id)); l ? $(`[data-f=${l.id}]`).click() : $("#yes").click(); } }
+    } else if (t.type === "job" && t.phase === "fix") $("#do").click();
+    else if (t.type === "event" && t.phase === "ask") { out.events++; out.evs[t.id] = (out.evs[t.id] || 0) + 1; const e = C.events.find(e => e.id === t.id), k = good ? e.picks.findIndex(p => p.how === "best") : Math.floor(Math.random() * e.picks.length); $(`[data-k="${k}"]`).click(); }
+    else if (t.type === "letter" && t.phase === "ask") { out.letters++; $("#open").click(); }
+    else if (t.type === "buy" && t.phase === "ask") { out.goals.push(B.n); $("#yes").click(); }
+    else if (t.type === "oral" && !t.shown) { out.orals++; $("#show").click(); }
+    else if (t.type === "oral") { skew += 400; $(good ? "[data-r=ok]" : "[data-r=miss]").click(); }
+    else { skew += 400; $("#next").click(); }
+    if (T.state().biz.cash === 0) out.broke++;
   }
-  await Promise.all([oldSave(), firstRound(), partial(), offline(), sizes(320, 568), sizes(360, 640), sizes(412, 780), month()].map(x => x.catch(e => ok(false, e.message.split("\n").slice(0, 4).join(" ")))));
-  ok(!errs.length, "no script errors " + errs.slice(0, 3).join("; "));
-  await b.close(); srv.close(); process.exit(fails ? 1 : 0);
+  const S = T.state(); out.earned = S.biz.earned; out.cash = S.biz.cash; out.month = S.biz.month; out.planes = S.biz.planes.length; out.met = Object.values(S.facts).filter(f => f.seen).length; out.strong = Object.keys(T.FACTS).filter(f => T.strength(f) >= 3).length; out.turns = S.biz.n;
+  return out;
+};
+
+(async () => {
+  await new Promise(r => srv.listen(0, r)); const url = `http://localhost:${srv.address().port}/`, b = await chromium.launch(), errs = [];
+  const open = async (w = 360, h = 740) => { const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true, reducedMotion: "reduce" }), p = await c.newPage(); p.on("pageerror", e => errs.push(e.message)); p.on("console", m => m.type() === "error" && errs.push(m.text())); await p.goto(url); return p; };
+  const st = p => p.evaluate(() => JSON.parse(JSON.stringify(window.__test.state())));
+  const shot = async (p, n) => { if (shots) await p.screenshot({ path: path.join(shots, n + ".png") }); };
+
+  const sizes = (w, h, seed) => async () => { const p = await open(w, h), r = await p.evaluate(robot, { turns: 260, skill: .75, layout: true, seed }); if (r.bad.length) console.log(r.bad.slice(0, 14).join("\n")); ok(!r.bad.length && !r.unfair.length && r.turns > 250, `${r.turns} turns fit at ${w}x${h}, ${Object.keys(r.seen).length} kinds of screen, every real problem visible`); await p.context().close(); };
+
+  async function balance() {
+    const run = async (skill, seed) => { const p = await open(), r = await p.evaluate(robot, { turns: 80, skill, seed }); await p.context().close(); return r; };
+    const [a, a2, m, g, g2] = await Promise.all([run(1, 1), run(1, 2), run(.8, 3), run(0, 4), run(0, 5)]);
+    for (const [n, r] of [["knows it all", a], ["knows it all", a2], ["80 percent", m], ["guesses", g], ["guesses", g2]]) console.log(`      ${n}: earned ${r.earned}, bought at turns ${r.goals}, planes ${r.planes}, ${r.jobs} trips (${r.badJobs} no-go, ${r.legalJobs} with traps), events ${r.events}, examiner ${r.orals}, letters ${r.letters}, topics met ${r.met}, strong ${r.strong}, same problem twice ${r.same}`);
+    console.log("      papers:", JSON.stringify(a.papers));
+    ok(a.earned > 2 * g.earned && a2.earned > 2 * g2.earned, "knowing the rules earns more than twice what guessing does"); ok(a.goals[0] <= 9, "first purchase within 9 turns"); ok(a.met === 18, "all 18 topics come up within 80 turns");
+  }
+  async function resume() {     // the phone kills the app at every kind of moment
+    const p = await open(); let same = 0, n = 0; await shot(p, "00-home"); await p.click("#play");
+    for (let i = 0; i < 26; i++) {
+      const s = await st(p), t = s.biz.t; if (i < 14) await shot(p, String(i + 1).padStart(2, "0") + "-" + t.type + "-" + t.phase);
+      const a = await p.innerHTML("#app"); await p.goto("about:blank"); await p.goto(url); n++; if (a === await p.innerHTML("#app")) same++; else console.log("changed at", t.type, t.phase);
+      await p.waitForTimeout(t.phase === "result" || t.shown ? 370 : 0);
+      if ((await st(p)).biz.n !== s.biz.n) continue;
+      if (t.type === "job" && t.phase === "ask") await p.click(i % 3 === 1 && !t.fixed.includes(t.rows[0]) ? ".file >> nth=0" : "#yes"); else if (t.type === "job" && t.phase === "fix") await p.click("#do"); else if (t.type === "event" && t.phase === "ask") await p.click(".pick >> nth=0"); else if (t.type === "oral") await p.click(t.shown ? "[data-r=ok]" : "#show"); else if (t.phase === "ask") await p.click("#open, #yes"); else await p.click("#next", { timeout: 1500 }).catch(() => {});
+    }
+    ok(same === n, `closed the app at ${n} different moments, came back to the same screen ${same} times`);
+    await p.evaluate(() => history.pushState({}, "")); const before = (await st(p)).biz; await p.goBack(); ok((await st(p)).screen === "home", "back button goes home"); await p.click("#play"); ok(JSON.stringify((await st(p)).biz) === JSON.stringify(before), "PLAY picks up exactly where it was"); await p.context().close();
+  }
+  async function extras() {
+    const p = await open(); await p.evaluate(() => { const S = window.__test.state(); S.facts = { xpdr: { lv: 3, step: 2, due: 0, seen: true, back: false, days: [1] } }; S.flags = [{ id: "xpdr-no", on: "2026-12-30", q: "Old question?", a: "No-go", src: "14 CFR 91.413(a)", acs: "PA.I.B.K1b", fact: "xpdr" }]; localStorage.setItem("checkride-flight-v1", JSON.stringify(Object.assign(S, { screen: "landed", flights: 5, solved: 3, flight: { kind: "round", queue: ["case"], i: 0 } }))); Storage.prototype.setItem = () => {}; });
+    await p.goto("about:blank"); await p.goto(url); let s = await st(p); ok(s.screen === "home" && s.facts.xpdr.right === 3 && s.facts.xpdr.days.length === 1 && s.flags.length === 1, "progress and flags from the last version carry over");
+    await p.click("#play"); await p.click("#yes"); await p.waitForTimeout(380); s = await st(p);
+    ok(["caught", "uneasy"].includes(s.biz.t.r.kind), "flying with an expired transponder test has a consequence"); if (await p.locator("#flag").count()) { await p.click("#flag"); ok((await st(p)).biz.t.phase === "result" && (await st(p)).flags.length === 2, "flagging doesn't skip ahead"); }
+    await p.evaluate(() => history.pushState({}, "")); await p.goBack(); await p.click("#more"); await shot(p, "90-progress"); const n = await p.locator(".fitem").count(); ok(n >= 1, "flagged list shows");
+    const [dl] = await Promise.all([p.waitForEvent("download"), p.click("#out")]), f = await dl.path(), was = JSON.stringify((await st(p)).biz); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.click("#more");
+    await p.setInputFiles("#file", { name: "x.json", mimeType: "application/json", buffer: Buffer.from("{}") }); await p.waitForFunction(() => /Nothing changed/.test(document.querySelector("#note").textContent)); await p.setInputFiles("#file", { name: "b.json", mimeType: "application/json", buffer: fs.readFileSync(f) }); await p.waitForFunction(() => /again/.test(document.querySelector("#in").textContent)); await p.click("#in"); ok(JSON.stringify((await st(p)).biz) === was, "backup restores the business; a bad file is refused"); await p.context().close();
+  }
+  async function offline() { const p = await open(); await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForFunction(async () => (await (await caches.open("checkride-flight")).keys()).length >= 9); await p.context().setOffline(true); await p.goto("about:blank"); await p.goto(url); await p.click("#play"); ok((await st(p)).biz.t.type === "job", "opens and plays with no signal"); await p.context().close(); }
+  async function gallery() { if (!shots) return; await Promise.all(["job/ask", "job/result/caught", "job/result/paid", "event/ask", "event/result", "letter/ask", "letter/result", "buy/ask", "buy/result", "job/result/warn", "job/result/missed"].map(async (k, i) => { const p = await open(360, 640); await p.evaluate(robot, { turns: 300, skill: .7, seed: 11 + i, stopAt: k }); await shot(p, "7" + i.toString(36) + "-" + k.replace(/\//g, "-")); await p.context().close(); })); }
+
+  await Promise.all([sizes(320, 568, 21), sizes(360, 640, 22), sizes(412, 780, 23), balance, resume, extras, offline, gallery].map(f => f().catch(e => ok(false, e.message.split("\n").slice(0, 4).join(" ")))));
+  ok(!errs.length, "no script errors " + [...new Set(errs)].slice(0, 3).join("; ")); await b.close(); srv.close(); process.exit(fails ? 1 : 0);
 })();

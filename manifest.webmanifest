@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Checkride Cases",
-  "short_name": "Checkride",
-  "description": "Solve cases to get ready for the Private Pilot oral exam.",
+  "name": "Airworthy",
+  "short_name": "Airworthy",
+  "description": "Run a small airplane business and get ready for the Private Pilot oral exam.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

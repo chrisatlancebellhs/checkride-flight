@@ -1,6 +1,6 @@
-# Checkride Cases
+# Airworthy
 
-Solve cases to get ready for the oral part of the Private Pilot Airplane (single-engine land) checkride.
+Run a small airplane rental business and get ready for the oral part of the Private Pilot Airplane (single-engine land) checkride.
 It is a study aid. Your instructor, your POH and the current regulations always win.
 
 ## Put it online for free (GitHub Pages)
@@ -28,7 +28,7 @@ Open the app with signal and wait a few seconds on the first screen. It updates 
 
 | File | What it is |
 | --- | --- |
-| `questions.js` | Every fact, question, case, answer and source |
+| `questions.js` | Every fact, airplane part, event, price, answer and source |
 | `app.js` | The game |
 | `style.css` | The look |
 | `sw.js` | Offline support |
