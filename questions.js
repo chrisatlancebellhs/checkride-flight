@@ -33,6 +33,7 @@ window.CONTENT = {
   facts: [
     { id: "xpdr", name: "Transponder", acs: "PA.I.B.K1b", weak: true,
       learn: "The transponder must be tested every 24 calendar months.",
+      what: { say: "The transponder is a radio in your panel. It's where you set the four-digit code, like 1200. Radar on the ground sends out a signal, and your transponder answers by itself with that code. If it reports altitude, it sends that too. That's how a controller can tell which dot is you.", src: "AIM 4-5-2" },
       more: "The rule is about using the transponder, so it covers VFR flights too. Calendar months run through the end of the month: a test done March 5, 2026 is good through March 31, 2028. Don't mix it up with the altimeter and static test. That one also lasts 24 calendar months, but it's for IFR.",
       src: "14 CFR 91.413(a)",
       oral: [
@@ -45,6 +46,7 @@ window.CONTENT = {
 
     { id: "altim", name: "Altimeter test", acs: "PA.I.B.K1b", weak: true,
       learn: "IFR needs the altimeter and static system tested every 24 calendar months.",
+      what: { say: "The static system is a small hole in the airplane, plus thin tubes behind the panel. The hole is the static port. It lets still outside air reach three instruments: the altimeter, the vertical speed indicator and the airspeed indicator. Air pressure drops as you climb, and the altimeter turns that into feet. If the hole is blocked, the altimeter freezes at one altitude. The test checks for leaks, water and blockages, and checks that the altimeter reads right.", src: "PHAK Ch. 8; 14 CFR Part 43 App. E(a)(1), (a)(2)", pic: "static", tip: "On your next preflight, ask your instructor to show you the static port on your airplane." },
       more: "This test makes sure the altimeter and static system read correctly. It's required to fly IFR in controlled airspace, so an expired one doesn't stop a VFR flight. The transponder test is separate, and that one does apply to VFR.",
       src: "14 CFR 91.411(a)",
       oral: [
@@ -83,6 +85,7 @@ window.CONTENT = {
 
     { id: "elt", name: "ELT check", acs: "PA.I.B.K1b", weak: true,
       learn: "The ELT must be inspected every 12 calendar months.",
+      what: { say: "ELT stands for emergency locator transmitter. It's a small battery-powered radio carried in the airplane. After a crash, it sends out a signal that helps searchers find you. The older ones use 121.5. The newer ones use 406 and can also say whose airplane it is.", src: "AIM 6-2-4" },
       more: "The ELT is the emergency beacon. There are two separate clocks. The inspection is every 12 calendar months. The battery has its own limits: more than 1 hour of use, or half its useful life. If the ELT is taken out for repair, you may fly up to 90 days with a log entry and a placard.",
       src: "14 CFR 91.207(d)",
       oral: [

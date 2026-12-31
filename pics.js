@@ -14,6 +14,13 @@
     dalt: box(200, 110, `<path d="M62 18H138V92H62Z" fill="none" stroke="${B}" stroke-width="5" stroke-dasharray="17 9"/><text x="100" y="71" fill="${B}" font-family="Arial,sans-serif" font-weight="700" font-size="44" text-anchor="middle">30</text>`),
     mef: box(200, 110, `<g fill="${B}" font-family="Arial,sans-serif" font-weight="700"><text x="46" y="92" font-size="92">12</text><text x="150" y="60" font-size="50">5</text></g>`),
     tower: tower('<path d="M36 92L55 50L74 92"/>', "1473", "394"), tower2: tower('<path d="M34 92Q53 74 55 18Q57 74 76 92"/>', "3368", "1529"),
+    static: `<svg viewBox="0 0 328 262" role="img" aria-label="Outside air goes in the static port and through tubes to the altimeter, vertical speed and airspeed instruments. The pitot tube feeds only the airspeed."><g fill="none" stroke-width="6" stroke-linejoin="round">
+      <path d="M40 176H267M64 176V104M164 176V104M264 176V104" stroke="${B}"/><path d="M190 232H308V82H296" stroke="#59636E" stroke-dasharray="9 5"/></g>
+      <g fill="#fff" stroke="#0B1520" stroke-width="4"><circle cx="64" cy="66" r="38"/><circle cx="164" cy="66" r="38"/><circle cx="264" cy="66" r="38"/></g>
+      <g stroke="#0B1520" stroke-width="4" stroke-linecap="round"><path d="M64 60V38M64 60L78 52M164 60H142M264 60L282 42"/></g>
+      <g font-family="Arial,sans-serif" font-weight="700" font-size="13" text-anchor="middle" fill="#0B1520"><text x="64" y="84">Altimeter</text><text x="164" y="82">Vertical</text><text x="164" y="96">speed</text><text x="264" y="84">Airspeed</text></g>
+      <circle cx="30" cy="176" r="11" fill="#0B1520"/>
+      <g font-family="Arial,sans-serif" font-weight="700" font-size="14"><text x="16" y="206" fill="${B}">Static port: a small hole,</text><text x="16" y="223" fill="${B}">open to still air</text><text x="308" y="254" fill="#59636E" font-size="13" text-anchor="end">Pitot tube: airspeed only</text></g></svg>`,
     aptb: apt(B, ""), aptm: apt(M, ticks(M)), aptg: box(200, 110, `<circle cx="100" cy="56" r="27" fill="none" stroke="${M}" stroke-width="6"/>`)
   };
 })();

@@ -427,7 +427,7 @@ const won = () => S.biz && S.biz.goal >= C.goals.length;
 const PICS = window.PICS || {};
 const DOCS = window.SOURCES || { docs: {}, cites: {} };
 const shortSrc = s => esc(s.replace("Aviation Weather Handbook", "Weather Handbook"));
-const infoButton = (fact, src) => `<button class="info" data-info="${esc(fact)}" data-src="${esc(src)}"><b>i</b><span>Learn more<small>${shortSrc(src)}</small></span></button>`;
+const infoButton = (fact, src) => `<button class="info" data-info="${esc(fact)}" data-src="${esc(src)}"><b>i</b><span>${FACTS[fact].what ? "What is it?" : "Learn more"}<small>${shortSrc(src)}</small></span></button>`;
 function openInfo(fact, src) { S.info = { fact, src }; buzz(12); save(); render(); history.pushState({ s: "info" }, ""); }
 function closeInfo() { S.info = null; save(); render(); }
 function wireInfo() { $$("[data-info]").forEach(b => b.onclick = e => { e.stopPropagation(); openInfo(b.dataset.info, b.dataset.src); }); }
@@ -435,13 +435,13 @@ function sheet() {
   let el = document.getElementById("sheet"); const f = S.info && FACTS[S.info.fact];
   if (!f) { if (el) el.remove(); S.info = null; return; }
   if (el) return;
-  const src = S.info.src, cites = DOCS.cites[src + "|" + f.id] || DOCS.cites[src] || [];
+  const src = S.info.src; let cites = DOCS.cites[src + "|" + f.id] || DOCS.cites[src] || []; const all = [src]; if (f.what) { cites = cites.concat(DOCS.cites[f.what.src + "|" + f.id] || DOCS.cites[f.what.src] || []); all.push(f.what.src); }
   // a line is indented by how deep it sits in the rule: (a), (1), (i), (A)
   const line = (d, i, hot) => `<p class="d${d.reg && d.p[i][0] ? Math.min(3, d.p[i][0].split("/").length - 1) : 0} ${hot ? "hot" : ""}">${esc(d.p[i][1])}</p>`;
   const part = ([id, hot, lead], n) => { const d = DOCS.docs[id]; return `<section><h3>${esc(d.t)}</h3><div class="law">${hot.concat(lead).sort((a, b) => a - b).map(i => line(d, i, hot.includes(i))).join("")}</div>${d.reg && hot.length + lead.length < d.p.length ? `<button class="plain" data-whole="${n}">Show the whole rule</button>` : ""}</section>`; };
   el = document.createElement("div"); el.id = "sheet"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "More about " + f.name);
-  el.innerHTML = `<div class="read" tabindex="0"><p class="tag">LEARN MORE</p><h1 class="q">${esc(f.name)}</h1><p class="plainly">${esc(f.more || f.learn)}</p>${f.pics ? `<div class="legend">${f.pics.map(([k, say]) => `<figure>${PICS[k] || ""}<figcaption>${esc(say)}</figcaption></figure>`).join("")}</div>` : ""}${f.watch ? `<p class="heads"><b>Heads up:</b> ${esc(f.watch)}</p>` : ""}
-    ${cites.length ? `<h2>The official words</h2>${cites.map(part).join("")}<p class="src">Saved in the game, so it works offline. ${cites.some(c => DOCS.docs[c[0]].reg) ? "Regulations from eCFR.gov as of " + esc(new Date(DOCS.date + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })) + ". " : ""}Source: ${esc(src)}.</p>` : `<p class="src">Source: ${esc(src)}</p>`}</div><button class="big" id="shut">CLOSE</button>`;
+  el.innerHTML = `<div class="read" tabindex="0"><p class="tag">LEARN MORE</p><h1 class="q">${esc(f.name)}</h1>${f.what ? `<h2>What it is</h2>${PICS[f.what.pic] ? `<div class="pic wide">${PICS[f.what.pic]}</div>` : ""}<p class="plainly">${esc(f.what.say)}</p>${f.what.tip ? `<p class="heads"><b>Try this:</b> ${esc(f.what.tip)}</p>` : ""}<h2>The rule</h2>` : ""}<p class="plainly">${esc(f.more || f.learn)}</p>${f.pics ? `<div class="legend">${f.pics.map(([k, say]) => `<figure>${PICS[k] || ""}<figcaption>${esc(say)}</figcaption></figure>`).join("")}</div>` : ""}${f.watch ? `<p class="heads"><b>Heads up:</b> ${esc(f.watch)}</p>` : ""}
+    ${cites.length ? `<h2>The official words</h2>${cites.map(part).join("")}<p class="src">Saved in the game, so it works offline. ${cites.some(c => DOCS.docs[c[0]].reg) ? "Regulations from eCFR.gov as of " + esc(new Date(DOCS.date + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })) + ". " : ""}Source: ${esc(all.join("; "))}.</p>` : `<p class="src">Source: ${esc(src)}</p>`}</div><button class="big" id="shut">CLOSE</button>`;
   document.body.append(el);
   el.querySelector("#shut").onclick = closeInfo;
   el.querySelectorAll("[data-whole]").forEach(b => b.onclick = () => {
