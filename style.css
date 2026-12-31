@@ -76,6 +76,7 @@ body.home #app { padding-top: calc(16px + env(safe-area-inset-top)); }
 .was { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; padding: 7px 10px; border: 2px solid var(--line); border-radius: 10px; line-height: 1.2; }
 .was b { display: block; font-size: 14px; font-weight: 600; } .was span { font-size: 17px; font-weight: 800; } .was em { font-style: normal; font-weight: 900; font-size: 15px; flex: 0 0 auto; }
 .was.bad { background: #FFE2A8; } .was.legal { background: #D8F4E2; }
+.cash small { display: block; font-size: 17px; font-weight: 700; margin-top: 4px; }
 .nb { white-space: nowrap; }
 #bar b { flex: 0 0 auto; }
 #older, #newer { background: #fff; min-height: 56px; margin-bottom: 8px; }

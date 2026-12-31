@@ -376,10 +376,12 @@ function wireFlag(id, info) {
   };
 }
 /* the shared result screen */
+const isRenter = fact => FACTS[fact].acs.startsWith("PA.I.A");
 function outcome(o) {
+  if (S.biz.t.renter) o.rent = true;
   const d = S.biz.t.delta || 0;
   app.innerHTML = `<div class="fb ${o.tone}"><div class="head">${o.icon || ""}<span>${esc(o.head)}</span></div>
-    ${d ? `<p class="cash ${d < 0 ? "minus" : ""}">${d > 0 ? "+" : ""}${$$$(d)}</p>` : ""}
+    ${d ? `<p class="cash ${d < 0 ? "minus" : ""}">${d > 0 ? "+" : ""}${$$$(d)}${d > 0 && o.rent ? "<small>for renting your airplane</small>" : ""}</p>` : ""}
     ${o.row ? `<div class="exhibit"><b>${esc(o.row[0])}</b><span>${esc(o.row[1])}</span></div>` : ""}${o.why ? `<p class="why">${esc(o.why)}</p>` : ""}${o.note ? `<p class="ans">${esc(o.note)}</p>` : ""}</div>
     ${o.src || S.undo && !o.fixed ? `<div class="under"><p class="src">${esc(o.src || "")}</p>${S.undo && !o.fixed ? `<button class="flag" id="undo">Undo</button>` : ""}${o.src ? flagButton(o.flag.id) : ""}</div>` : ""}<button class="big" id="next">NEXT</button>`;
   if ($("#undo")) $("#undo").onclick = e => { e.stopPropagation(); undo(); };
@@ -395,7 +397,7 @@ const SCREEN = {
   },
 
   meet() {
-    app.innerHTML = `<div class="mid left"><p class="tag">NEW</p><h1 class="q">Now check the pilot too.</h1><p class="lead">Renters walk in with their own paperwork. The airplane can be perfect and the pilot still not legal.</p></div><button class="big" id="next">OPEN THE DOOR</button>`;
+    app.innerHTML = `<div class="mid left"><p class="tag">NEW</p><h1 class="q">Now check the pilot too.</h1><p class="lead">Renters pay you to fly your airplane themselves. Rent only to pilots who are legal.</p></div><button class="big" id="next">OPEN THE DOOR</button>`;
     tapOn(nextTurn);
   },
 
@@ -412,7 +414,7 @@ const SCREEN = {
       return;
     }
     app.innerHTML = `<div class="offer"><div>${when(t.trip)}<h1 class="q">${esc(tripName(t))}</h1></div><p class="pay ${t.rush ? "rush" : ""}">${t.rush ? "<small>RUSH</small>" : ""}${$$$(t.pay)}</p></div>
-      <p class="hint ${t.msg ? (t.msg.good ? "good" : "") : "tip"}" role="status">${t.msg ? esc(t.msg.text) : (t.renter ? "Airplane's legal. Tap any pilot problem." : esc(p.tail) + ". Tap anything to fix it.")}</p>
+      <p class="hint ${t.msg ? (t.msg.good ? "good" : "") : "tip"}" role="status">${t.msg ? esc(t.msg.text) : (t.renter ? "Paying to rent. Tap any pilot problem." : esc(p.tail) + ". Tap anything to fix it.")}</p>
       <div class="files">${t.rows.map(id => { const q = PAPER[id], x = look(q, p, t.trip); return `<button class="file ${t.fixed.includes(id) ? "done" : ""}" data-f="${id}"><b>${esc(q.label)}</b><span>${esc(x.text)}</span></button>`; }).join("")}</div>
       <div class="row"><button class="choice nogo" id="no">${t.renter ? "SAY NO" : "TURN IT DOWN"}</button><button class="choice go" id="yes">${t.renter ? "LET THEM FLY" : "FLY IT"}</button></div>`;
     $$(".file").forEach(b => b.onclick = () => { if (t.fixed.includes(b.dataset.f)) return; t.phase = "fix"; t.sel = b.dataset.f; buzz(12); save(); render(); });
@@ -424,10 +426,10 @@ const SCREEN = {
     if (t.phase === "result") {
       const k = e.picks[t.k], good = e.picks.find(x => x.how === "best");
       return outcome({ tone: k.how === "bad" ? (t.first ? "new" : "no") : k.how === "best" ? "ok" : "meh", icon: k.how === "best" ? CHECK : k.how === "bad" && t.first ? "" : WARN,
-        head: k.how === "best" ? "Smart call" : k.how === "costly" ? "Legal, but pricey" : k.risky ? "Legal, but risky" : t.first ? "Not legal. This one's free." : "Not legal", why: k.then, src: e.src,
+        head: k.how === "best" ? "Smart call" : k.how === "costly" ? "Legal, but pricey" : k.risky ? "Legal, but risky" : t.first ? "Not legal. This one's free." : "Not legal", why: k.then, src: e.src, rent: isRenter(e.fact),
         flag: { id: e.id, info: { q: e.q, a: good.say + ". " + good.then, src: e.src, fact: e.fact } } });
     }
-    app.innerHTML = `<div class="mid left"><h1 class="q">${esc(e.q)}</h1></div><div class="picks">${t.order.map(i => `<button class="big pick" data-k="${i}">${esc(e.picks[i].say)}</button>`).join("")}</div>`;
+    app.innerHTML = `<div class="mid left">${isRenter(e.fact) ? `<p class="tag">A RENTER IS AT THE COUNTER</p>` : ""}<h1 class="q">${esc(e.q)}</h1></div><div class="picks">${t.order.map(i => `<button class="big pick" data-k="${i}">${esc(e.picks[i].say)}</button>`).join("")}</div>`;
     $$(".pick").forEach(b => b.onclick = () => {
       mark(); t.k = +b.dataset.k; const k = e.picks[t.k], top = e.picks.find(x => x.how === "best");
       logIt({ q: e.q, you: k.say, right: k.how === "best", a: top.say + ". " + top.then, src: e.src, flag: { id: e.id, info: { q: e.q, a: top.say + ". " + top.then, src: e.src, fact: e.fact } } });

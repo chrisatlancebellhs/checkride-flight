@@ -614,27 +614,27 @@ window.CONTENT = {
         { say: "Good. It still works for this", how: "best", cash: 220, then: "For private flying, under 40, it lasts 60 calendar months." },
         { say: "Expired. First-class is 12 months", how: "costly", cash: -90, then: "That's for airline captains. For private flying it lasts 60 calendar months." } ] },
     { id: "ev-ride", fact: "review", src: "14 CFR 61.56(d)(1)",
-      q: "No flight review in three years. Passed an instrument checkride last year.",
+      q: "Renter: no flight review in three years, but passed an instrument checkride last year.",
       picks: [
         { say: "Good to go", how: "best", cash: 220, then: "A checkride for a rating takes the place of a flight review." },
         { say: "Make them get a flight review", how: "costly", cash: -90, then: "Not needed. The checkride within 24 calendar months counts." } ] },
     { id: "ev-tng", fact: "nightpax", src: "14 CFR 61.57(b)(1)",
-      q: "Night flight with friends. Their three night landings were all touch-and-goes.",
+      q: "Renter wants to take friends up tonight. Recent night landings: three touch-and-goes.",
       picks: [
         { say: "Three full stops first", how: "best", cash: 60, then: "Night passengers require landings to a full stop." },
         { say: "Three is three. Go", how: "bad", cash: -300, then: "Touch-and-goes don't count for carrying passengers at night." } ] },
     { id: "ev-dusk", fact: "nightpax", src: "14 CFR 61.57(b)(1)",
-      q: "Friends aboard. Current for day, not night. Landing 30 minutes after sunset.",
+      q: "Renter with friends. Current for day, not night. Landing 30 minutes after sunset.",
       picks: [
         { say: "Legal. Don't be late", how: "best", cash: 230, then: "This rule starts 1 hour after sunset, not at sunset." },
         { say: "Cancel. That's night", how: "costly", cash: -90, then: "Legal. The night passenger rule starts 1 hour after sunset." } ] },
     { id: "ev-tail", fact: "pax", src: "14 CFR 61.57(a)(1)(ii)",
-      q: "Tailwheel airplane, daytime, one passenger. All three recent landings were touch-and-goes.",
+      q: "Renter, one passenger, daytime, your tailwheel airplane. Three recent landings, all touch-and-goes.",
       picks: [
         { say: "Three full stops first", how: "best", cash: 60, then: "Tailwheel landings must be to a full stop, even for day passengers." },
         { say: "Fine for daytime. Go", how: "bad", cash: -300, then: "True for nosewheel airplanes. Tailwheel landings must be to a full stop." } ] },
     { id: "ev-solo", fact: "pax", src: "14 CFR 61.57(a)",
-      q: "No landings in five months. Everything else is current. Daytime, alone.",
+      q: "Renter has no landings in five months. Otherwise current. Flying alone, daytime.",
       picks: [
         { say: "Legal. Go get three landings", how: "best", cash: 200, then: "The 90-day rule only applies when carrying people." },
         { say: "Not legal. Send them home", how: "costly", cash: -90, then: "Alone in the daytime is legal. That's how you get current." } ] },
@@ -651,7 +651,7 @@ window.CONTENT = {
     { id: "ev-deliver", fact: "pay", src: "14 CFR 61.113(a)",
       q: "A shop offers your private-pilot renter $200 to fly parts to Waco.",
       picks: [
-        { say: "No. That's flying for pay", how: "best", cash: 60, then: "Private pilots can't carry property for pay." },
+        { say: "No. That's flying for pay", how: "best", cash: 0, then: "Private pilots can't carry property for pay." },
         { say: "Sure. It's only parts", how: "bad", cash: -350, then: "Carrying people or property for pay takes more than a private certificate." } ] },
     { id: "ev-noid", fact: "docs", src: "14 CFR 61.3(a)(2)",
       q: "Renter has a pilot certificate and medical, but no photo ID.",
@@ -664,7 +664,7 @@ window.CONTENT = {
         { say: "Notify the FAA, then fly", how: "best", cash: 70, then: "After 30 days, no flying until the FAA has the new address." },
         { say: "Paperwork can wait. Go", how: "bad", cash: -250, then: "After 30 days, the certificate can't be used until they notify." } ] },
     { id: "ev-200", fact: "endorse", src: "14 CFR 61.31(f)",
-      q: "Airplane has exactly 200 horsepower. The renter has no high-performance endorsement.",
+      q: "Renter has no high-performance endorsement. Your airplane has exactly 200 horsepower.",
       picks: [
         { say: "Legal. Hand over the keys", how: "best", cash: 230, then: "High performance means more than 200 horsepower." },
         { say: "Not without the endorsement", how: "costly", cash: -90, then: "It isn't needed. The rule starts above 200 horsepower." } ] },
@@ -674,9 +674,9 @@ window.CONTENT = {
         { say: "Still good", how: "best", cash: 220, then: "It's a one-time endorsement. It doesn't expire." },
         { say: "Expired. Get a new one", how: "costly", cash: -90, then: "It's a one-time endorsement. It doesn't expire." } ] },
     { id: "ev-ground", fact: "sick", src: "14 CFR 61.53(a)",
-      q: "Medical is current. Yesterday their examiner said a new condition disqualifies them.",
+      q: "Renter's medical is current. Yesterday their examiner said a new condition disqualifies them.",
       picks: [
-        { say: "No flying until it's cleared", how: "best", cash: 60, then: "Knowing about it grounds the pilot, whatever the certificate's date." },
+        { say: "No flying until it's cleared", how: "best", cash: 0, then: "Knowing about it grounds the pilot, whatever the certificate's date." },
         { say: "The medical hasn't expired. Go", how: "bad", cash: -350, then: "A known disqualifying condition grounds the pilot right away." } ] },
     { id: "ev-eight", fact: "basic", src: "14 CFR 61.113(i)(1)",
       q: "BasicMed renter wants a plane authorized for eight people. Only two are going.",
@@ -689,7 +689,7 @@ window.CONTENT = {
         { say: "Get an FAA medical first", how: "best", cash: 60, then: "BasicMed requires having held one after July 14, 2006." },
         { say: "A driver's license is enough", how: "bad", cash: -300, then: "They must have held an FAA medical after July 14, 2006." } ] },
     { id: "ev-unlogged", fact: "logbook", src: "14 CFR 61.51(a)(2)",
-      q: "Three landings yesterday, never logged. Two passengers are waiting.",
+      q: "Renter made three landings yesterday but never logged them. Two passengers are waiting.",
       picks: [
         { say: "Log them, then go", how: "best", cash: 220, then: "Flights that keep you current must be logged." },
         { say: "They happened. Just go", how: "bad", cash: -200, then: "Flights used for currency must be written down." } ] },
@@ -704,7 +704,7 @@ window.CONTENT = {
         { say: "Avionics lesson first", how: "best", cash: 160, then: "Unfamiliar avionics pull your eyes and attention inside." },
         { say: "They'll figure it out up there", how: "bad", risky: true, cash: -280, then: "Legal, but learning new avionics in flight is a real risk." } ] },
     { id: "ev-newtype", fact: "newplane", src: "FAA-H-8083-2A Ch. 2, 3",
-      q: "First time in this model. The renter wants to go at night.",
+      q: "Renter has never flown this model and wants to go at night.",
       picks: [
         { say: "Daytime checkout first", how: "best", cash: 160, then: "Unfamiliar airplane plus night stacks up risk. Take one away." },
         { say: "They're legal. Go", how: "bad", risky: true, cash: -280, then: "Legal, but two new risks at once is how trouble starts." } ] }
