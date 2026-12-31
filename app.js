@@ -90,7 +90,7 @@ function newBiz() {
   S.biz = { cash: 200, month: 2, n: 0, open: [], goal: 0, planes: [], next: 0, kinds: ["annual", "xpdr", "oil"], letter: null, later: 0, talk: 0, ev: 0, lastPaper: null, earned: 0 };
   S.biz.planes.push(newPlane(true));
 }
-const goalOf = () => { const g = C.goals[S.biz.goal]; return g || { id: "plane", cost: 5000 + 1500 * (S.biz.goal - C.goals.length + 1), name: "Another airplane", say: "The fleet keeps growing." }; };
+const goalOf = () => { const g = C.goals[S.biz.goal]; return g || { id: "plane", cost: 5000 + 1500 * (S.biz.goal - C.goals.length + 1), name: "Airplane " + (S.biz.planes.length + 1), say: "The fleet keeps growing." }; };
 
 /* what one paper on one airplane means for one trip */
 function look(q, plane, trip) {
@@ -154,6 +154,7 @@ function wearAndTear(plane, trip) {
 function turn(t) { S.biz.t = Object.assign({ phase: "ask" }, t); save(); render(); }
 function nextTurn() {
   const B = S.biz, g = goalOf();
+  if (!B.told) { B.told = true; return turn({ type: "plan" }); }
   B.n++;
   if (B.letter) { const l = B.letter; B.letter = null; return turn({ type: "letter", l }); }
   if (B.cash >= g.cost && B.n >= B.later) return turn({ type: "buy" });
@@ -228,17 +229,23 @@ function doFix(id) {
   B.cash = Math.max(0, B.cash - q.fix.cost);
   fixPaper(p, q); t.fixed.push(id); t.phase = "ask"; t.sel = null; save(); render();
 }
-const tripText = t => TRIP[t.trip].text.replace("{city}", t.city);
+const tripName = t => TRIP[t.trip].text.replace("{city}", t.city);
+const tripText = t => TRIP[t.trip].when + ". " + tripName(t);
+const when = id => `<p class="when ${id}">${esc(TRIP[id].when)}</p>`;
 
 /* ============================================================
    SCREENS
    ============================================================ */
-let quickTimer = 0, shownCash = null;
+let shownCash = null;
 function render() {
   const t = S.biz && S.biz.t;
   if (S.screen === "play" && !t) S.screen = "home";
   document.body.className = S.screen;
-  app.onclick = null; clearTimeout(quickTimer);
+  app.onclick = null;
+  const key = [S.screen, t && S.screen === "play" ? [S.biz.n, t.type, t.phase, t.shown] : ""].join();
+  if (shownKey !== null && key !== shownKey) shownAt = performance.now();
+  document.body.classList.toggle("settle", shownKey !== null && key !== shownKey);
+  shownKey = key;
   app.className = S.screen === "play" ? t.type + " " + t.phase : "";
   drawBar();
   if (S.screen === "home") home(); else if (S.screen === "more") more(); else SCREEN[t.type](t);
@@ -249,22 +256,27 @@ function drawBar() {
   if (S.screen !== "play") { bar.innerHTML = ""; shownCash = null; return; }
   const B = S.biz, g = goalOf(), full = Math.min(100, B.cash / g.cost * 100);
   if (!bar.firstChild) bar.innerHTML = '<b></b><div class="goal"><span></span><i><u></u></i></div>';
-  bar.querySelector("span").textContent = g.name + " " + $$$(g.cost);
+  bar.querySelector("span").textContent = "Next: " + g.name + " " + $$$(g.cost);
   bar.querySelector("u").style.width = full + "%";
   const el = bar.querySelector("b"), from = shownCash === null ? B.cash : shownCash, to = B.cash; shownCash = to;
   if (from === to || matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = $$$(to); return; }
   const t0 = performance.now();                      // count the money up or down
   (function step(now) { const k = Math.min(1, (now - t0) / 500); el.textContent = $$$(from + (to - from) * k); if (k < 1 && shownCash === to) requestAnimationFrame(step); })(t0);
 }
-/* anywhere on the screen moves on, but a double tap right after deciding doesn't */
-function tapOn(fn) { const t = Date.now(); app.onclick = () => { if (Date.now() - t > 350) fn(); }; }
+/* anywhere on a result screen moves on, except the very tap that opened it */
+function tapOn(fn) { const opener = window.event; app.onclick = e => { if (e !== opener) fn(); }; }
+/* A tap only counts if the finger came down after this screen had been up for a moment.
+   That way a tap meant for the last screen can never pick an answer on this one. */
+const SETTLE = 450;
+let shownKey = null, shownAt = -1e9, downAt = 0;
+document.addEventListener("pointerdown", () => { downAt = performance.now(); }, true);
+document.addEventListener("click", e => { if (e.detail > 0 && downAt < shownAt + SETTLE) { e.stopPropagation(); e.preventDefault(); } }, true);
 const CHECK = '<svg viewBox="0 0 62 62"><circle cx="31" cy="31" r="29" fill="#00693B"/><path d="M17 32l10 10 19-21" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const WARN = '<svg viewBox="0 0 62 62"><path d="M31 5 59 55H3Z" fill="#0A1420" stroke="#0A1420" stroke-width="5" stroke-linejoin="round"/><path d="M31 22v16M31 46.500v.5" stroke="#FFC90E" stroke-width="7" stroke-linecap="round"/></svg>';
 
 function home() {
   const B = S.biz;
-  app.innerHTML = `<div class="mid cover">${B ? `<p class="kicker">${B.planes.length} ${B.planes.length === 1 ? "AIRPLANE" : "AIRPLANES"}</p><p class="tail">${$$$(B.cash)}</p><p class="lead">Saving for: ${esc(goalOf().name.toLowerCase())}, ${$$$(goalOf().cost)}.</p>`
-    : `<h1 class="q">You own one old airplane.</h1><p class="lead">Rent it out. Keep it legal. Grow it into a fleet.</p>`}</div>
+  app.innerHTML = `<div class="mid cover">${B ? `<p class="kicker">${B.planes.length} ${B.planes.length === 1 ? "AIRPLANE" : "AIRPLANES"}</p><p class="tail">${$$$(B.cash)}</p>` : ""}<h1 class="q">${won() ? "You built a full flight school." : esc(C.mission)}</h1>${ladder()}</div>
     <button class="big fly" id="play">PLAY</button><button class="link" id="more">Progress and backup</button>`;
   $("#play").onclick = () => {
     if (!S.biz) newBiz();
@@ -274,11 +286,18 @@ function home() {
   $("#more").onclick = () => { S.screen = "more"; save(); render(); history.pushState({ s: "more" }, ""); };
 }
 
+/* the whole game in one picture: what you're building, and which step you're on */
+function ladder() {
+  const at = S.biz ? S.biz.goal : 0;
+  return `<ol class="ladder">${C.goals.map((g, i) => `<li class="${i < at ? "done" : i === at ? "now" : ""}"><b>${i < at ? "✓" : i + 1}</b><span>${esc(g.name)}</span><em>${i < at ? "" : $$$(g.cost)}</em></li>`).join("")}</ol>`;
+}
+const won = () => S.biz && S.biz.goal >= C.goals.length;
+
 /* a flag keeps the exact words you saw, since every trip is different */
 function flagButton(id) { const on = S.flags.some(x => x.id === id); return `<button class="flag" id="flag" aria-pressed="${on}">${on ? "Flagged" : "Flag this"}</button>`; }
 function wireFlag(id, info) {
   $("#flag").onclick = e => {
-    e.stopPropagation(); clearTimeout(quickTimer);
+    e.stopPropagation();
     const i = S.flags.findIndex(x => x.id === id), on = i < 0;
     if (on) S.flags.push(Object.assign({ id, on: new Date().toISOString().slice(0, 10), acs: FACTS[info.fact].acs }, info)); else S.flags.splice(i, 1);
     save(); buzz(20); e.currentTarget.setAttribute("aria-pressed", on); e.currentTarget.textContent = on ? "Flagged" : "Flag this";
@@ -293,11 +312,15 @@ function outcome(o) {
     ${o.src ? `<div class="under"><p class="src">${esc(o.src)}</p>${flagButton(o.flag.id)}</div>` : ""}<button class="big" id="next">NEXT</button>`;
   if (o.src) wireFlag(o.flag.id, o.flag.info);
   tapOn(nextTurn);
-  if (o.quick) quickTimer = setTimeout(() => { if (!document.hidden) nextTurn(); }, 1000);
 }
 const paperFlag = (t, q, text, a) => ({ id: "paper:" + q.id + ":" + t.trip, info: { q: tripText(t) + " " + q.label + ": " + text + ". Can it go?", a, src: q.src, fact: q.fact } });
 
 const SCREEN = {
+  plan() {
+    app.innerHTML = `<div class="mid left"><p class="tag">YOUR GOAL</p><h1 class="q">${esc(C.mission)}</h1>${ladder()}<p class="lead">Legal trips earn money. Buy all ${C.goals.length} steps to win.</p></div><button class="big" id="next">LET'S GO</button>`;
+    tapOn(nextTurn);
+  },
+
   /* ---------- a trip: fly it, fix something, or turn it down ---------- */
   job(t) {
     const B = S.biz, p = B.planes[t.plane];
@@ -310,7 +333,7 @@ const SCREEN = {
       $("#undo").onclick = () => { t.phase = "ask"; t.sel = null; save(); render(); };
       return;
     }
-    app.innerHTML = `<div class="offer"><h1 class="q">${esc(tripText(t))}</h1><p class="pay ${t.rush ? "rush" : ""}">${t.rush ? "<small>RUSH</small>" : ""}${$$$(t.pay)}</p></div>
+    app.innerHTML = `<div class="offer"><div>${when(t.trip)}<h1 class="q">${esc(tripName(t))}</h1></div><p class="pay ${t.rush ? "rush" : ""}">${t.rush ? "<small>RUSH</small>" : ""}${$$$(t.pay)}</p></div>
       <p class="hint ${t.msg ? (t.msg.good ? "good" : "") : "tip"}" role="status">${t.msg ? esc(t.msg.text) : esc(p.tail) + ". Tap anything to fix it."}</p>
       <div class="files">${t.rows.map(id => { const q = PAPER[id], x = look(q, p, t.trip); return `<button class="file ${t.fixed.includes(id) ? "done" : ""}" data-f="${id}"><b>${esc(q.label)}</b><span>${esc(x.text)}</span></button>`; }).join("")}</div>
       <div class="row"><button class="choice nogo" id="no">TURN IT DOWN</button><button class="choice go" id="yes">FLY IT</button></div>`;
@@ -350,12 +373,14 @@ const SCREEN = {
     const B = S.biz, g = goalOf();
     if (t.phase === "result") {
       const met = Object.keys(FACTS).filter(id => strength(id) >= 3).length;
-      app.innerHTML = `<h1 class="stamp">${esc(t.name)}</h1><p class="lead">${esc(t.say)}</p>${board()}<p class="lead">${met ? `You now use ${met} of ${Object.keys(FACTS).length} topics like a pro.` : "Each box fills in as you make good calls."}</p><button class="big" id="next">KEEP GOING</button>`;
+      const win = t.step === C.goals.length;
+      app.innerHTML = `<h1 class="stamp">${win ? "YOU DID IT" : esc(t.name)}</h1><p class="lead">${win ? "One old airplane is now a full flight school. Keep flying to grow the fleet." : esc(t.say)}</p>
+        ${t.step <= C.goals.length ? ladder() : ""}<div class="mid left"><p class="lead">${met ? `Rules you use like a pro: <b>${met} of ${Object.keys(FACTS).length}</b>.` : "Every good call builds a rule you'll need for the checkride."}</p></div><button class="big" id="next">KEEP GOING</button>`;
       return tapOn(nextTurn);
     }
-    app.innerHTML = `<div class="mid left"><p class="tag">YOU CAN AFFORD IT</p><h1 class="q">${esc(g.name)}</h1><p class="lead">${esc(g.say)}</p></div><button class="big" id="yes">BUY IT ${$$$(-g.cost)}</button><button class="big plainbig" id="no">NOT YET</button>`;
+    app.innerHTML = `<div class="mid left"><p class="tag">${B.goal < C.goals.length ? `STEP ${B.goal + 1} OF ${C.goals.length}` : "YOU CAN AFFORD IT"}</p><h1 class="q">${esc(g.name)}</h1><p class="lead">${esc(g.say)}</p></div><button class="big" id="yes">BUY IT ${$$$(-g.cost)}</button><button class="big plainbig" id="no">NOT YET</button>`;
     $("#yes").onclick = () => {
-      t.name = g.name; t.say = g.say; B.cash -= g.cost; B.goal++;
+      t.name = g.name; t.say = g.say; B.cash -= g.cost; B.goal++; t.step = B.goal;
       if (g.id === "plane") { const p = newPlane(); B.planes.push(p); t.say = p.tail + " is yours. " + g.say; }
       else {
         B.open.push(g.id);
@@ -381,9 +406,7 @@ const SCREEN = {
     app.innerHTML = `<h1 class="q">${esc(o.q)}</h1><div class="answer" tabindex="0">${esc(o.a)}</div><div class="under"><p class="src">${esc(src)}</p>${flagButton(o.id)}</div>
       <div class="row rate"><button data-r="miss">Missed</button><button class="k" data-r="kinda">Kinda</button><button class="g" data-r="ok">Got it</button></div>`;
     wireFlag(o.id, { q: o.q, a: o.a, src, fact: o.fact });
-    const at = Date.now();
     $$("[data-r]").forEach(b => b.onclick = () => {
-      if (Date.now() - at < 350) return;
       const how = b.dataset.r, before = rec(o.fact).right; S.used[o.id] = S.biz.n; record(o.fact, how);
       const r = S.facts[o.fact]; r.talk = today(); r.right = before;      // saying it is its own step, not a flying decision
       if (how === "ok" && before >= 3 && !r.days.includes(today())) r.days = r.days.concat(today());
@@ -397,7 +420,7 @@ function jobResult(t) {
   const r = t.r, q = r.hit ? PAPER[r.hit.paper] : r.show ? PAPER[r.show.paper] : null, no = q && paperFlag(t, q, (r.hit || r.show).text, "");
   const flag = q && Object.assign(no, { info: Object.assign(no.info, { a: r.hit ? "No-go. " + q.why : r.show.edge ? "Go. It's good through the last day of this month." : "Go. " + q.legal }) });
   const row = q && [q.label, (r.hit || r.show).text];
-  if (r.kind === "paid") return outcome(r.quick && !(r.show && r.show.edge) ? { tone: "ok quick", icon: CHECK, head: t.rush ? "Rush job done" : "Clean trip", quick: true }
+  if (r.kind === "paid") return outcome(r.quick && !(r.show && r.show.edge) ? { tone: "ok quick", icon: CHECK, head: t.rush ? "Rush job done" : "Clean trip" }
     : { tone: "ok", icon: CHECK, head: r.show.edge ? "Just in time" : "Legal. Nice.", row, why: r.show.edge ? "Calendar months run through the last day of the month." : q.legal, src: r.show.edge ? q.src + "; PHAK Ch. 9" : q.src, flag });
   if (r.kind === "uneasy") { outcome({ tone: "meh", head: "Paid. But something feels off." }); return; }
   if (r.kind === "warn") return outcome({ tone: "new", head: "The FAA stops you. First one's a warning.", row, why: q.why, note: "No pay for that trip. It still needs fixing.", src: q.src, flag });

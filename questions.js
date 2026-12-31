@@ -204,13 +204,14 @@ window.CONTENT = {
 
   /* ============================================================
      TRIPS: {city} is filled in with a random Texas city.
+     "when" must always say day or night, and VFR or IFR.
      ============================================================ */
   cities: ["Dallas", "Waco", "Austin", "Houston", "San Antonio", "Tyler", "Galveston"],
   trips: [
-    { id: "day", text: "Day VFR rental to {city}.", pay: [220, 340] },
-    { id: "night", text: "Night VFR rental to {city}.", pay: [360, 500] },
-    { id: "lesson", text: "Paid 90-mile lesson. Your airplane, your instructor.", pay: [460, 640] },
-    { id: "ifr", text: "Day IFR rental to {city}, controlled airspace.", pay: [620, 880] }
+    { id: "day", when: "DAY VFR", text: "Rental to {city}.", pay: [220, 340] },
+    { id: "night", when: "NIGHT VFR", text: "Rental to {city}.", pay: [360, 500] },
+    { id: "lesson", when: "DAY VFR LESSON", text: "Paid 90-mile lesson. Your airplane, your instructor.", pay: [460, 640] },
+    { id: "ifr", when: "DAY IFR", text: "Rental to {city}, controlled airspace.", pay: [620, 880] }
   ],
 
   /* ============================================================
@@ -402,13 +403,15 @@ window.CONTENT = {
   ],
 
   /* ============================================================
-     GOALS: bought in this order. After the last one, more airplanes.
+     GOALS: the steps to win, bought in this order. After the last one,
+     you have won and can keep adding airplanes.
      ============================================================ */
+  mission: "Turn one old airplane into a full flight school.",
   goals: [
     { id: "night", cost: 900, name: "Night rentals", say: "Night trips pay more. Night rules apply." },
-    { id: "plane", cost: 1800, name: "A second airplane", say: "Twice the trips. Twice the paperwork." },
-    { id: "lesson", cost: 2600, name: "A flight school", say: "Paid lessons in your airplanes. Watch the hours." },
-    { id: "plane", cost: 3800, name: "A third airplane", say: "Another set of clocks starts running." },
+    { id: "plane", cost: 1800, name: "Second airplane", say: "Twice the trips. Twice the paperwork." },
+    { id: "lesson", cost: 2600, name: "Paid lessons", say: "Your instructors teach in your airplanes. Watch the hours." },
+    { id: "plane", cost: 3800, name: "Third airplane", say: "Another set of clocks starts running." },
     { id: "ifr", cost: 5000, name: "IFR rentals", say: "The best pay yet. The strictest paperwork." }
   ]
 };

@@ -50,7 +50,8 @@ body.home #app { padding-top: calc(16px + env(safe-area-inset-top)); }
 .kicker { font-size: 20px; font-weight: 900; margin: 0 0 6px; color: var(--sign); }
 .tail { font-size: clamp(52px, 17vw, 78px); font-weight: 900; line-height: 1; margin: 0; letter-spacing: -.02em; }
 .lead { font-size: 21px; line-height: 1.32; font-weight: 600; margin: 10px 0 0; }
-.cover .q { font-size: clamp(34px, 10.5vw, 48px); }
+.cover .q { font-size: clamp(27px, 8vw, 36px); }
+.cover .tail + .q { font-size: clamp(22px, 6.2vw, 27px); margin-top: 14px; }
 .fly { min-height: 132px; font-size: 60px; color: var(--ink); }
 .link { background: none; border: 0; padding: 12px; min-height: 48px; font-size: 17px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; align-self: center; flex: 0 0 auto; }
 .stamp { align-self: flex-start; font-size: clamp(27px, 8vw, 38px); font-weight: 900; line-height: 1; margin: 6px 0 0; padding: 10px 14px; border: 5px solid var(--go); color: var(--go); border-radius: 10px; transform: rotate(-2deg); animation: stamp .28s cubic-bezier(.2, 1.4, .5, 1); }
@@ -64,7 +65,20 @@ body.home #app { padding-top: calc(16px + env(safe-area-inset-top)); }
 .cell.s4 { color: var(--ink); border-color: var(--go); background: #A9E5C2; }
 .cell.s5 { color: #fff; border-color: var(--go); background: var(--go); }
 
+/* ---------- the goal ---------- */
+.ladder { list-style: none; margin: 16px 0 0; padding: 0; width: 100%; flex: 0 0 auto; }
+.ladder li { display: flex; align-items: center; gap: 12px; padding: 7px 10px; border-radius: 10px; font-size: 20px; font-weight: 700; line-height: 1.15; }
+.ladder b { flex: 0 0 30px; height: 30px; display: flex; align-items: center; justify-content: center; border: 2px solid currentColor; border-radius: 50%; font-size: 17px; font-weight: 900; }
+.ladder span { flex: 1 1 auto; } .ladder em { font-style: normal; font-variant-numeric: tabular-nums; }
+.ladder .now { background: var(--sign); color: var(--ink); font-weight: 900; }
+.ladder .done b { background: var(--go); border-color: var(--go); color: #fff; }
+
 /* ---------- a trip ---------- */
+.when { display: inline-block; margin: 0 0 5px; padding: 4px 10px; border-radius: 6px; border: 2px solid var(--ink); font-size: 18px; font-weight: 900; line-height: 1.1; background: #BFE3F7; color: var(--ink); }
+.when.night { background: var(--ink); color: #fff; }
+/* a new screen's buttons fade in while it ignores stray taps */
+.settle #app button { animation: settle .45s ease-in; }
+@keyframes settle { from { opacity: .35; } }
 .offer { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex: 0 0 auto; }
 .offer .q { font-size: clamp(21px, 6vw, 27px); }
 .pay { margin: 0; flex: 0 0 auto; font-size: 27px; font-weight: 900; line-height: 1.1; color: var(--go); text-align: right; }
@@ -138,8 +152,9 @@ body.more #app > * + * { margin-top: 12px; }
   #bar { padding-top: calc(7px + env(safe-area-inset-top)); padding-bottom: 7px; }
 }
 @media (max-height: 600px) {
+  .ladder { margin-top: 8px; } .ladder li { padding: 4px 8px; font-size: 17px; } .ladder b { height: 25px; flex-basis: 25px; font-size: 14px; } .when { font-size: 14px; padding: 2px 7px; margin-bottom: 3px; }
   .big { min-height: 60px; font-size: 23px; } .fly { min-height: 104px; font-size: 52px; } .pick { font-size: 18px; min-height: 64px; }
-  .q { font-size: 24px; } .offer .q { font-size: 19px; } .pay { font-size: 23px; } .hint { font-size: 14px; } .file b { font-size: 13px; } .file span { font-size: 14.5px; } .file { padding: 2px 9px; } .rate button { font-size: 18px; } .job .choice { font-size: 18px; min-height: 60px; } .job .choice.go { font-size: 23px; }
+  .q { font-size: 24px; } .offer .q { font-size: 19px; } .pay { font-size: 23px; } .hint { font-size: 14px; } .file b { font-size: 13px; } .file span { font-size: 14.5px; } .file { padding: 0 9px; } .job .files { gap: 4px; margin: 5px 0; } .job .hint { margin-top: 2px; } .rate button { font-size: 18px; } .job .choice { font-size: 18px; min-height: 60px; } .job .choice.go { font-size: 23px; }
   .fb { padding: 10px 14px; } .fb .head { font-size: 27px; } .fb .head svg { width: 42px; height: 42px; } .fb .why { font-size: 21px; margin-top: 10px; } .fb .ans { font-size: 17px; margin-top: 8px; } .cash { font-size: 44px; margin-top: 8px; }
   .exhibit { margin-top: 8px; padding: 6px 10px; } .exhibit span { font-size: 17px; } .exhibit b { font-size: 14px; } .lead { font-size: 17px; margin-top: 6px; } .stamp { font-size: 23px; padding: 7px 10px; } .cell { font-size: 12px; } .board { min-height: 160px; }
 }
