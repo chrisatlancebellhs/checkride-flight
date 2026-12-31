@@ -16,11 +16,11 @@ C.facts.forEach(f => { FACTS[f.id] = f; f.oral.forEach(o => { ORAL[o.id] = Objec
 C.papers.concat(C.pilots).forEach(p => PAPER[p.id] = p); C.events.forEach(e => EVENT[e.id] = e); C.trips.concat(C.rentals).forEach(t => TRIP[t.id] = t);
 
 /* ---------- saved state: written to the phone after every tap ---------- */
-const fresh = () => ({ v: 1, screen: "home", facts: {}, used: {}, flags: [], biz: null, log: [], at: 0, undo: null, old: null });
+const fresh = () => ({ v: 1, screen: "home", facts: {}, used: {}, flags: [], biz: null, log: [], at: 0, undo: null, old: null, via: "" });
 const valid = s => !!s && s.v === 1 && !!s.facts && typeof s.facts === "object" && Array.isArray(s.flags);
 function upgrade(s) {
   const n = fresh(); for (const k in n) if (s[k] !== undefined && s[k] !== null) n[k] = s[k];
-  if (!["home", "play", "back"].includes(n.screen)) n.screen = "home";
+  if (!["home", "play", "back", "more", "over", "menu"].includes(n.screen)) n.screen = "home";
   for (const id in n.facts) { const r = n.facts[id]; if (r.right === undefined) r.right = Math.min(3, r.lv || 0); if (!r.days) r.days = []; }
   return n;
 }
@@ -311,15 +311,14 @@ function render() {
   shownKey = key;
   app.className = S.screen === "play" ? t.type + " " + t.phase : "";
   drawBar();
-  if (S.screen === "home") home(); else if (S.screen === "more") more(); else if (S.screen === "back") back(); else if (S.screen === "over") over(); else SCREEN[t.type](t);
+  if (S.screen === "home") home(); else if (S.screen === "more") more(); else if (S.screen === "back") back(); else if (S.screen === "over") over(); else if (S.screen === "menu") menu(); else SCREEN[t.type](t);
 }
 
 /* money on the left, what you're saving for on the right */
 function drawBar() {
   if (S.screen !== "play") { bar.innerHTML = ""; shownCash = null; return; }
   const B = S.biz, g = goalOf(), full = Math.min(100, B.cash / g.cost * 100);
-  if (!bar.firstChild) { bar.innerHTML = '<b></b><div class="goal"><span></span><i><u></u></i></div><button id="look">LOOK<br>BACK</button>'; bar.querySelector("#look").onclick = () => { S.at = 0; S.screen = "back"; save(); render(); history.pushState({ s: "back" }, ""); }; }
-  bar.querySelector("#look").hidden = !S.log.length;
+  if (!bar.firstChild) { bar.innerHTML = '<b></b><div class="goal"><span></span><i><u></u></i></div><button id="menu">MENU</button>'; bar.querySelector("#menu").onclick = () => { S.via = "menu"; S.screen = "menu"; save(); render(); history.pushState({ s: "menu" }, ""); }; }
   bar.querySelector("span").textContent = g.name + " " + $$$(g.cost);
   bar.querySelector("u").style.width = full + "%";
   const el = bar.querySelector("b"), from = shownCash === null ? B.cash : shownCash, to = B.cash; shownCash = to;
@@ -338,17 +337,25 @@ document.addEventListener("click", e => { if (e.detail > 0 && downAt < shownAt +
 const CHECK = '<svg viewBox="0 0 62 62"><circle cx="31" cy="31" r="29" fill="#00693B"/><path d="M17 32l10 10 19-21" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const WARN = '<svg viewBox="0 0 62 62"><path d="M31 5 59 55H3Z" fill="#0A1420" stroke="#0A1420" stroke-width="5" stroke-linejoin="round"/><path d="M31 22v16M31 46.500v.5" stroke="#FFC90E" stroke-width="7" stroke-linecap="round"/></svg>';
 
+/* where "back" goes: to the game if you came from its menu, otherwise the first screen */
+const leave = () => { S.screen = S.via === "menu" && S.biz && S.biz.t ? "play" : "home"; if (S.screen === "home") S.via = ""; save(); render(); };
+function menu() {
+  app.innerHTML = `<div class="mid left"><h1 class="q">Menu</h1><p class="lead">Your game is saved.</p></div>
+    <button class="big plainbig" id="look" ${S.log.length ? "" : "disabled"}>LOOK BACK</button><button class="big plainbig" id="more">PROGRESS</button><button class="big plainbig" id="again">START OVER</button><button class="big" id="game">BACK TO GAME</button>`;
+  const go = s => () => { S.at = 0; S.screen = s; save(); render(); };
+  $("#look").onclick = go("back"); $("#more").onclick = go("more"); $("#again").onclick = go("over"); $("#game").onclick = leave;
+}
 function home() {
   const B = S.biz;
   app.innerHTML = `<div class="mid cover">${B ? `<p class="kicker">${B.planes.length} ${B.planes.length === 1 ? "AIRPLANE" : "AIRPLANES"}</p><p class="tail">${$$$(B.cash)}</p>` : ""}<h1 class="q">${won() ? "You built a full flight school." : esc(C.mission)}</h1>${ladder()}</div>
     <button class="big fly" id="play">PLAY</button><div class="links"><button class="link" id="more">Progress and backup</button>${B || S.old ? `<button class="link" id="again">Start over</button>` : ""}</div>`;
-  if ($("#again")) $("#again").onclick = () => { S.screen = "over"; save(); render(); history.pushState({ s: "over" }, ""); };
+  if ($("#again")) $("#again").onclick = () => { S.via = ""; S.screen = "over"; save(); render(); history.pushState({ s: "over" }, ""); };
   $("#play").onclick = () => {
     if (!S.biz) newBiz();
     S.screen = "play"; history.pushState({ s: "play" }, "");
     if (!S.biz.t) nextTurn(); else { save(); render(); }
   };
-  $("#more").onclick = () => { S.screen = "more"; save(); render(); history.pushState({ s: "more" }, ""); };
+  $("#more").onclick = () => { S.via = ""; S.screen = "more"; save(); render(); history.pushState({ s: "more" }, ""); };
 }
 
 /* the whole game in one picture: what you're building, and which step you're on */
@@ -524,7 +531,7 @@ function more() {
     <button class="plain" id="out">Save a backup file</button><button class="plain" id="in">Load a backup file</button><input type="file" id="file" accept=".json,application/json" hidden>
     <p class="note" id="note" role="status">${saveFailed ? "This phone is blocking saves. Turn off private browsing." : ""}</p><button class="big" id="back">BACK</button>`;
   const note = t => { $("#note").textContent = t; $("#note").scrollIntoView({ block: "nearest" }); };
-  $("#back").onclick = () => { S.screen = "home"; save(); render(); };
+  $("#back").onclick = leave;
   $$("[data-un]").forEach(b => b.onclick = () => { S.flags = S.flags.filter(x => x.id !== b.dataset.un); save(); render(); });
   if ($("#share")) $("#share").onclick = async () => {
     const text = flagText();
@@ -570,21 +577,22 @@ function over() {
   const B = S.biz, old = S.old;
   app.innerHTML = `<div class="mid left"><h1 class="q">${B ? "Start over with one old airplane?" : "Bring your old business back?"}</h1><p class="lead">${B ? `Your ${$$$(B.cash)} and ${plural(B.planes.length, "airplane")} go away. What you've learned stays.` : "Pick up right where you left it."}</p></div>
     ${B ? `<button class="big" id="yes">START OVER</button>` : ""}${old ? `<button class="big plainbig" id="old">BRING BACK MY OLD ${$$$(old.cash)} BUSINESS</button>` : ""}<button class="big plainbig" id="no">NEVER MIND</button>`;
-  const open = b => { S.old = S.biz; S.biz = b; S.undo = null; S.screen = "home"; save(); buzz(40); render(); };
+  const open = b => { S.old = S.biz; S.biz = b; S.undo = null; S.via = ""; S.screen = "home"; save(); buzz(40); render(); };
   if ($("#yes")) $("#yes").onclick = () => open(null);
   if ($("#old")) $("#old").onclick = () => open(old);
-  $("#no").onclick = () => { S.screen = "home"; save(); render(); };
+  $("#no").onclick = leave;
 }
 
 /* ---------- start up ---------- */
-window.addEventListener("popstate", () => { if (S.screen !== "home") { S.screen = S.screen === "back" ? "play" : "home"; save(); render(); } });
+window.addEventListener("popstate", () => { if (S.screen === "home") return; if (S.screen === "play") S.via = ""; leave(); });
 document.addEventListener("visibilitychange", () => { if (document.hidden) save(); else if (S.screen === "play") render(); });
-if (["more", "over"].includes(S.screen)) S.screen = "home";
+if (["more", "over", "menu"].includes(S.screen)) S.screen = S.via === "menu" && S.biz && S.biz.t ? "play" : "home";
 render();
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 if ("serviceWorker" in navigator) {
-  // a newer version finished downloading: switch to it, but never in the middle of play
-  navigator.serviceWorker.addEventListener("message", e => { if (e.data === "updated" && S.screen === "home") location.reload(); });
+  // a newer version finished downloading: switch to it on the first screen, or in a game you just
+  // opened and haven't touched yet (it comes back to the same spot). Never while you are playing
+  navigator.serviceWorker.addEventListener("message", e => { if (e.data === "updated" && (S.screen === "home" || !downAt)) location.reload(); });
   navigator.serviceWorker.register("sw.js").then(r => { if (r.active && navigator.onLine) r.active.postMessage("refresh"); }).catch(() => {});
 }
 window.__test = { state: () => S, render, nextTurn, look, strength, newBiz, PAPER, EVENT, ORAL, FACTS, subject, papersFor: t => t.renter ? renterPapers(t.renter, t.trip) : active() };   // used only by tests/play.js

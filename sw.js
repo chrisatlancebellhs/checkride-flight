@@ -1,6 +1,6 @@
 /* Offline support. The saved copy opens instantly, even with no signal.
    When online, a complete fresh copy is fetched in the background and
-   used right away on the home screen, or the next time the app is opened. It is all or nothing, so a weak
+   used right away if you have not started tapping, or the next time the app is opened. It is all or nothing, so a weak
    signal can never leave a half-updated game. */
 const CACHE = "checkride-flight";
 const FILES = ["./", "index.html", "style.css", "questions.js", "app.js",
