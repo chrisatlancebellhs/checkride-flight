@@ -10,6 +10,7 @@
 
    WHAT IS IN HERE
      facts    the topics, plus the out-loud examiner questions
+              (more is the plain explanation behind the round i button)
      trips    the kinds of rentals and lessons
      papers   everything on an airplane that can expire or break
      rentals  renters who walk in, and "pilots", what to check on them
@@ -32,6 +33,7 @@ window.CONTENT = {
   facts: [
     { id: "xpdr", name: "Transponder", acs: "PA.I.B.K1b", weak: true,
       learn: "The transponder must be tested every 24 calendar months.",
+      more: "The rule is about using the transponder, so it covers VFR flights too. Calendar months run through the end of the month: a test done March 5, 2026 is good through March 31, 2028. Don't mix it up with the altimeter and static test. That one also lasts 24 calendar months, but it's for IFR.",
       src: "14 CFR 91.413(a)",
       oral: [
         { id: "xpdr-oral1",
@@ -43,6 +45,7 @@ window.CONTENT = {
 
     { id: "altim", name: "Altimeter test", acs: "PA.I.B.K1b", weak: true,
       learn: "IFR needs the altimeter and static system tested every 24 calendar months.",
+      more: "This test makes sure the altimeter and static system read correctly. It's required to fly IFR in controlled airspace, so an expired one doesn't stop a VFR flight. The transponder test is separate, and that one does apply to VFR.",
       src: "14 CFR 91.411(a)",
       oral: [
         { id: "altim-oral1",
@@ -54,6 +57,7 @@ window.CONTENT = {
 
     { id: "annual", name: "Annual", acs: "PA.I.B.K1b", weak: true,
       learn: "An annual is good for 12 calendar months.",
+      more: "Go to the month of the last annual, then to the same month a year later. It's good through the last day of that month. Done July 8, 2026? Good through July 31, 2027. Once it runs out, you can't fly, not even to the mechanic, without a special flight permit.",
       src: "14 CFR 91.409(a); PHAK Ch. 9",
       watch: "91.409 was reworded effective January 11, 2027. The 12 calendar month limit did not change.",
       oral: [
@@ -66,6 +70,7 @@ window.CONTENT = {
 
     { id: "hundred", name: "100-hour", acs: "PA.I.B.K1b", weak: true,
       learn: "Flying for hire, or a rented trainer with instructor, needs 100-hour inspections.",
+      more: "Two cases need it: carrying people for hire, and giving instruction for hire in an airplane the instructor or school provides. It counts flight hours, not months. You may go up to 10 hours over, only to reach the place that does the inspection, and those extra hours come off the next 100. An annual can count as a 100-hour. A 100-hour can't count as an annual, unless someone authorized to do annuals does it and enters it as one.",
       src: "14 CFR 91.409(b)",
       watch: "91.409 was reworded effective January 11, 2027. The 100-hour rule for these flights did not change.",
       oral: [
@@ -78,6 +83,7 @@ window.CONTENT = {
 
     { id: "elt", name: "ELT check", acs: "PA.I.B.K1b", weak: true,
       learn: "The ELT must be inspected every 12 calendar months.",
+      more: "The ELT is the emergency beacon. There are two separate clocks. The inspection is every 12 calendar months. The battery has its own limits: more than 1 hour of use, or half its useful life. If the ELT is taken out for repair, you may fly up to 90 days with a log entry and a placard.",
       src: "14 CFR 91.207(d)",
       oral: [
         { id: "elt-oral1",
@@ -89,6 +95,7 @@ window.CONTENT = {
 
     { id: "eltbat", name: "ELT battery", acs: "PA.I.B.K1b", weak: true,
       learn: "Replace the ELT battery after 1 hour's use or half its life.",
+      more: "Whichever comes first: more than 1 hour of total use, or half its useful life gone. The hour adds up over time, so several short accidental activations can count. The new date must be marked on the ELT and entered in the records.",
       src: "14 CFR 91.207(c)",
       oral: [
         { id: "eltbat-oral",
@@ -97,6 +104,7 @@ window.CONTENT = {
 
     { id: "aviate", name: "AV1ATE", acs: "PA.I.B.K1b", weak: true,
       learn: "AV1ATE lists the inspections: Annual, VOR, 100-hour, Altimeter, Transponder, ELT.",
+      more: "A memory trick for the inspections. Annual: 12 calendar months. VOR: 30 days, IFR use only. 100-hour: for hire. Altimeter and static: 24 calendar months, IFR. Transponder: 24 calendar months, whenever you use it. ELT: 12 calendar months. For a personal VFR day, think annual, transponder and ELT.",
       src: "14 CFR 91.171, 91.207, 91.409, 91.411, 91.413",
       oral: [
         { id: "aviate-oral",
@@ -105,6 +113,7 @@ window.CONTENT = {
 
     { id: "inop", name: "Broken items", acs: "PA.I.B.K3a", weak: true,
       learn: "Something's broken? First ask: does any rule require it for this flight?",
+      more: "With no Minimum Equipment List, ask four questions. Is it part of the day VFR equipment the airplane was certified with? Is it required by the equipment list or Kinds of Operations list? Does 91.205 or another rule require it for this flight? Does an AD require it? One yes means no-go. All no? Remove or deactivate it, placard it, and a pilot or mechanic decides it isn't a hazard.",
       src: "14 CFR 91.213(d), 91.205(b)-(c)",
       oral: [
         { id: "inop-oral1",
@@ -119,6 +128,7 @@ window.CONTENT = {
 
     { id: "equip", name: "VFR equipment", acs: "PA.I.B.K3", weak: true,
       learn: "91.205 lists required VFR equipment. Night adds more to the day list.",
+      more: "Paragraph (b) is day VFR. Paragraph (c) is night VFR, which means everything for day plus a few more items. So the same broken part can be fine at noon and a no-go at night. Position lights are the classic example.",
       src: "14 CFR 91.205(b)-(c)",
       oral: [
         { id: "equip-oral",
@@ -127,6 +137,7 @@ window.CONTENT = {
 
     { id: "flaps", name: "FLAPS", acs: "PA.I.B.K3", weak: false,
       learn: "Night adds FLAPS: Fuses, Landing light, Anticollision, Position lights, Source of power.",
+      more: "Night needs all the day equipment plus FLAPS. Two details get missed. The landing light is only required if the flight is for hire. The spare fuses must be where the pilot can reach them in flight.",
       src: "14 CFR 91.205(c)",
       oral: [
         { id: "flaps-oral",
@@ -135,6 +146,7 @@ window.CONTENT = {
 
     { id: "tomato", name: "TOMATO FLAMES", acs: "PA.I.B.K3", weak: false,
       learn: "A TOMATO FLAMES covers the main day VFR equipment. Learn it in chunks.",
+      more: "Three small groups are easier than one long list. Engine: tachometer, oil pressure, oil temperature, and temperature or manifold pressure where they apply. Flying: airspeed, altimeter, compass. The rest: fuel gauges, landing gear indicator, safety belts, anticollision lights and ELT. Some depend on the airplane, so read the exact words below.",
       src: "14 CFR 91.205(b)",
       oral: [
         { id: "tomato-oral",
@@ -143,6 +155,7 @@ window.CONTENT = {
 
     { id: "arrow", name: "ARROW", acs: "PA.I.B.K1a", weak: false,
       learn: "ARROW lists the papers that go with the airplane.",
+      more: "ARROW is the paperwork that stays with the airplane, not the pilot. The radio license is mainly for flights outside the United States. Operating limitations can be the flight manual, placards, or instrument markings. Weight and balance must be the current one for this exact airplane.",
       src: "14 CFR 91.203, 91.9; 47 CFR 87.18; AFH Ch. 2",
       oral: [
         { id: "arrow-oral1",
@@ -151,6 +164,7 @@ window.CONTENT = {
 
     { id: "certloc", name: "Certificate spot", acs: "PA.I.B.S1", weak: false,
       learn: "Display the airworthiness certificate at the cabin or cockpit entrance.",
+      more: "Having it aboard isn't enough. It must be displayed at the cabin or cockpit entrance so passengers or crew can read it. The registration must be aboard too, but it doesn't have the same display rule.",
       src: "14 CFR 91.203(b)",
       oral: [
         { id: "certloc-oral",
@@ -159,6 +173,7 @@ window.CONTENT = {
 
     { id: "expire", name: "Registration", acs: "PA.I.B.K1a", weak: false,
       learn: "Registration lasts seven years. A standard airworthiness certificate has no set date.",
+      more: "Registration has a date: seven years after the last day of the month it was issued. A standard airworthiness certificate has no date. It stays good as long as the airplane is maintained under the rules and registered in the United States.",
       src: "14 CFR 47.40(a), 21.181(a)",
       oral: [
         { id: "expire-oral",
@@ -167,6 +182,7 @@ window.CONTENT = {
 
     { id: "who", name: "Who decides", acs: "PA.I.B.K1e", weak: false,
       learn: "Owner or operator keeps it airworthy. The PIC decides if it's safe today.",
+      more: "Two people, two jobs. The owner or operator is primarily responsible for keeping the airplane airworthy, including ADs. The pilot in command decides whether it's safe to fly today, and must stop the flight if something unairworthy happens.",
       src: "14 CFR 91.403(a), 91.7(b)",
       watch: "Other paragraphs of 91.403 were reworded effective January 11, 2027. Paragraph (a) did not change.",
       oral: [
@@ -179,6 +195,7 @@ window.CONTENT = {
 
     { id: "ad", name: "ADs", acs: "PA.I.B.K1c", weak: false,
       learn: "An Airworthiness Directive is a legal rule. You must comply.",
+      more: "An AD is a rule, so you must comply. An SAIB, a Special Airworthiness Information Bulletin, only gives information and advice. If an AD applies to your airplane and isn't done, the airplane can't legally fly.",
       src: "14 CFR 39.3, 39.7; FAA SAIB page",
       oral: [
         { id: "ad-oral1",
@@ -190,6 +207,7 @@ window.CONTENT = {
 
     { id: "permit", name: "Ferry permit", acs: "PA.I.B.K1d", weak: false,
       learn: "A special flight permit covers an unairworthy plane that can fly safely.",
+      more: "People also call it a ferry permit. It's for an airplane that doesn't meet every requirement right now but can still fly safely. Common reasons are flying to a place for repairs or maintenance, or getting out of danger, like a storm. You ask the FAA first, then follow the limits on the permit.",
       src: "14 CFR 21.197(a)",
       oral: [
         { id: "permit-oral",
@@ -198,6 +216,7 @@ window.CONTENT = {
 
     { id: "prevent", name: "DIY upkeep", acs: "PA.I.B.K2", weak: false,
       learn: "You may do listed preventive maintenance on a plane you own or operate.",
+      more: "Part 43 has an actual list of what counts as preventive maintenance. If the job isn't on the list, a pilot can't do it alone. It has to be an airplane you own or operate. Then you write it down: the work, the date, your signature, certificate number and kind of certificate.",
       src: "14 CFR 43.3(g), 43.7(f), Part 43 App. A(c)",
       oral: [
         { id: "prevent-oral1",
@@ -210,6 +229,7 @@ window.CONTENT = {
     /* ---------- Pilot Qualifications (ACS Area I, Task A) ---------- */
     { id: "review", name: "Flight review", acs: "PA.I.A.K1", weak: false,
       learn: "You need a flight review every 24 calendar months to act as PIC.",
+      more: "You need one within 24 calendar months to act as pilot in command, even alone. It's at least 1 hour of ground and 1 hour of flight with an instructor. Passing a checkride for a new certificate or rating in that time counts instead. So your private checkride starts your first clock.",
       src: "14 CFR 61.56(c)",
       oral: [
         { id: "review-oral1", src: "14 CFR 61.56(a), (c)",
@@ -221,6 +241,7 @@ window.CONTENT = {
 
     { id: "med", name: "Medical", acs: "PA.I.A.K3", weak: true,
       learn: "A third-class medical lasts 60 calendar months, or 24 from age 40.",
+      more: "What matters is your age on the day of the exam, not your age today. Under 40, a third-class lasts 60 calendar months. At 40 or older, 24. It ends on the last day of the month. A first or second-class medical lasts just as long when you're only using private privileges.",
       src: "14 CFR 61.23(d)(3)",
       oral: [
         { id: "med-oral1",
@@ -232,6 +253,7 @@ window.CONTENT = {
 
     { id: "pax", name: "Passengers", acs: "PA.I.A.K1", weak: false,
       learn: "Passengers need you to have 3 takeoffs and landings in 90 days.",
+      more: "Three takeoffs and three landings in the last 90 days, as the only one on the controls, in the same category and class. It's 90 days, not calendar months. The rule protects passengers, so you can fly alone to get current. In a tailwheel airplane, the landings must be to a full stop.",
       src: "14 CFR 61.57(a)",
       oral: [
         { id: "pax-oral1",
@@ -243,6 +265,7 @@ window.CONTENT = {
 
     { id: "nightpax", name: "Night landings", acs: "PA.I.A.K1", weak: true,
       learn: "Night passengers need 3 takeoffs and 3 full-stop landings at night.",
+      more: "This rule has its own meaning of night. For carrying passengers, it starts 1 hour after sunset and ends 1 hour before sunrise. The three landings must be to a full stop, in that time window. Touch-and-goes don't count.",
       src: "14 CFR 61.57(b)",
       oral: [
         { id: "nightpax-oral1",
@@ -254,6 +277,7 @@ window.CONTENT = {
 
     { id: "docs", name: "What to carry", acs: "PA.I.A.K4", weak: false,
       learn: "Carry your pilot certificate, photo ID, and medical on every flight.",
+      more: "Three things: pilot certificate, photo ID and medical. They can be on you or where you can reach them in the airplane. With BasicMed, your driver's license stands in for the medical. If you move, you have 30 days to tell the FAA your new address.",
       src: "14 CFR 61.3(a), (c)",
       oral: [
         { id: "docs-oral1",
@@ -268,6 +292,7 @@ window.CONTENT = {
 
     { id: "pay", name: "Sharing costs", acs: "PA.I.A.K2", weak: false,
       learn: "A private pilot can't fly for pay, and must cover a full share.",
+      more: "A private pilot can split costs but not make money. You must pay at least your equal share, and only fuel, oil, airport fees and rental can be split. Three people aboard means you pay at least one third. A work trip is allowed if the flying is only incidental to the job and you aren't carrying people or property for pay.",
       src: "14 CFR 61.113(a), (c)",
       oral: [
         { id: "pay-oral1",
@@ -279,6 +304,7 @@ window.CONTENT = {
 
     { id: "endorse", name: "Endorsements", acs: "PA.I.A.K2", weak: false,
       learn: "Over 200 horsepower needs a one-time high-performance endorsement.",
+      more: "High performance means an engine of more than 200 horsepower. Exactly 200 doesn't count. Complex is a different endorsement: retractable gear, flaps and a controllable propeller. Both are one-time logbook endorsements that don't expire.",
       src: "14 CFR 61.31(f)",
       oral: [
         { id: "endorse-oral1",
@@ -290,6 +316,7 @@ window.CONTENT = {
 
     { id: "sick", name: "Fit to fly", acs: "PA.I.A.K3", weak: false,
       learn: "A medical condition can ground you even with a current medical certificate.",
+      more: "A medical certificate says you were fit on exam day. If you know, or have reason to know, about a condition or medicine that would keep you from qualifying, you can't act as pilot in command. It doesn't matter what date is on the certificate.",
       src: "14 CFR 61.53(a)",
       oral: [
         { id: "sick-oral",
@@ -298,6 +325,7 @@ window.CONTENT = {
 
     { id: "basic", name: "BasicMed", acs: "PA.I.A.K5", weak: false,
       learn: "BasicMed needs a course every 24 calendar months, an exam every 48.",
+      more: "BasicMed lets you keep flying without renewing your FAA medical. It isn't a way to skip your first one. You must have held an FAA medical at some point after July 14, 2006. That date is written into the rule and never moves. The medical can be expired, but it can't have been suspended or revoked. After that: a driver's license, a course every 24 calendar months, and a doctor's exam every 48.",
       src: "14 CFR 61.23(c)(3)",
       oral: [
         { id: "basic-oral1",
@@ -309,6 +337,7 @@ window.CONTENT = {
 
     { id: "logbook", name: "Logbook", acs: "PA.I.A.K1", weak: false,
       learn: "Log the training and currency you need. You needn't carry your logbook.",
+      more: "You only have to log what you use: training and experience for a certificate or rating, a flight review, and the flights that keep you current. An unlogged landing doesn't count toward carrying passengers. As a private pilot you don't have to carry your logbook, but you must show it if the FAA asks.",
       src: "14 CFR 61.51(a), (i)",
       watch: "The FAA has a published future change to 61.51. Recheck this one before your checkride.",
       oral: [
@@ -321,6 +350,7 @@ window.CONTENT = {
 
     { id: "ready", name: "Legal vs ready", acs: "PA.I.A.R1", weak: false,
       learn: "Current means legal. Proficient means you can handle today's flight.",
+      more: "Current is about the calendar: you met the FAA's minimums. Proficient is about skill: you can handle what you expect today. Three calm landings two months ago make you current. They don't make you ready for a gusty crosswind.",
       src: "FAA-H-8083-2A Ch. 3",
       oral: [
         { id: "ready-oral",
@@ -329,6 +359,7 @@ window.CONTENT = {
 
     { id: "newplane", name: "New airplane", acs: "PA.I.A.R2", weak: false,
       learn: "Unfamiliar airplanes and avionics are a risk, even when you're legal.",
+      more: "Nothing illegal here, just risk. Things you haven't used before take your attention when you need it most. The FAA suggests raising your personal limits in an unfamiliar airplane, and changing one new thing at a time is a good habit.",
       src: "FAA-H-8083-2A Ch. 2, 3",
       oral: [
         { id: "newplane-oral",
@@ -336,109 +367,142 @@ window.CONTENT = {
           a: "I treat it as a real risk. I'd study the handbook and avionics guide, fly with an instructor who knows it, and stick to easy conditions until I can use it without staring inside." } ] },
 
     /* ---------- weather, ACS Area I Task C ---------- */
-    { id: "ceiling", name: "Ceiling", acs: "PA.I.C.K2a", weak: true, learn: "A ceiling is the lowest broken or overcast layer.", src: "Aviation Weather Handbook 24.4.3.9",
+    { id: "ceiling", name: "Ceiling", acs: "PA.I.C.K2a", weak: true, learn: "A ceiling is the lowest broken or overcast layer.",
+      more: "Read the sky from left to right and stop at the first BKN, OVC or VV. That's the ceiling. FEW and SCT never count, because at least half the sky is still open. VV appears when fog or something else hides the whole sky.", src: "Aviation Weather Handbook 24.4.3.9",
       oral: [
         { id: "ceiling-oral1", q: "What counts as a ceiling?", a: "The lowest broken or overcast layer. If the sky is totally hidden, like in fog, the vertical visibility is the ceiling. Few and scattered layers don't count." },
         { id: "ceiling-oral2", q: "Read this sky for me: SCT015 BKN028 OVC050. What's the ceiling?", a: "2,800 feet above the ground. The broken layer is the lowest one that counts. The scattered layer at 1,500 isn't a ceiling." } ] },
-    { id: "height", name: "Cloud heights", acs: "PA.I.C.K2a", learn: "METAR cloud heights are above the ground, in hundreds of feet.", src: "Aviation Weather Handbook 24.4.3.9",
+    { id: "height", name: "Cloud heights", acs: "PA.I.C.K2a", learn: "METAR cloud heights are above the ground, in hundreds of feet.",
+      more: "The number is in hundreds of feet above the ground at that airport: 012 is 1,200 feet. Your altimeter shows feet above sea level. To know what it will read at the cloud base, add the airport's elevation.", src: "Aviation Weather Handbook 24.4.3.9",
       oral: [
         { id: "height-oral1", q: "Are cloud heights in a METAR above the ground or above sea level?", a: "Above the ground, in hundreds of feet. My altimeter reads above sea level, so I add the field elevation to compare them." } ] },
-    { id: "vismin", name: "Class D weather", acs: "PA.I.C.R1", weak: true, learn: "VFR in Class D needs 3 miles and a 1,000-foot ceiling.", src: "14 CFR 91.155(c), (d)",
+    { id: "vismin", name: "Class D weather", acs: "PA.I.C.R1", weak: true, learn: "VFR in Class D needs 3 miles and a 1,000-foot ceiling.",
+      more: "Around a Class D airport you need both numbers: at least 3 miles visibility and at least a 1,000-foot ceiling. One good number doesn't fix a bad one. ATC can sometimes give a special VFR clearance below that. You also have to keep your distance from clouds.", src: "14 CFR 91.155(c), (d)",
       oral: [
         { id: "vismin-oral1", q: "What weather do you need to take off VFR from a Class D airport?", a: "At least 3 statute miles of ground visibility, and a ceiling of at least 1,000 feet to fly beneath it. The exception is a special VFR clearance." } ] },
-    { id: "cats", name: "Flight categories", acs: "PA.I.C.R1", learn: "Marginal VFR is a 1,000 to 3,000 foot ceiling, or 3 to 5 miles.", src: "AIM 7-1-7; FAA-H-8083-2A Fig. 2-1",
+    { id: "cats", name: "Flight categories", acs: "PA.I.C.R1", learn: "Marginal VFR is a 1,000 to 3,000 foot ceiling, or 3 to 5 miles.",
+      more: "The worse number wins. A 10-mile day with an 800-foot ceiling is IFR. Marginal VFR is 1,000 to 3,000 feet, or 3 to 5 miles. VFR needs both: above 3,000 feet and more than 5 miles.", src: "AIM 7-1-7; FAA-H-8083-2A Fig. 2-1",
       oral: [
         { id: "cats-oral1", q: "What is marginal VFR?", a: "A ceiling of 1,000 to 3,000 feet, or visibility of 3 to 5 miles, or both. It can be legal and still be a poor idea for me." } ] },
-    { id: "wxwind", name: "METAR wind", acs: "PA.I.C.K2a", weak: true, learn: "METAR wind is where it blows from, in true degrees.", src: "Aviation Weather Handbook 24.4.3.5; AIM 7-1-10",
+    { id: "wxwind", name: "METAR wind", acs: "PA.I.C.K2a", weak: true, learn: "METAR wind is where it blows from, in true degrees.",
+      more: "The first three digits are where the wind comes from. The next two are the speed in knots. G is the gust. If you read it, it's true north. If you hear it on the ATIS or AWOS, it's magnetic, like your runway numbers.", src: "Aviation Weather Handbook 24.4.3.5; AIM 7-1-10",
       oral: [
         { id: "wxwind-oral1", q: "Read this wind: 22015G25KT. Is it true or magnetic?", a: "From 220 degrees at 15 knots, gusting to 25. It's true north in a printed METAR. The ATIS and AWOS voice give magnetic." } ] },
-    { id: "codes", name: "Weather codes", acs: "PA.I.C.K2a", weak: true, learn: "BR is mist, FG is fog, RA is rain, TS is thunderstorm.", src: "Aviation Weather Handbook 24.4.3.8",
+    { id: "codes", name: "Weather codes", acs: "PA.I.C.K2a", weak: true, learn: "BR is mist, FG is fog, RA is rain, TS is thunderstorm.",
+      more: "Learn the building blocks. RA rain, SN snow, DZ drizzle, FG fog, BR mist, HZ haze, TS thunderstorm, SH showers, FZ freezing. A plus sign is heavy, a minus sign is light, nothing is moderate. VC means 5 to 10 miles from the airport.", src: "Aviation Weather Handbook 24.4.3.8",
       oral: [
         { id: "codes-oral1", q: "What does +TSRA BR mean in a METAR?", a: "A thunderstorm with heavy rain, and mist. The plus sign means heavy, a minus sign means light, and no sign means moderate." } ] },
-    { id: "zulu", name: "Zulu time", acs: "PA.I.C.K2a", learn: "Weather reports use Zulu time. Texas is 6 hours behind in winter.", src: "Aviation Weather Handbook 24.4.3.3; AIM 4-2-12",
+    { id: "zulu", name: "Zulu time", acs: "PA.I.C.K2a", learn: "Weather reports use Zulu time. Texas is 6 hours behind in winter.",
+      more: "The first two digits are the day of the month, the next four are the time. Zulu is one clock for the whole world. In Texas, subtract 6 hours in winter and 5 hours during daylight time.", src: "Aviation Weather Handbook 24.4.3.3; AIM 4-2-12",
       oral: [
         { id: "zulu-oral1", q: "A METAR is stamped 121855Z. When was it taken?", a: "The 12th of the month at 1855 Zulu. In Central Standard Time that's 6 hours earlier, 12:55 PM." } ] },
-    { id: "spread", name: "Fog warning", acs: "PA.I.C.K3j", weak: true, learn: "When temperature and dewpoint are close, expect fog.", src: "Aviation Weather Handbook 18.1.1",
+    { id: "spread", name: "Fog warning", acs: "PA.I.C.K3j", weak: true, learn: "When temperature and dewpoint are close, expect fog.",
+      more: "Dewpoint is how cool the air must get before its water starts to turn into droplets. When the two numbers meet, you get fog or low cloud. Fog seldom forms when they're more than 2 degrees Celsius apart. Evenings are the time to watch, because the air is cooling.", src: "Aviation Weather Handbook 18.1.1",
       oral: [
         { id: "spread-oral1", q: "The METAR shows 14/13 at sunset. Why do you care?", a: "Temperature and dewpoint are nearly the same, so fog may form as the air cools tonight. Fog seldom forms when the spread is more than 2 degrees Celsius." } ] },
-    { id: "taf", name: "TAF: FM", acs: "PA.I.C.K2c", weak: true, learn: "FM means all the weather after it replaces what came before.", src: "Aviation Weather Handbook 27.4.2.10.1",
+    { id: "taf", name: "TAF: FM", acs: "PA.I.C.K2c", weak: true, learn: "FM means all the weather after it replaces what came before.",
+      more: "FM means “from.” It's a full reset: wind, visibility, weather and clouds all start over at that time. The six digits are the day, then the Zulu time. To use a TAF, find the last FM before you land. That line is your weather.", src: "Aviation Weather Handbook 27.4.2.10.1",
       oral: [
         { id: "taf-oral1", q: "What does FM151800 mean in a TAF?", a: "From the 15th at 1800 Zulu, the prevailing weather changes quickly. Everything after it replaces the forecast before it." },
         { id: "taf-oral2", q: "What area and time does a TAF cover?", a: "One airport, usually for 24 or 30 hours. The valid period is in the first line, like 1512/1612. They're issued four times a day." } ] },
-    { id: "tempo", name: "TAF: TEMPO", acs: "PA.I.C.K2c", weak: true, learn: "TEMPO means brief changes, an hour or less each time.", src: "Aviation Weather Handbook 27.4.2.10.2, 27.4.2.10.3",
+    { id: "tempo", name: "TAF: TEMPO", acs: "PA.I.C.K2c", weak: true, learn: "TEMPO means brief changes, an hour or less each time.",
+      more: "TEMPO is a visitor. It's more likely than not to show up, but stays an hour or less each time. PROB30 is a 30 percent chance of storms or other precipitation in that window. Both sit on top of the main forecast. They don't replace it like FM does.", src: "Aviation Weather Handbook 27.4.2.10.2, 27.4.2.10.3",
       oral: [
         { id: "tempo-oral1", q: "What's the difference between TEMPO and PROB30 in a TAF?", a: "TEMPO is a temporary change, more than 50 percent likely, lasting an hour or less each time. PROB30 is a 30 percent chance of storms or precipitation." } ] },
-    { id: "fb", name: "Winds aloft", acs: "PA.I.C.K2e", learn: "Winds aloft give true direction, speed, then temperature.", src: "Aviation Weather Handbook 27.2.1.1.1",
+    { id: "fb", name: "Winds aloft", acs: "PA.I.C.K2e", learn: "Winds aloft give true direction, speed, then temperature.",
+      more: "Take 2130-06. The first two digits are the direction in tens: 210 degrees true. The next two are the speed: 30 knots. The last part is Celsius: minus 6. 9900 means light and variable. There's no temperature given close to the ground.", src: "Aviation Weather Handbook 27.2.1.1.1",
       oral: [
         { id: "fb-oral1", q: "Winds aloft say 2425+08 at 6,000 feet. Read it.", a: "From 240 degrees true at 25 knots, plus 8 degrees Celsius. 9900 would mean light and variable." } ] },
-    { id: "airmet", name: "AIRMET", acs: "PA.I.C.K2g", weak: true, learn: "AIRMETs: Sierra for low visibility, Tango for turbulence, Zulu for ice.", src: "AIM 7-1-6",
+    { id: "airmet", name: "AIRMET", acs: "PA.I.C.K2g", weak: true, learn: "AIRMETs: Sierra for low visibility, Tango for turbulence, Zulu for ice.",
+      more: "Sierra, Tango, Zulu. Sierra: you can't see (IFR conditions and hidden mountains). Tango: turbulence, plus surface winds over 30 knots. Zulu: icing and freezing levels. These are moderate hazards, which matter most to small airplanes and VFR pilots. Step up from AIRMET and you get a SIGMET.", src: "AIM 7-1-6",
       oral: [
         { id: "airmet-oral1", q: "What are the three AIRMETs, and what does each cover?", a: "Sierra: IFR conditions and mountains hidden by weather. Tango: moderate turbulence and surface winds over 30 knots. Zulu: moderate icing and freezing levels." },
         { id: "airmet-oral2", q: "Who should care about AIRMETs?", a: "Every pilot, but especially VFR pilots in light airplanes. They cover hazards below SIGMET strength." } ] },
-    { id: "sigmet", name: "SIGMET", acs: "PA.I.C.K2g", weak: true, learn: "A SIGMET warns of severe icing or turbulence without thunderstorms.", src: "AIM 7-1-6",
+    { id: "sigmet", name: "SIGMET", acs: "PA.I.C.K2g", weak: true, learn: "A SIGMET warns of severe icing or turbulence without thunderstorms.",
+      more: "Think of steps. AIRMET is moderate. SIGMET is severe, but not from thunderstorms: severe icing, severe turbulence, big dust storms, volcanic ash. Convective SIGMET is for dangerous thunderstorms. A SIGMET matters to every airplane, not just small ones.", src: "AIM 7-1-6",
       oral: [
         { id: "sigmet-oral1", q: "What gets a SIGMET issued?", a: "Severe icing or severe turbulence not from thunderstorms, dust storms that drop visibility below 3 miles, and volcanic ash." },
         { id: "sigmet-oral2", q: "AIRMET, SIGMET, Convective SIGMET. Tell me the difference.", a: "AIRMET: moderate hazards that matter most to light airplanes. SIGMET: severe hazards without thunderstorms. Convective SIGMET: dangerous thunderstorms." } ] },
-    { id: "conv", name: "Convective SIGMET", acs: "PA.I.C.K2g", weak: true, learn: "A Convective SIGMET is about dangerous thunderstorms.", src: "AIM 7-1-6",
+    { id: "conv", name: "Convective SIGMET", acs: "PA.I.C.K2g", weak: true, learn: "A Convective SIGMET is about dangerous thunderstorms.",
+      more: "Convective means thunderstorms. One comes out for tornadoes, lines of storms, storms hidden in other clouds, heavy storms over a big area, 50-knot surface winds or three-quarter inch hail. Even if it doesn't say so, it always implies severe turbulence, severe icing and low-level wind shear.", src: "AIM 7-1-6",
       oral: [
         { id: "conv-oral1", q: "What does a Convective SIGMET tell you?", a: "Tornadoes, lines of storms, embedded storms, heavy storms over a large area, 50-knot surface winds, or three-quarter inch hail. It also implies severe turbulence, severe icing and low-level wind shear." } ] },
-    { id: "pirep", name: "Pilot reports", acs: "PA.I.C.K2a", learn: "A UUA is an urgent pilot report. A UA is routine.", src: "Aviation Weather Handbook 24.5.1",
+    { id: "pirep", name: "Pilot reports", acs: "PA.I.C.K2a", learn: "A UUA is an urgent pilot report. A UA is routine.",
+      more: "A pilot report comes from someone who is actually up there. UUA is urgent and UA is routine. Good news is useful too: it helps other pilots, and helps forecasters check their forecast.", src: "Aviation Weather Handbook 24.5.1",
       oral: [
         { id: "pirep-oral1", q: "What makes a pilot report urgent?", a: "Things like tornadoes, severe turbulence, severe icing, hail, low-level wind shear or volcanic ash. Urgent ones are coded UUA, routine ones UA." } ] },
-    { id: "brief", name: "Weather briefings", acs: "PA.I.C.K1", learn: "Leaving in 6 hours or more? Ask for an outlook briefing.", src: "AIM 7-1-5",
+    { id: "brief", name: "Weather briefings", acs: "PA.I.C.K1", learn: "Leaving in 6 hours or more? Ask for an outlook briefing.",
+      more: "Standard: the full story, when you've had nothing yet. Abbreviated: just the updates, or one or two items. Outlook: when you leave in six hours or more. After an outlook, get a standard or abbreviated one before you go.", src: "AIM 7-1-5",
       oral: [
         { id: "brief-oral1", q: "What are the three types of weather briefing?", a: "Standard is the full briefing. Abbreviated updates one I already have, or gives a few items. Outlook is for departures six or more hours away." },
         { id: "brief-oral2", q: "Where do you get your weather?", a: "From Flight Service at 1800wxbrief.com or 1-800-WX-BRIEF, and the National Weather Service at aviationweather.gov." } ] },
-    { id: "outlook", name: "Storm outlook", acs: "PA.I.C.K2f", learn: "The Convective Outlook shows storm risk up to 8 days out.", src: "Aviation Weather Handbook 27.17.1",
+    { id: "outlook", name: "Storm outlook", acs: "PA.I.C.K2f", learn: "The Convective Outlook shows storm risk up to 8 days out.",
+      more: "This is a planning tool. It shows where thunderstorms may happen over the next eight days, and how likely severe ones are. For storms happening now, use a Convective SIGMET.", src: "Aviation Weather Handbook 27.17.1",
       oral: [
         { id: "outlook-oral1", q: "What is a Convective Outlook?", a: "A forecast of general and severe thunderstorm risk for the next eight days. I use it for planning, not for dodging storms." } ] },
-    { id: "storm20", name: "Storm distance", acs: "PA.I.C.K3h", weak: true, learn: "Stay at least 20 miles from a severe thunderstorm.", src: "AIM 7-1-27",
+    { id: "storm20", name: "Storm distance", acs: "PA.I.C.K3h", weak: true, learn: "Stay at least 20 miles from a severe thunderstorm.",
+      more: "Hail and rough air can reach far outside the cloud you see. So give any severe storm at least 20 miles, more so under the anvil. Don't fly under a storm, even if you can see through to the other side.", src: "AIM 7-1-27",
       oral: [
         { id: "storm20-oral1", q: "How far do you stay from a severe thunderstorm, and why?", a: "At least 20 miles. Hail and hazardous turbulence can reach far outside the cloud. I also don't fly under the anvil." } ] },
-    { id: "lift", name: "Storm recipe", acs: "PA.I.C.K3h", learn: "Thunderstorms need moisture, unstable air and something to lift it.", src: "Aviation Weather Handbook 22.2",
+    { id: "lift", name: "Storm recipe", acs: "PA.I.C.K3h", learn: "Thunderstorms need moisture, unstable air and something to lift it.",
+      more: "Three ingredients: moisture, unstable air, and something to push the air up. A front, rising ground or a sea breeze can do the pushing. Take one away and storms don't form.", src: "Aviation Weather Handbook 22.2",
       oral: [
         { id: "lift-oral1", q: "What three things does a thunderstorm need?", a: "Enough water vapor, unstable air, and a lifting force such as a front." } ] },
-    { id: "stages", name: "Storm stages", acs: "PA.I.C.K3h", learn: "Rain reaching the ground means a mature storm, the dangerous stage.", src: "Aviation Weather Handbook 22.3",
+    { id: "stages", name: "Storm stages", acs: "PA.I.C.K3h", learn: "Rain reaching the ground means a mature storm, the dangerous stage.",
+      more: "Towering cumulus: strong air going up. Mature: rain reaches the ground, with air going up and down side by side. That's when the hazards peak. Dissipating: mostly air going down as the storm dies. A single cell usually lasts about 30 minutes.", src: "Aviation Weather Handbook 22.3",
       oral: [
         { id: "stages-oral1", q: "Name the three stages of a thunderstorm.", a: "Towering cumulus, with strong updrafts. Mature, when rain reaches the ground and the hazards peak. Dissipating, mostly downdrafts." } ] },
-    { id: "micro", name: "Microbursts", acs: "PA.I.C.K3h", learn: "A microburst is a short, violent downdraft that spreads out.", src: "Aviation Weather Handbook 22.7.3",
+    { id: "micro", name: "Microbursts", acs: "PA.I.C.K3h", learn: "A microburst is a short, violent downdraft that spreads out.",
+      more: "Air slams down, hits the ground and spreads out. An airplane flying through first gets a headwind, then loses it, all while sinking. Look for a heavy rain shaft, or streaks of rain that dry up over a ring of blowing dust. Most are over in 5 to 15 minutes, so waiting works.", src: "Aviation Weather Handbook 22.7.3",
       oral: [
         { id: "micro-oral1", q: "What is a microburst, and what might you see?", a: "A small, intense downdraft that spreads out at the ground and lasts about 5 to 15 minutes. I might see a heavy rain shaft, virga or a ring of blowing dust." } ] },
-    { id: "radar", name: "Old radar", acs: "PA.I.C.K4", weak: true, learn: "Tablet radar can be 15 to 20 minutes older than it says.", src: "AIM 7-1-27",
+    { id: "radar", name: "Old radar", acs: "PA.I.C.K4", weak: true, learn: "Tablet radar can be 15 to 20 minutes older than it says.",
+      more: "The picture is built from several radars, so it's already old when you see it. If the screen says 2 minutes old, the weather in it could be 15 to 20 minutes older than that. Use it to plan a wide path around all of the storms, never to find a gap.", src: "AIM 7-1-27",
       oral: [
         { id: "radar-oral1", q: "Can you use the weather radar on your tablet to pick through storms?", a: "No. It shows where the weather was, and may be 15 to 20 minutes older than the display says. I use it to go around the whole area." } ] },
-    { id: "ice", name: "Icing", acs: "PA.I.C.K3i", weak: true, learn: "Ice needs liquid water and air below freezing.", src: "Aviation Weather Handbook 20.3",
+    { id: "ice", name: "Icing", acs: "PA.I.C.K3i", weak: true, learn: "Ice needs liquid water and air below freezing.",
+      more: "You need two things at once: liquid water you fly through, and air below freezing. Take one away and the ice stops building. Rime is rough and milky. Clear ice is glossy, spreads, is harder to see, and is the more dangerous one.", src: "Aviation Weather Handbook 20.3",
       oral: [
         { id: "ice-oral1", q: "When do you expect structural icing?", a: "Flying through liquid water, like clouds or rain, when it's below freezing. The way out is to leave the wet air or find warmer air." },
         { id: "ice-oral2", q: "What's the difference between rime and clear ice?", a: "Rime is rough and milky, from small drops that freeze at once. Clear is glossy, from large drops that freeze slowly. Clear is more hazardous." } ] },
-    { id: "frost", name: "Frost", acs: "PA.I.C.K3k", weak: true, learn: "Frost as thin as sandpaper can cut lift 30 percent.", src: "Aviation Weather Handbook 20.3.10",
+    { id: "frost", name: "Frost", acs: "PA.I.C.K3k", weak: true, learn: "Frost as thin as sandpaper can cut lift 30 percent.",
+      more: "Thin frost doesn't look like much, but it's rough, and that matters on a wing. A layer like coarse sandpaper can cut lift by 30 percent and raise drag up to 40 percent. Clean it all off before you fly.", src: "Aviation Weather Handbook 20.3.10",
       oral: [
         { id: "frost-oral1", q: "There's thin frost on the wing. Can you go?", a: "No, I remove it first. Frost no rougher than coarse sandpaper can cut lift by 30 percent and raise drag up to 40 percent." } ] },
-    { id: "fronts", name: "Fronts", acs: "PA.I.C.K3e", learn: "Cold fronts move fast with showers. Warm fronts bring low clouds.", src: "Aviation Weather Handbook 11.3",
+    { id: "fronts", name: "Fronts", acs: "PA.I.C.K3e", learn: "Cold fronts move fast with showers. Warm fronts bring low clouds.",
+      more: "A cold front is a snowplow. It's fast and steep, so it makes a narrow band of showers or storms, then often clears. A warm front is a slow ramp. It slides up gently, so it makes wide, low clouds, steady rain and poor visibility.", src: "Aviation Weather Handbook 11.3",
       oral: [
         { id: "fronts-oral1", q: "How does cold front weather differ from warm front weather?", a: "Cold fronts move faster and often bring a narrow band of showers and storms, then clearing and gusty wind. Warm fronts bring wide layers of cloud, steady precipitation and poor visibility." } ] },
-    { id: "stable", name: "Stable air", acs: "PA.I.C.K3a", learn: "Stable air is smooth but hazy. Unstable air is bumpy but clear.", src: "PHAK Ch. 12",
+    { id: "stable", name: "Stable air", acs: "PA.I.C.K3a", learn: "Stable air is smooth but hazy. Unstable air is bumpy but clear.",
+      more: "Stable air doesn't want to move up or down. That's smooth, but haze and smoke get trapped, so you can't see well. Unstable air rises. That means puffy clouds, showers and bumps, but it clears the haze.", src: "PHAK Ch. 12",
       oral: [
         { id: "stable-oral1", q: "How can you tell stable air from unstable air?", a: "Stable: flat clouds, fog and poor visibility. Unstable: puffy clouds, showers, turbulence and good visibility." } ] },
-    { id: "fogs", name: "Kinds of fog", acs: "PA.I.C.K3j", learn: "Radiation fog forms on clear, calm nights over land.", src: "Aviation Weather Handbook 18.1.1.1",
+    { id: "fogs", name: "Kinds of fog", acs: "PA.I.C.K3j", learn: "Radiation fog forms on clear, calm nights over land.",
+      more: "Radiation fog: the ground cools on a clear, calm night and chills the air above it. It usually burns off in the morning. Advection fog: moist air moves over a colder surface, like Gulf air over cold Texas ground. It can come any time and hang on much longer.", src: "Aviation Weather Handbook 18.1.1.1",
       oral: [
         { id: "fogs-oral1", q: "How do radiation fog and advection fog differ?", a: "Radiation fog forms over land on clear nights with light wind. Advection fog forms when moist air moves over a colder surface. It can arrive any time and last longer." } ] },
-    { id: "isobars", name: "Surface chart", acs: "PA.I.C.K2b", learn: "Isobars packed close together mean strong wind.", src: "PHAK Ch. 12; Aviation Weather Handbook 25.2.3",
+    { id: "isobars", name: "Surface chart", acs: "PA.I.C.K2b", learn: "Isobars packed close together mean strong wind.",
+      more: "Isobars connect places with the same pressure. Close together means pressure changes quickly, so the wind is strong. Far apart means light wind. The chart also shows highs, lows and fronts, so it's good for the big picture.", src: "PHAK Ch. 12; Aviation Weather Handbook 25.2.3",
       oral: [
         { id: "isobars-oral1", q: "What does a surface analysis chart show you?", a: "Pressure lines called isobars, highs and lows, and fronts. Isobars close together mean strong wind. It shows what was observed, not a forecast." } ] },
-    { id: "gfa", name: "GFA tool", acs: "PA.I.C.K2d", learn: "The GFA is one map for clouds, visibility, ice, wind and storms.", src: "Aviation Weather Handbook 28.2",
+    { id: "gfa", name: "GFA tool", acs: "PA.I.C.K2d", learn: "The GFA is one map for clouds, visibility, ice, wind and storms.",
+      more: "It's on aviationweather.gov. You slide through time to see weather now and in the next hours: clouds, flight category, rain, icing, turbulence and wind. One warning: you can turn layers off, and that can hide a hazard on your route.", src: "Aviation Weather Handbook 28.2",
       oral: [
         { id: "gfa-oral1", q: "What is the GFA?", a: "Graphical Forecasts for Aviation, on aviationweather.gov. One map of observations and forecasts, like clouds, flight category, icing, turbulence and wind." } ] },
-    { id: "must", name: "Required weather", acs: "PA.I.C.K1", learn: "Leaving the airport area? Weather reports and forecasts are required.", src: "14 CFR 91.103(a)",
+    { id: "must", name: "Required weather", acs: "PA.I.C.K1", learn: "Leaving the airport area? Weather reports and forecasts are required.",
+      more: "The rule says to know all available information about the flight. For any flight away from the airport area it names weather reports and forecasts, fuel, alternatives and known traffic delays. For every flight, even around the pattern, you need runway lengths and takeoff and landing distances.", src: "14 CFR 91.103(a)",
       oral: [
         { id: "must-oral1", q: "Does a regulation make you check the weather?", a: "Yes, 91.103. For any flight not in the vicinity of an airport, preflight must include weather reports and forecasts." } ] },
-    { id: "mins", name: "Your own limits", acs: "PA.I.C.R1b", learn: "Set weather limits stricter than the law, and keep them.", src: "FAA-H-8083-2A Ch. 2",
+    { id: "mins", name: "Your own limits", acs: "PA.I.C.R1b", learn: "Set weather limits stricter than the law, and keep them.",
+      more: "The law sets the lowest number for everyone. You set yours for you, today, in this airplane. Pick the numbers calmly at home. The FAA says not to change them to finish a particular flight.", src: "FAA-H-8083-2A Ch. 2",
       oral: [
         { id: "mins-oral1", q: "What are personal minimums?", a: "My own limits, stricter than the rules, based on my experience. I set them before the trip, not while looking at the weather." } ] },
-    { id: "vnr", name: "VFR not advised", acs: "PA.I.C.R2", learn: "“VFR flight not recommended” is advice. You decide.", src: "AIM 7-1-5",
+    { id: "vnr", name: "VFR not advised", acs: "PA.I.C.R2", learn: "“VFR flight not recommended” is advice. You decide.",
+      more: "The briefer says this when VFR flight looks doubtful. It's a recommendation, not an order, and the final decision is the pilot's. Treat it as a strong hint. Ask which weather, where, and when it might improve.", src: "AIM 7-1-5",
       oral: [
         { id: "vnr-oral1", q: "The briefer says VFR flight not recommended. What do you do?", a: "It's advice, and the decision is mine. I'd find out which weather caused it, and would normally wait." } ] },
-    { id: "wave", name: "Mountain waves", acs: "PA.I.C.K3b", learn: "Strong wind over mountains can hide severe turbulence downwind.", src: "Aviation Weather Handbook 16.2",
+    { id: "wave", name: "Mountain waves", acs: "PA.I.C.K3b", learn: "Strong wind over mountains can hide severe turbulence downwind.",
+      more: "When strong wind hits a mountain and the air is stable, it makes waves on the far side, like water over a rock. Under those waves you can get a rotor, with severe to extreme turbulence. A rotor cloud can look like a harmless puffy cloud.", src: "Aviation Weather Handbook 16.2",
       oral: [
         { id: "wave-oral1", q: "What's the danger of strong wind across a mountain ridge?", a: "Mountain waves, and rotors on the downwind side. Rotors can hold severe to extreme turbulence." } ] }
   ],

@@ -17,7 +17,7 @@ C.papers.concat(C.pilots, C.weather).forEach(p => PAPER[p.id] = p); C.events.for
 const PERK = {}; C.perks.forEach(p => PERK[p.id] = p); C.weather.forEach(q => { q.wx = true; });
 
 /* ---------- saved state: written to the phone after every tap ---------- */
-const fresh = () => ({ v: 1, screen: "home", facts: {}, used: {}, flags: [], biz: null, log: [], at: 0, undo: null, old: null, via: "" });
+const fresh = () => ({ v: 1, screen: "home", facts: {}, used: {}, flags: [], biz: null, log: [], at: 0, undo: null, old: null, via: "", info: null });
 const valid = s => !!s && s.v === 1 && !!s.facts && typeof s.facts === "object" && Array.isArray(s.flags);
 function upgrade(s) {
   const n = fresh(); for (const k in n) if (s[k] !== undefined && s[k] !== null) n[k] = s[k];
@@ -357,9 +357,9 @@ let shownCash = null;
 function render() {
   const t = S.biz && S.biz.t;
   if (S.screen === "play" && !t) S.screen = "home";
-  document.body.className = S.screen;
+  document.body.className = S.screen; sheet();
   app.onclick = null;
-  const key = [S.screen, S.at, t && S.screen === "play" ? [S.biz.n, t.type, t.phase, t.shown] : ""].join();
+  const key = [S.screen, S.at, t && S.screen === "play" ? [S.biz.n, t.type, t.phase, t.shown] : "", S.info ? "info" : ""].join();
   if (shownKey !== null && key !== shownKey) shownAt = performance.now();
   document.body.classList.toggle("settle", shownKey !== null && key !== shownKey);
   shownKey = key;
@@ -419,14 +419,42 @@ function ladder() {
 }
 const won = () => S.biz && S.biz.goal >= C.goals.length;
 
+/* ---------- the round i: a plain explanation, then the official words, all inside the game ---------- */
+const DOCS = window.SOURCES || { docs: {}, cites: {} };
+const shortSrc = s => esc(s.replace("Aviation Weather Handbook", "Weather Handbook"));
+const infoButton = (fact, src) => `<button class="info" data-info="${esc(fact)}" data-src="${esc(src)}"><b>i</b><span>Learn more<small>${shortSrc(src)}</small></span></button>`;
+function openInfo(fact, src) { S.info = { fact, src }; buzz(12); save(); render(); history.pushState({ s: "info" }, ""); }
+function closeInfo() { S.info = null; save(); render(); }
+function wireInfo() { $$("[data-info]").forEach(b => b.onclick = e => { e.stopPropagation(); openInfo(b.dataset.info, b.dataset.src); }); }
+function sheet() {
+  let el = document.getElementById("sheet"); const f = S.info && FACTS[S.info.fact];
+  if (!f) { if (el) el.remove(); S.info = null; return; }
+  if (el) return;
+  const src = S.info.src, cites = DOCS.cites[src + "|" + f.id] || DOCS.cites[src] || [];
+  // a line is indented by how deep it sits in the rule: (a), (1), (i), (A)
+  const line = (d, i, hot) => `<p class="d${d.reg && d.p[i][0] ? Math.min(3, d.p[i][0].split("/").length - 1) : 0} ${hot ? "hot" : ""}">${esc(d.p[i][1])}</p>`;
+  const part = ([id, hot, lead], n) => { const d = DOCS.docs[id]; return `<section><h3>${esc(d.t)}</h3><div class="law">${hot.concat(lead).sort((a, b) => a - b).map(i => line(d, i, hot.includes(i))).join("")}</div>${d.reg && hot.length + lead.length < d.p.length ? `<button class="plain" data-whole="${n}">Show the whole rule</button>` : ""}</section>`; };
+  el = document.createElement("div"); el.id = "sheet"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "More about " + f.name);
+  el.innerHTML = `<div class="read" tabindex="0"><p class="tag">LEARN MORE</p><h1 class="q">${esc(f.name)}</h1><p class="plainly">${esc(f.more || f.learn)}</p>${f.watch ? `<p class="heads"><b>Heads up:</b> ${esc(f.watch)}</p>` : ""}
+    ${cites.length ? `<h2>The official words</h2>${cites.map(part).join("")}<p class="src">Saved in the game, so it works offline. ${cites.some(c => DOCS.docs[c[0]].reg) ? "Regulations from eCFR.gov as of " + esc(new Date(DOCS.date + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })) + ". " : ""}Source: ${esc(src)}.</p>` : `<p class="src">Source: ${esc(src)}</p>`}</div><button class="big" id="shut">CLOSE</button>`;
+  document.body.append(el);
+  el.querySelector("#shut").onclick = closeInfo;
+  el.querySelectorAll("[data-whole]").forEach(b => b.onclick = () => {
+    const [id, hot] = cites[+b.dataset.whole], d = DOCS.docs[id], box = b.previousElementSibling, whole = b.dataset.open !== "1";
+    if (whole) { box.innerHTML = d.p.map((_, i) => line(d, i, hot.includes(i))).join(""); b.dataset.open = "1"; b.textContent = "Show only this part"; }
+    else { box.innerHTML = hot.concat(cites[+b.dataset.whole][2]).sort((x, y) => x - y).map(i => line(d, i, hot.includes(i))).join(""); b.dataset.open = ""; b.textContent = "Show the whole rule"; }
+    box.querySelector(".hot").scrollIntoView({ block: "center" });
+  });
+}
+
 /* a flag keeps the exact words you saw, since every trip is different */
-function flagButton(id) { const on = S.flags.some(x => x.id === id); return `<button class="flag" id="flag" aria-pressed="${on}">${on ? "Flagged" : "Flag this"}</button>`; }
+function flagButton(id) { const on = S.flags.some(x => x.id === id); return `<button class="flag" id="flag" aria-pressed="${on}">${on ? "Flagged" : "Flag"}</button>`; }
 function wireFlag(id, info) {
   $("#flag").onclick = e => {
     e.stopPropagation();
     const i = S.flags.findIndex(x => x.id === id), on = i < 0;
     if (on) S.flags.push(Object.assign({ id, on: new Date().toISOString().slice(0, 10), acs: FACTS[info.fact].acs }, info)); else S.flags.splice(i, 1);
-    save(); buzz(20); e.currentTarget.setAttribute("aria-pressed", on); e.currentTarget.textContent = on ? "Flagged" : "Flag this";
+    save(); buzz(20); e.currentTarget.setAttribute("aria-pressed", on); e.currentTarget.textContent = on ? "Flagged" : "Flag";
   };
 }
 /* the shared result screen */
@@ -438,9 +466,9 @@ function outcome(o) {
   app.innerHTML = `<div class="fb ${o.tone}"><div class="head">${o.icon || ""}<span>${esc(o.head)}</span></div>
     ${d ? `<p class="cash ${d < 0 ? "minus" : ""}">${d > 0 ? "+" : ""}${$$$(d)}${d > 0 && o.rent ? "<small>for renting your airplane</small>" : ""}</p>` : ""}
     ${o.row ? `<div class="exhibit"><b>${esc(o.row[0])}</b><span>${esc(o.row[1])}</span>${o.row[2] ? `<i>${esc(o.row[2])}</i>` : ""}</div>` : ""}${o.why ? `<p class="why">${esc(o.why)}</p>` : ""}${o.note ? `<p class="ans">${esc(o.note)}</p>` : ""}</div>
-    ${o.src || S.undo && !o.fixed ? `<div class="under"><p class="src">${esc(o.src || "")}</p>${S.undo && !o.fixed ? `<button class="flag" id="undo">Undo</button>` : ""}${o.src ? flagButton(o.flag.id) : ""}</div>` : ""}<button class="big" id="next">NEXT${pips()}</button>`;
+    ${o.src || S.undo && !o.fixed ? `<div class="under">${o.src ? infoButton(o.flag.info.fact, o.src) : "<span></span>"}${S.undo && !o.fixed ? `<button class="flag" id="undo">Undo</button>` : ""}${o.src ? flagButton(o.flag.id) : ""}</div>` : ""}<button class="big" id="next">NEXT${pips()}</button>`;
   if ($("#undo")) $("#undo").onclick = e => { e.stopPropagation(); undo(); };
-  if (o.src) wireFlag(o.flag.id, o.flag.info);
+  if (o.src) { wireFlag(o.flag.id, o.flag.info); wireInfo(); }
   tapOn(nextTurn);
 }
 const paperFlag = (t, q, text, a) => ({ id: "paper:" + q.id + ":" + t.trip, info: { q: "Today is " + todayText() + ". " + tripText(t) + " " + q.label + ": " + text + ". Can it go?", a, src: q.src, fact: q.fact } });
@@ -487,9 +515,9 @@ const SCREEN = {
     }
     app.innerHTML = `<div class="offer"><div>${when(t.trip)}<h1 class="q">${esc(tripName(t))}</h1></div><p class="pay ${t.rush ? "rush" : ""}">${t.rush ? "<small>RUSH</small>" : ""}${$$$(t.pay)}</p></div>
       <p class="hint ${t.msg ? (t.msg.good ? "good" : "") : "tip"}" role="status">${t.msg ? esc(t.msg.text) : (t.renter ? "Paying to rent. Tap any problem." : esc(p.tail) + ". Tap anything to fix it.")}</p>
-      <p class="today">Today is ${todayText()}</p><div class="files">${t.rows.map(id => { const q = PAPER[id], x = look(q, p, t.trip); return `<button class="file ${q.wx ? "wx" : ""} ${t.fixed.includes(id) ? "done" : ""}" data-f="${id}"><b>${esc(q.label)}</b><span>${esc(x.text)}</span></button>`; }).join("")}</div>
+      <p class="today">Today is ${todayText()}</p><div class="files">${t.rows.map(id => { const q = PAPER[id], x = look(q, p, t.trip); return `<button class="file ${q.wx ? "wx" : ""} ${t.fixed.includes(id) ? "done" : ""}" data-f="${id}"><b>${esc(q.label)}</b><span>${esc(x.text)}</span>${t.fixed.includes(id) ? `<i class="dot">i</i>` : ""}</button>`; }).join("")}</div>
       <div class="row"><button class="choice nogo" id="no">${t.renter ? "SAY NO" : "TURN IT DOWN"}</button><button class="choice go" id="yes">${t.renter ? "LET THEM FLY" : "FLY IT"}</button></div>`;
-    $$(".file").forEach(b => b.onclick = () => { if (t.fixed.includes(b.dataset.f)) return; t.phase = "fix"; t.sel = b.dataset.f; buzz(12); save(); render(); });
+    $$(".file").forEach(b => b.onclick = () => { if (t.fixed.includes(b.dataset.f)) return openInfo(PAPER[b.dataset.f].fact, PAPER[b.dataset.f].src); t.phase = "fix"; t.sel = b.dataset.f; buzz(12); save(); render(); });
     $("#yes").onclick = flyIt; $("#no").onclick = passUp;
   },
 
@@ -558,9 +586,9 @@ const SCREEN = {
       return;
     }
     app.className = "oral shown";
-    app.innerHTML = `<h1 class="q">${esc(o.q)}</h1><div class="answer" tabindex="0">${esc(o.a)}</div><div class="under"><p class="src">${esc(src)}</p>${flagButton(o.id)}</div>
+    app.innerHTML = `<h1 class="q">${esc(o.q)}</h1><div class="answer" tabindex="0">${esc(o.a)}</div><div class="under">${infoButton(o.fact, src)}${flagButton(o.id)}</div>
       <div class="row rate"><button data-r="miss">Missed</button><button class="k" data-r="kinda">Kinda</button><button class="g" data-r="ok">Got it</button></div>`;
-    wireFlag(o.id, { q: o.q, a: o.a, src, fact: o.fact });
+    wireInfo(); wireFlag(o.id, { q: o.q, a: o.a, src, fact: o.fact });
     $$("[data-r]").forEach(b => b.onclick = () => {
       mark(); logIt({ q: o.q, you: "Said it out loud: " + b.textContent, right: b.dataset.r === "ok", a: o.a, src, flag: { id: o.id, info: { q: o.q, a: o.a, src, fact: o.fact } } });
       const how = b.dataset.r, before = rec(o.fact).right; S.used[o.id] = S.biz.n; record(o.fact, how);
@@ -605,7 +633,7 @@ function more() {
     ${S.biz && perks().length ? `<h2>My upgrades</h2>${perks().map(p => `<p>${p.icon} <b>${esc(p.name)}.</b> ${esc(p.does)}.</p>`).join("")}` : ""}
     <h2>Flagged for my instructor</h2>
     ${list.length ? `<button class="plain" id="share">Share this list</button>` + list.map(x => { const w = FACTS[x.fact] && FACTS[x.fact].watch; return `<div class="fitem"><b>${esc(x.q)}</b>${esc(x.a)}<div class="src">${esc(x.src)} · ${esc(x.acs)}${w ? "<br>" + esc(w) : ""}</div><button class="flag" data-un="${esc(x.id)}">Remove flag</button></div>`; }).join("")
-      : "<p>Nothing flagged yet. Tap “Flag this” on any result and it shows up here.</p>"}
+      : "<p>Nothing flagged yet. Tap “Flag” on any result and it shows up here.</p>"}
     <h2>Backup</h2><p>Your progress lives only on this phone. Save a copy now and then.</p>
     <button class="plain" id="out">Save a backup file</button><button class="plain" id="in">Load a backup file</button><input type="file" id="file" accept=".json,application/json" hidden>
     <p class="note" id="note" role="status">${saveFailed ? "This phone is blocking saves. Turn off private browsing." : ""}</p><button class="big" id="back">BACK</button>`;
@@ -644,13 +672,13 @@ function back() {
   const go = to => { S.at = to; save(); render(); }, MARK = { ok: "Fine", legal: "Legal", bad: "Problem" };
   app.innerHTML = `<div class="past" tabindex="0"><p class="tag">${i === 0 ? "YOUR LAST ONE" : i + 1 + " AGO"}</p>${e.when ? whenTag(e.when) : ""}<h1 class="q">${esc(e.q)}</h1>${e.today ? `<p class="today">Today is ${esc(e.today)}</p>` : ""}
     ${(e.rows || []).map(r => `<div class="was ${r[2]}"><div><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div><em>${MARK[r[2]]}</em></div>`).join("")}
-    <p class="lead">You: <b>${esc(e.you)}</b> ${e.right ? "✓" : "✗"}</p><p class="why">${esc(e.a)}</p>${e.src ? `<p class="src">${esc(e.src)}</p>` : ""}
-    <div class="tools">${i === 0 && S.undo ? `<button class="flag" id="undo">Undo this choice</button>` : ""}${e.flag ? flagButton(e.flag.id) : ""}</div></div>
+    <p class="lead">You: <b>${esc(e.you)}</b> ${e.right ? "✓" : "✗"}</p><p class="why">${esc(e.a)}</p>
+    ${e.flag ? infoButton(e.flag.info.fact, e.flag.info.src) : ""}<div class="tools">${i === 0 && S.undo ? `<button class="flag" id="undo">Undo this choice</button>` : ""}${e.flag ? flagButton(e.flag.id) : ""}</div></div>
     <div class="row"><button class="choice" id="older" ${i >= S.log.length - 1 ? "disabled" : ""}>OLDER</button><button class="choice" id="newer" ${i === 0 ? "disabled" : ""}>NEWER</button></div><button class="big" id="game">BACK TO GAME</button>`;
   $("#older").onclick = () => go(i + 1); $("#newer").onclick = () => go(i - 1);
   $("#game").onclick = () => { S.screen = "play"; save(); render(); };
   if ($("#undo")) $("#undo").onclick = undo;
-  if (e.flag) wireFlag(e.flag.id, e.flag.info);
+  wireInfo(); if (e.flag) wireFlag(e.flag.id, e.flag.info);
 }
 function over() {
   const B = S.biz, old = S.old;
@@ -663,8 +691,8 @@ function over() {
 }
 
 /* ---------- start up ---------- */
-window.addEventListener("popstate", () => { if (S.screen === "home") return; if (S.screen === "play") S.via = ""; leave(); });
-document.addEventListener("visibilitychange", () => { if (document.hidden) save(); else if (S.screen === "play") render(); });
+window.addEventListener("popstate", () => { if (S.info) return closeInfo(); if (S.screen === "home") return; if (S.screen === "play") S.via = ""; leave(); });
+document.addEventListener("visibilitychange", () => { if (document.hidden) save(); else if (S.screen === "play" && !S.info) render(); });
 if (["more", "over", "menu"].includes(S.screen)) S.screen = S.via === "menu" && S.biz && S.biz.t ? "play" : "home";
 render();
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
