@@ -727,7 +727,126 @@ window.CONTENT = {
     { id: "sfra", name: "Special flight rules areas", acs: "PA.I.E.K3", learn: "Some places have their own rules. Washington, DC is the big one.",
       more: "A Special Flight Rules Area has extra rules in Part 93, and it's marked on the chart. Around Washington, DC, pilots need special awareness training and must follow security rules published by NOTAM. You probably won't go there soon, but examiners want you to know such places exist and how to find their rules.", src: "AIM 3-5-7; AIM 3-5-8",
       oral: [
-        { id: "sfra-oral1", q: "What is a Special Flight Rules Area?", a: "Airspace with its own rules in 14 CFR part 93. Washington, DC has one that needs special training. They're marked on the charts." } ] }
+        { id: "sfra-oral1", q: "What is a Special Flight Rules Area?", a: "Airspace with its own rules in 14 CFR part 93. Washington, DC has one that needs special training. They're marked on the charts." } ] },
+    { id: "densalt", name: "Density altitude", also: ["hhh", "thin", "palt"], acs: "PA.I.F.K2a", weak: true, learn: "Density altitude is the altitude your airplane feels like it's at.",
+      more: "It's pressure altitude corrected for temperature. On a hot day the air is thin, so the airplane performs as if it were much higher than the airport really is. An airport near sea level can act like one thousands of feet up. That's why a Texas summer afternoon needs more runway than a winter morning.", src: "PHAK Ch. 11",
+      oral: [
+        { id: "densalt-oral1", q: "What is density altitude?", a: "Pressure altitude corrected for nonstandard temperature. The airplane performs as if it were at that altitude." },
+        { id: "densalt-oral2", q: "Why should a pilot care about density altitude?", a: "High density altitude means thin air: less power, less thrust and less lift. Takeoffs get longer and climbs get weaker." } ] },
+    { id: "palt", name: "Pressure altitude", also: ["densalt", "isa"], acs: "PA.I.F.K1", learn: "Set the altimeter to 29.92 and read your pressure altitude.",
+      more: "Performance charts usually ask for pressure altitude, not field elevation. Set 29.92 and read it, or correct the field elevation for today's altimeter setting. Low pressure raises it, high pressure lowers it. Then put your altimeter setting back before you fly.", src: "PHAK Ch. 11",
+      oral: [
+        { id: "palt-oral1", q: "How do you find pressure altitude?", a: "Set the altimeter to 29.92 and read it. Or correct field elevation for the current altimeter setting, or use a flight computer." } ] },
+    { id: "hhh", name: "High, hot and humid", also: ["densalt"], acs: "PA.I.F.K2a", weak: true, learn: "High, hot, humid: all three make the air thinner.",
+      more: "Four things raise density altitude: high elevation, low pressure, high temperature and high humidity. Humid air is thinner because water vapor is lighter than air. There's no simple chart for humidity, so expect a little less performance on a muggy day and leave yourself extra room.", src: "PHAK Ch. 11",
+      oral: [
+        { id: "hhh-oral1", q: "What conditions cause high density altitude?", a: "High elevation, low pressure, high temperature, high humidity, or some mix of those." } ] },
+    { id: "thin", name: "What thin air does", also: ["densalt"], acs: "PA.I.F.K2a", learn: "Thin air cuts power, thrust and lift, all at once.",
+      more: "The engine takes in less air, so it makes less power. The propeller bites less air, so there's less thrust. The wings get less force, so you must move faster through the air to fly. But you still lift off at the same number on the airspeed indicator. You're just rolling faster over the ground when you get there.", src: "PHAK Ch. 11",
+      oral: [
+        { id: "thin-oral1", q: "How does high density altitude affect your takeoff?", a: "Less engine power, less propeller thrust and less lift. The takeoff roll is longer and the climb is weaker." },
+        { id: "thin-oral2", q: "At a high, hot airport, do you rotate at a different indicated airspeed?", a: "No, the same indicated airspeed. True airspeed and groundspeed are higher, so it uses more runway." } ] },
+    { id: "isa", name: "A standard day", also: ["palt", "densalt"], acs: "PA.I.F.K1", learn: "Standard at sea level: 15 degrees C and 29.92.",
+      more: "The charts compare everything to a standard day: 15 degrees Celsius, or 59 Fahrenheit, and 29.92 inches at sea level. It cools about 2 degrees Celsius every 1,000 feet. So standard at 2,000 feet is about 11. If it's warmer than that, your density altitude is higher than your pressure altitude.", src: "PHAK Ch. 11",
+      oral: [
+        { id: "isa-oral1", q: "What is a standard day at sea level?", a: "15 degrees Celsius, or 59 Fahrenheit, and 29.92 inches of mercury. Temperature drops about 2 degrees Celsius per 1,000 feet." } ] },
+    { id: "preper", name: "Numbers you must know first", also: ["charts2"], acs: "PA.I.F.R1", weak: true, learn: "Before any flight: runway lengths, and your takeoff and landing distances.",
+      more: "This one applies to every flight, even once around the pattern. Know the runway lengths where you'll use them, and your takeoff and landing distances from the flight manual. Work them out for today's weight, wind and temperature, the airport's elevation and the runway's slope. Then compare: is there plenty of runway?", src: "14 CFR 91.103(b)",
+      oral: [
+        { id: "preper-oral1", q: "What performance information must you have before any flight?", a: "Runway lengths at the airports I'll use, and takeoff and landing distance data for my airplane." } ] },
+    { id: "charts2", name: "What the charts assume", also: ["preper"], acs: "PA.I.F.R3", weak: true, learn: "Charts assume a new airplane and a good runway. Add extra room.",
+      more: "The numbers came from a new airplane in good shape, flown in normal conditions by a pilot with average skill. Takeoff charts also usually assume a paved, level, dry runway. Yours is older and the grass may be wet. So read the notes, round toward the worse number, and add a margin of your own.", src: "PHAK Ch. 11",
+      oral: [
+        { id: "charts2-oral1", q: "Your chart says 1,500 feet. Will you really use 1,500 feet?", a: "Probably more. The data comes from a new airplane with average piloting skill on a good runway. I add a safety margin." },
+        { id: "charts2-oral2", q: "Your numbers fall between two lines on the chart. What do you do?", a: "Interpolate between them, or use the more conservative line." } ] },
+    { id: "windto", name: "Wind and distance", also: ["xwind", "fastland"], acs: "PA.I.F.K2d", weak: true, learn: "Headwind shortens takeoff and landing. A tailwind stretches them a lot.",
+      more: "A headwind equal to one tenth of your takeoff speed cuts the distance about 19 percent. The same wind from behind adds about 21 percent. Say you lift off at 60 knots: just 6 knots of tailwind costs you a fifth more runway. Landing works the same way. So check the wind and use the runway that faces it.", src: "PHAK Ch. 11",
+      oral: [
+        { id: "windto-oral1", q: "How does wind change your takeoff distance?", a: "A headwind shortens it and a tailwind lengthens it. A tailwind of 10 percent of takeoff speed adds about 21 percent." } ] },
+    { id: "fastland", name: "Landing too fast", also: ["windto", "hydro"], acs: "PA.I.F.K2b", weak: true, learn: "Land 10 percent too fast and you need 20 percent more runway.",
+      more: "The energy you have to get rid of grows with the square of your speed. Ten percent extra speed means at least 20 percent more distance. So 66 knots instead of 60 matters. Use the speed in your handbook. Too slow is dangerous too: you could stall or sink hard.", src: "PHAK Ch. 11",
+      oral: [
+        { id: "fastland-oral1", q: "What happens if you cross the threshold 10 percent too fast?", a: "Landing distance grows about 20 percent or more. If I can't fix it early, I go around." } ] },
+    { id: "heavy", name: "What weight does", also: ["fullseats", "preper"], acs: "PA.I.F.K2f", weak: true, learn: "Ten percent more weight: about 20 percent more takeoff distance.",
+      more: "A heavy airplane lifts off faster, rolls farther, climbs slower and stalls at a higher speed. Ten percent more weight adds at least 21 percent to the takeoff and about 10 percent to the landing. The airplane can be under its maximum weight and still be too heavy for a short runway on a hot day.", src: "PHAK Ch. 11; PHAK Ch. 10",
+      oral: [
+        { id: "heavy-oral1", q: "How does extra weight affect performance?", a: "Higher takeoff and stall speeds, longer takeoff and landing, slower climb, lower cruise speed and shorter range." },
+        { id: "heavy-oral2", q: "You're under maximum gross weight. Does that mean you can take off safely?", a: "Not by itself. Runway length, density altitude, wind, slope and obstacles might mean I need to be lighter." } ] },
+    { id: "slope", name: "Slope and surface", also: ["windto", "hydro"], acs: "PA.I.F.K2d", learn: "Uphill, grass, mud or snow: all make takeoff longer.",
+      more: "Anything that isn't hard and smooth holds the tires back. Uphill slows you too. Downhill helps the takeoff but makes landing longer. Your takeoff chart probably assumes paved, level and dry, so look for a note about grass. The Chart Supplement tells you the runway's surface and slope.", src: "PHAK Ch. 11",
+      oral: [
+        { id: "slope-oral1", q: "How do runway surface and slope affect takeoff?", a: "Soft or rough surfaces and uphill slopes make the ground roll longer. Downhill shortens takeoff but lengthens landing." } ] },
+    { id: "hydro", name: "Hydroplaning", also: ["fastland", "slope"], acs: "PA.I.F.K2d", learn: "Hydroplaning: tires ride on water, so brakes and steering quit.",
+      more: "A thin layer of water lifts the tires off the runway. To find the lowest speed where it starts, take 9 times the square root of your tire pressure. At 36 psi, that's 9 times 6, or 54 knots. Land at the right speed, into the wind, and go easy on the controls and brakes.", src: "PHAK Ch. 11",
+      oral: [
+        { id: "hydro-oral1", q: "What is hydroplaning and how do you avoid it?", a: "The tires ride on a film of water, so braking and steering are nearly gone. I land at the proper speed, into the wind, on a long enough runway." } ] },
+    { id: "xwind", name: "Crosswind component", also: ["windto"], acs: "PA.I.F.K1", learn: "The sideways part of the wind is your crosswind component.",
+      more: "Only part of an angled wind pushes you sideways. Your handbook has a chart. Take the angle between the runway and the wind, and read off the headwind and crosswind. A 25-knot wind at 30 degrees off is about 13 knots of crosswind. The handbook lists the most crosswind it was shown to handle. Your own limit may be lower.", src: "PHAK Ch. 11",
+      oral: [
+        { id: "xwind-oral1", q: "How do you find the crosswind component?", a: "Take the angle between the wind and the runway, and use the crosswind chart. Then compare it to the demonstrated crosswind in the handbook and my own limit." } ] },
+    { id: "wbmath", name: "Weight times arm", also: ["wbterms", "shift"], acs: "PA.I.F.S1", weak: true, learn: "Weight times arm is moment. Total moment divided by weight is CG.",
+      more: "The arm is how far something sits from a fixed starting line called the datum. Multiply each item's weight by its arm to get its moment. Add up all the weights and all the moments. Divide total moment by total weight. That's your center of gravity, the balance point. Then check that it's inside the limits.", src: "PHAK Ch. 10", pics: [["cg", "The balance point must fall between the limits"]],
+      oral: [
+        { id: "wbmath-oral1", q: "Walk me through a weight and balance.", a: "Weight times arm gives each moment. Add the weights and the moments. Total moment divided by total weight is the CG. Then I check weight and CG against the limits." } ] },
+    { id: "wbterms", name: "Useful load", also: ["wbmath", "fullseats"], acs: "PA.I.F.S1", learn: "Useful load is what you can add: people, bags and fuel.",
+      more: "Start with the basic empty weight, from that airplane's own records. Subtract it from the maximum weight. What's left is useful load: you, your passengers, bags, usable fuel and drainable oil. Gasoline weighs 6 pounds a gallon. Every airplane is a little different, so never borrow another one's numbers.", src: "PHAK Ch. 10",
+      oral: [
+        { id: "wbterms-oral1", q: "What is useful load?", a: "Maximum weight minus basic empty weight. It covers the pilot, passengers, baggage, usable fuel and drainable oil." },
+        { id: "wbterms-oral2", q: "Where do you get the airplane's empty weight?", a: "From the weight and balance records for that exact airplane, not the sample in the handbook." } ] },
+    { id: "fullseats", name: "Full seats or full fuel", also: ["wbterms", "heavy"], acs: "PA.I.F.R2", weak: true, learn: "Many airplanes can't carry full seats, full bags and full tanks.",
+      more: "Just because there's a seat doesn't mean you can fill it. In many airplanes, filling the seats, bags and tanks puts you over the limit. Then you choose: less fuel, fewer bags or fewer people. If you take less fuel, plan a stop. Use real weights, not guesses.", src: "PHAK Ch. 10",
+      oral: [
+        { id: "fullseats-oral1", q: "Can you fill every seat and the tanks?", a: "Often not. I run the numbers. If we're over, I take less fuel, fewer bags or fewer people." } ] },
+    { id: "cgaft", name: "Tail heavy", also: ["cgfwd", "shift"], acs: "PA.I.F.K2e", weak: true, learn: "CG too far back: unstable, and hard to recover from a stall.",
+      more: "This is the dangerous direction. With the balance point too far back, the airplane doesn't want to straighten itself out. The controls feel light, so it's easy to overstress it. Worst of all, you might not get the nose down to recover from a stall or spin. Heavy bags in the very back cause it.", src: "PHAK Ch. 10; PHAK Ch. 5", pics: [["cg", "Too close to the tail: hard to control"]],
+      oral: [
+        { id: "cgaft-oral1", q: "What happens if your CG is behind the aft limit?", a: "The airplane is less stable, with light controls, and it may be impossible to recover from a stall or spin." } ] },
+    { id: "cgfwd", name: "Nose heavy", also: ["cgaft", "shift"], acs: "PA.I.F.K2e", learn: "CG too far forward: hard to raise the nose, especially landing.",
+      more: "With the balance point too far forward, you need a lot more back pressure. Raising the nose for takeoff is harder. On landing, you might not be able to flare, and you could slam the nosewheel. It also stalls at a higher speed and cruises slower, because the tail has to push down harder.", src: "PHAK Ch. 10; PHAK Ch. 5", pics: [["cg", "Too close to the nose: hard to flare"]],
+      oral: [
+        { id: "cgfwd-oral1", q: "What happens if your CG is ahead of the forward limit?", a: "The nose is hard to raise. It may be impossible to flare. Stall speed is higher and cruise is slower." } ] },
+    { id: "shift", name: "Moving weight", also: ["wbmath", "cgaft", "cgfwd"], acs: "PA.I.F.S1", learn: "Move bags forward and the CG moves forward. Total weight stays the same.",
+      more: "If your weight is fine but the balance is off, don't take anything out. Move it. Shifting a bag from the back to the front moves the CG forward. How far depends on how heavy the bag is and how far it moves. Then run the numbers again before you go.", src: "PHAK Ch. 10",
+      oral: [
+        { id: "shift-oral1", q: "Your weight is fine but the CG is too far back. What do you do?", a: "Move weight forward, like bags or a heavier passenger, and figure the CG again." } ] },
+    { id: "limits", name: "Airplane limitations", also: ["asi"], acs: "PA.I.F.R2", weak: true, learn: "Limits in the flight manual, on markings and placards are the law.",
+      more: "A rule says you can't operate the airplane without following its operating limitations. They're in Section 2 of most handbooks, on the colored instrument markings, and on placards in the cockpit. Maximum weight and CG limits are there too. So going over weight isn't just risky. It's against the regulations.", src: "14 CFR 91.9(a); PHAK Ch. 9",
+      oral: [
+        { id: "limits-oral1", q: "Is it legal to fly a little over maximum gross weight?", a: "No. 91.9 requires me to follow the operating limitations, and maximum weight is one of them." },
+        { id: "limits-oral2", q: "Where do you find your airplane's limitations?", a: "The flight manual, usually Section 2, plus instrument markings and placards." } ] },
+    { id: "asi", name: "Airspeed colors", also: ["va", "limits"], acs: "PA.I.F.R2", weak: true, learn: "White: flaps. Green: normal. Yellow: smooth air only. Red: never.",
+      more: "Read the colors from slow to fast. White is where flaps may be down. Its slow end is the stall speed in landing configuration. Green is normal. Its slow end is the stall speed with flaps up. Yellow is for smooth air only, and carefully. The red line is never exceed. These numbers come from your airplane's own dial and handbook.", src: "PHAK Ch. 9", pics: [["asi", "White, green, yellow, then the red line"]],
+      oral: [
+        { id: "asi-oral1", q: "Explain the colors on the airspeed indicator.", a: "White is the flap range, from Vs0 to Vfe. Green is normal, from Vs1 to Vno. Yellow is caution, smooth air only. Red is Vne, never exceed." } ] },
+    { id: "vxvy", name: "Vx and Vy", also: ["backside"], acs: "PA.I.F.K1", weak: true, learn: "Vx: most height over the shortest distance. Vy: most height per minute.",
+      more: "Vx is best angle of climb. Use it to clear trees at the end of a short runway. Vy is best rate. It gets you up fastest by the clock, so use it for a normal climb. A memory trick: the letter X has more angles than Y. You'll need your own airplane's numbers by heart.", src: "PHAK Ch. 11",
+      oral: [
+        { id: "vxvy-oral1", q: "What's the difference between Vx and Vy?", a: "Vx is best angle: the most altitude for the distance. Vy is best rate: the most altitude for the time. I use Vx to clear obstacles." } ] },
+    { id: "va", name: "Maneuvering speed", also: ["gload", "asi"], acs: "PA.I.F.R2", weak: true, learn: "Bumpy air? Slow to Va. It's lower when you're light.",
+      more: "Below maneuvering speed, the wing stalls before one full control movement or a gust can overload it. It goes down when the airplane is light, because a light airplane gets tossed harder. It isn't marked on the airspeed indicator, so look in the handbook. It doesn't protect you from repeated or combined full control movements.", src: "PHAK Ch. 8; PHAK Ch. 11",
+      oral: [
+        { id: "va-oral1", q: "What is Va, and how does weight change it?", a: "Design maneuvering speed. At or below it, one full control input or a gust shouldn't break the airplane. It's lower when I'm lighter." },
+        { id: "va-oral2", q: "Does flying below Va make any control movement safe?", a: "No. It doesn't protect against repeated full inputs, or full inputs in more than one axis at once." } ] },
+    { id: "gload", name: "Load factor in turns", also: ["stallaoa", "va"], acs: "PA.I.F.K3", weak: true, learn: "A level 60-degree bank doubles your weight: 2 Gs.",
+      more: "In a level turn the wings hold up more than your weight. At 60 degrees of bank it's double. Past 45 degrees or so it climbs quickly. Your stall speed rises too, by the square root of the load. An airplane that stalls at 50 knots wings level would stall near 71 in a level 60-degree bank.", src: "PHAK Ch. 5",
+      oral: [
+        { id: "gload-oral1", q: "What does a steep turn do to load factor and stall speed?", a: "Both go up. A level 60-degree bank is 2 Gs, and stall speed rises by the square root of that, about 40 percent." } ] },
+    { id: "stallaoa", name: "Why airplanes stall", also: ["gload"], acs: "PA.I.F.K3", weak: true, learn: "A wing stalls from too much angle, not too little speed.",
+      more: "A wing stalls when it meets the air at too steep an angle, called the critical angle of attack. The smooth flow breaks away and the lift drops. It can happen at any airspeed, like in a steep turn or a hard pull-up. So the fix is always to lower that angle: ease the nose down first.", src: "PHAK Ch. 5",
+      oral: [
+        { id: "stallaoa-oral1", q: "What causes a stall?", a: "Exceeding the critical angle of attack. It can happen at any airspeed." } ] },
+    { id: "ground", name: "Ground effect", also: ["backside"], acs: "PA.I.F.K3", weak: true, learn: "Near the ground there's less drag, so you can float or lift off early.",
+      more: "Within several feet of the runway, the ground gets in the way of the air spilling off your wings. Drag drops. On landing you float, especially if you're fast. On takeoff you can lift off too slow. Then, as you climb out of it, drag comes back and you may sink. Stay low and build speed first.", src: "PHAK Ch. 5",
+      oral: [
+        { id: "ground-oral1", q: "What is ground effect?", a: "Within several feet of the surface, the ground changes the airflow around the wing and cuts induced drag. I may float on landing or lift off before I can really climb." } ] },
+    { id: "lefty", name: "Why it pulls left", also: ["stallaoa"], acs: "PA.I.F.K3", learn: "Propellers pull the nose left. Use right rudder.",
+      more: "Four things do it: torque, the corkscrew of air hitting the tail, the spinning propeller acting like a gyroscope, and P-factor. P-factor means the downward-moving blade pulls harder when the nose is high. It's strongest with high power and low speed, like takeoff and climb. That's why your instructor keeps saying “right rudder.”", src: "PHAK Ch. 5",
+      oral: [
+        { id: "lefty-oral1", q: "Why does the airplane turn left on takeoff?", a: "Torque, corkscrewing slipstream, gyroscopic action and P-factor. They're strongest at high power and low airspeed, so I add right rudder." } ] },
+    { id: "backside", name: "Slow needs more power", also: ["ground", "stallaoa"], acs: "PA.I.F.K3", learn: "Very slow flight takes more power, not less.",
+      more: "Normally you need more power to go faster. Get slow enough and it flips: the slower you go, the more power it takes to hold altitude. It's called the region of reversed command. On a slow, nose-high approach, pulling back won't stop a sink. You need power, and if you're too low and slow, there may not be enough.", src: "PHAK Ch. 11",
+      oral: [
+        { id: "backside-oral1", q: "What is the region of reversed command?", a: "Flight so slow that holding altitude takes more power as you slow down. I need power, not just back pressure, to stop a sink." } ] }
   ],
 
   /* ============================================================
@@ -1905,7 +2024,247 @@ window.CONTENT = {
       q: "You plan a trip near Washington, DC. What's different there?",
       picks: [
         { say: "Special rules and training", how: "best", cash: 120, then: "It's a Special Flight Rules Area." },
-        { say: "Nothing, just call the tower", how: "bad", cash: -100, then: "It has its own rules, and required training." } ] }
+        { say: "Nothing, just call the tower", how: "bad", cash: -100, then: "It has its own rules, and required training." } ] },
+    { id: "pf-densalt1", fact: "densalt", src: "PHAK Ch. 11", quiz: true,
+      q: "Same airport, same airplane. Which takeoff needs more runway?",
+      picks: [
+        { say: "A hot July afternoon", how: "best", cash: 120, then: "Hot air is thin. The airplane acts like it's higher up." },
+        { say: "A cold January morning", how: "bad", cash: -100, then: "Cold air is dense. That's a shorter takeoff." } ] },
+    { id: "pf-densalt2", fact: "densalt", src: "PHAK Ch. 11", quiz: true,
+      q: "Density altitude is pressure altitude corrected for what?",
+      picks: [
+        { say: "Temperature", how: "best", cash: 120, then: "Hotter than standard means higher density altitude." },
+        { say: "Wind", how: "bad", cash: -100, then: "Wind changes your distance, but not the air's density." } ] },
+    { id: "pf-palt1", fact: "palt", src: "PHAK Ch. 11", quiz: true,
+      q: "How do you read pressure altitude in the cockpit?",
+      picks: [
+        { say: "Set the altimeter to 29.92", how: "best", cash: 120, then: "Write down today's setting first, so you can put it back." },
+        { say: "Set the field elevation", how: "bad", cash: -100, then: "That gives you today's altimeter setting instead." } ] },
+    { id: "pf-palt2", fact: "palt", src: "PHAK Ch. 11", quiz: true,
+      q: "Today's altimeter setting is 29.70. Pressure altitude compared to field elevation?",
+      picks: [
+        { say: "Higher", how: "best", cash: 120, then: "Low pressure means thinner air, like being higher." },
+        { say: "Lower", how: "bad", cash: -100, then: "Pressure below 29.92 puts pressure altitude above the field." } ] },
+    { id: "pf-hhh1", fact: "hhh", src: "PHAK Ch. 11", quiz: true,
+      q: "Which air is thinner?",
+      picks: [
+        { say: "Warm and humid", how: "best", cash: 120, then: "Water vapor is lighter than air, and heat spreads air out." },
+        { say: "Cold and dry", how: "bad", cash: -100, then: "That's the densest air. Airplanes love it." } ] },
+    { id: "pf-hhh2", fact: "hhh", src: "PHAK Ch. 11", quiz: true,
+      q: "It's muggy. Your takeoff chart doesn't mention humidity. What do you do?",
+      picks: [
+        { say: "Expect a longer takeoff", how: "best", cash: 120, then: "No rule of thumb covers humidity. Leave extra room." },
+        { say: "Ignore it, it's not on the chart", how: "bad", cash: -100, then: "Humid air still costs performance. Leave extra room." } ] },
+    { id: "pf-thin1", fact: "thin", src: "PHAK Ch. 11", quiz: true,
+      q: "High, hot airport. What indicated airspeed do you lift off at?",
+      picks: [
+        { say: "The same as always", how: "best", cash: 120, then: "The number is the same. You're going faster over the ground." },
+        { say: "A faster one", how: "bad", cash: -100, then: "Indicated speed doesn't change. True airspeed does." } ] },
+    { id: "pf-isa1", fact: "isa", src: "PHAK Ch. 11", quiz: true,
+      q: "What's the standard temperature at sea level?",
+      picks: [
+        { say: "15 degrees Celsius", how: "best", cash: 120, then: "That's 59 Fahrenheit." },
+        { say: "59 degrees Celsius", how: "bad", cash: -100, then: "It's 59 Fahrenheit, which is 15 Celsius." } ] },
+    { id: "pf-isa2", fact: "isa", src: "PHAK Ch. 11", quiz: true,
+      q: "What's the standard temperature at 2,000 feet?",
+      picks: [
+        { say: "About 11 degrees Celsius", how: "best", cash: 120, then: "Start at 15. Lose 2 for every 1,000 feet." },
+        { say: "About 19 degrees Celsius", how: "bad", cash: -100, then: "It gets colder going up. 15 minus 4 is 11." } ] },
+    { id: "pf-preper1", fact: "preper", src: "14 CFR 91.103(b)", quiz: true,
+      q: "Staying in the pattern. Must you know your takeoff and landing distances?",
+      picks: [
+        { say: "Yes, for any flight", how: "best", cash: 120, then: "Runway lengths too. Weather reports are for trips away." },
+        { say: "No, only for long trips", how: "bad", cash: -100, then: "Distances and runway lengths are required for any flight." } ] },
+    { id: "pf-charts21", fact: "charts2", src: "PHAK Ch. 11", quiz: true,
+      q: "The chart says 1,400 feet. Your airplane is 50 years old. Plan on?",
+      picks: [
+        { say: "More than 1,400", how: "best", cash: 120, then: "Charts came from a new airplane in good working order." },
+        { say: "Exactly 1,400", how: "bad", cash: -100, then: "That was a new airplane. Add a margin." } ] },
+    { id: "pf-charts22", fact: "charts2", src: "PHAK Ch. 11", quiz: true,
+      q: "Today is 25 degrees. The chart shows 20 and 30. Safe shortcut?",
+      picks: [
+        { say: "Use the 30 degree number", how: "best", cash: 120, then: "Rounding to the worse condition builds in margin." },
+        { say: "Use the 20 degree number", how: "bad", cash: -100, then: "That promises less runway than you'll really need." } ] },
+    { id: "pf-windto1", fact: "windto", src: "PHAK Ch. 11", quiz: true,
+      q: "You lift off at 60 knots. What does a 6-knot tailwind do?",
+      picks: [
+        { say: "Adds about a fifth more runway", how: "best", cash: 120, then: "Ten percent of your speed adds about 21 percent." },
+        { say: "Hardly anything", how: "bad", cash: -100, then: "It's only 6 knots, but it adds about 21 percent." } ] },
+    { id: "pf-windto2", fact: "windto", src: "PHAK Ch. 11", quiz: true,
+      q: "Why does a headwind shorten takeoff?",
+      picks: [
+        { say: "You need less groundspeed", how: "best", cash: 120, then: "The wind already gives you some of your airspeed." },
+        { say: "The engine makes more power", how: "bad", cash: -100, then: "Power is the same. You start with free airspeed." } ] },
+    { id: "pf-fastland1", fact: "fastland", src: "PHAK Ch. 11", quiz: true,
+      q: "You should land at 60 knots, but you're at 66. Extra landing distance?",
+      picks: [
+        { say: "About 20 percent", how: "best", cash: 120, then: "Energy goes up with the square of the speed." },
+        { say: "About 10 percent", how: "bad", cash: -100, then: "Distance grows faster than speed does. About 20." } ] },
+    { id: "pf-fastland2", fact: "fastland", src: "PHAK Ch. 11", quiz: true,
+      q: "Short runway. You're fast and already past a third of it. Best choice?",
+      picks: [
+        { say: "Go around", how: "best", cash: 120, then: "Extra speed and lost runway add up fast." },
+        { say: "Brake hard and make it work", how: "bad", cash: -100, then: "That's how airplanes run off the end." } ] },
+    { id: "pf-heavy1", fact: "heavy", src: "PHAK Ch. 11; PHAK Ch. 10", quiz: true,
+      q: "You load 10 percent more weight. How much longer is takeoff?",
+      picks: [
+        { say: "At least 21 percent", how: "best", cash: 120, then: "Heavier means slower to speed up, and a faster liftoff." },
+        { say: "About 5 percent", how: "bad", cash: -100, then: "That's the change in liftoff speed, not distance." } ] },
+    { id: "pf-heavy2", fact: "heavy", src: "PHAK Ch. 11; PHAK Ch. 10", quiz: true,
+      q: "Under max weight, hot day, short grass strip. Good to go?",
+      picks: [
+        { say: "Run the numbers first", how: "best", cash: 120, then: "Legal weight can still be too heavy for that runway." },
+        { say: "Yes, we're under max weight", how: "bad", cash: -100, then: "Max weight doesn't promise you enough runway." } ] },
+    { id: "pf-heavy3", fact: "heavy", src: "PHAK Ch. 11; PHAK Ch. 10", quiz: true,
+      q: "What happens to your stall speed when you're heavy?",
+      picks: [
+        { say: "It goes up", how: "best", cash: 120, then: "More weight needs more lift, so you stall sooner." },
+        { say: "It goes down", how: "bad", cash: -100, then: "Lighter airplanes stall slower. Heavy ones stall faster." } ] },
+    { id: "pf-slope1", fact: "slope", src: "PHAK Ch. 11", quiz: true,
+      q: "Landing on a runway that slopes downhill. What happens?",
+      picks: [
+        { say: "You roll farther", how: "best", cash: 120, then: "Good for takeoff, bad for landing." },
+        { say: "You stop sooner", how: "bad", cash: -100, then: "That's uphill. Downhill stretches your landing." } ] },
+    { id: "pf-slope2", fact: "slope", src: "PHAK Ch. 11", quiz: true,
+      q: "Where do you look up a runway's surface and slope?",
+      picks: [
+        { say: "Chart Supplement", how: "best", cash: 120, then: "It lists the surface, and the slope if there is one." },
+        { say: "The METAR", how: "bad", cash: -100, then: "That's weather. Runway facts are in the Chart Supplement." } ] },
+    { id: "pf-hydro1", fact: "hydro", src: "PHAK Ch. 11", quiz: true,
+      q: "Tire pressure is 36 psi. At what speed can hydroplaning start?",
+      picks: [
+        { say: "54 knots", how: "best", cash: 120, then: "9 times the square root of 36." },
+        { say: "36 knots", how: "bad", cash: -100, then: "Take the square root first: 6. Then multiply by 9." } ] },
+    { id: "pf-xwind1", fact: "xwind", src: "PHAK Ch. 11", quiz: true,
+      q: "Runway 17, wind 140 at 25. About how much crosswind?",
+      picks: [
+        { say: "13 knots", how: "best", cash: 120, then: "30 degrees off gives about half the wind sideways." },
+        { say: "25 knots", how: "bad", cash: -100, then: "That's only if it blew straight across." } ] },
+    { id: "pf-wbmath1", fact: "wbmath", src: "PHAK Ch. 10", quiz: true,
+      q: "A 50-pound bag sits 100 inches from the datum. What's its moment?",
+      picks: [
+        { say: "5,000", how: "best", cash: 120, then: "Weight times arm: 50 times 100." },
+        { say: "150", how: "bad", cash: -100, then: "Multiply, don't add. 50 times 100." } ] },
+    { id: "pf-wbmath2", fact: "wbmath", src: "PHAK Ch. 10", quiz: true,
+      q: "You have total weight and total moment. How do you get CG?",
+      picks: [
+        { say: "Moment divided by weight", how: "best", cash: 120, then: "It gives inches from the datum." },
+        { say: "Weight divided by moment", how: "bad", cash: -100, then: "Flip it. Moment divided by weight gives inches." } ] },
+    { id: "pf-wbterms1", fact: "wbterms", src: "PHAK Ch. 10", quiz: true,
+      q: "How much does 30 gallons of gas weigh?",
+      picks: [
+        { say: "180 pounds", how: "best", cash: 120, then: "Gasoline is 6 pounds per gallon." },
+        { say: "30 pounds", how: "bad", cash: -100, then: "Gas is 6 pounds a gallon. 30 times 6." } ] },
+    { id: "pf-wbterms2", fact: "wbterms", src: "PHAK Ch. 10", quiz: true,
+      q: "Max weight 2,400. Empty weight 1,500. What's the useful load?",
+      picks: [
+        { say: "900 pounds", how: "best", cash: 120, then: "That's people, bags and fuel together." },
+        { say: "3,900 pounds", how: "bad", cash: -100, then: "Subtract. What's left is what you can add." } ] },
+    { id: "pf-fullseats1", fact: "fullseats", src: "PHAK Ch. 10", quiz: true,
+      q: "Four adults, bags, full tanks. You're 90 pounds over. Best fix?",
+      picks: [
+        { say: "Carry less fuel and plan a stop", how: "best", cash: 120, then: "Fifteen gallons less is 90 pounds." },
+        { say: "Go. Ninety pounds is nothing", how: "bad", cash: -100, then: "Over the limit isn't legal, and it isn't safe." } ] },
+    { id: "pf-cgaft1", fact: "cgaft", src: "PHAK Ch. 10; PHAK Ch. 5", quiz: true,
+      q: "Which is harder to recover from a stall?",
+      picks: [
+        { say: "Tail heavy", how: "best", cash: 120, then: "An aft CG makes it harder to get the nose down." },
+        { say: "Nose heavy", how: "bad", cash: -100, then: "Nose heavy is hard to flare, but tail heavy is worse." } ] },
+    { id: "pf-cgaft2", fact: "cgaft", src: "PHAK Ch. 10; PHAK Ch. 5", quiz: true,
+      q: "You're tail heavy. Who should sit up front?",
+      picks: [
+        { say: "The heaviest passenger", how: "best", cash: 120, then: "Moving weight forward moves the balance point forward." },
+        { say: "The lightest passenger", how: "bad", cash: -100, then: "That leaves the weight in back. Put heavy people forward." } ] },
+    { id: "pf-cgfwd1", fact: "cgfwd", src: "PHAK Ch. 10; PHAK Ch. 5", quiz: true,
+      q: "CG is too far forward. Where will you notice it most?",
+      picks: [
+        { say: "In the landing flare", how: "best", cash: 120, then: "You may run out of elevator to raise the nose." },
+        { say: "In cruise, it goes faster", how: "bad", cash: -100, then: "Nose heavy cruises slower. The tail pushes down harder." } ] },
+    { id: "pf-shift1", fact: "shift", src: "PHAK Ch. 10", quiz: true,
+      q: "Weight is fine. CG is slightly too far back. What's the fix?",
+      picks: [
+        { say: "Move a bag forward", how: "best", cash: 120, then: "Same weight, better balance. Then run the numbers again." },
+        { say: "Add a bag in the back", how: "bad", cash: -100, then: "That makes it more tail heavy." } ] },
+    { id: "pf-limits1", fact: "limits", src: "14 CFR 91.9(a); PHAK Ch. 9", quiz: true,
+      q: "A placard says “No spins.” Is that advice or a rule?",
+      picks: [
+        { say: "A rule", how: "best", cash: 120, then: "You must follow markings, placards and the flight manual." },
+        { say: "Advice", how: "bad", cash: -100, then: "Placards are operating limitations. 91.9 makes you follow them." } ] },
+    { id: "pf-asi1", fact: "asi", src: "PHAK Ch. 9", quiz: true, pic: "asi",
+      q: "When may you fly in the yellow arc?",
+      picks: [
+        { say: "Smooth air only", how: "best", cash: 120, then: "And only with caution. Bumps can overstress the airplane." },
+        { say: "Any time, it's just faster", how: "bad", cash: -100, then: "Yellow is for smooth air only." } ] },
+    { id: "pf-asi2", fact: "asi", src: "PHAK Ch. 9", quiz: true, pic: "asi",
+      q: "What is the white arc for?",
+      picks: [
+        { say: "Flaps", how: "best", cash: 120, then: "The top of it is the fastest you may fly with flaps." },
+        { say: "Normal cruising", how: "bad", cash: -100, then: "That's green. White is the flap range." } ] },
+    { id: "pf-asi3", fact: "asi", src: "PHAK Ch. 9", quiz: true, pic: "asi",
+      q: "The slow end of the green arc is which speed?",
+      picks: [
+        { say: "Stall speed, flaps up", how: "best", cash: 120, then: "At maximum weight. That's Vs1." },
+        { say: "Stall speed, landing flaps", how: "bad", cash: -100, then: "That's the slow end of the white arc." } ] },
+    { id: "pf-vxvy1", fact: "vxvy", src: "PHAK Ch. 11", quiz: true,
+      q: "Trees at the end of a short runway. Which climb speed?",
+      picks: [
+        { say: "Vx", how: "best", cash: 120, then: "Best angle. The most height in the least distance." },
+        { say: "Vy", how: "bad", cash: -100, then: "Best rate gets high sooner, but uses more ground." } ] },
+    { id: "pf-vxvy2", fact: "vxvy", src: "PHAK Ch. 11", quiz: true,
+      q: "No obstacles. Which speed gets you to altitude in the least time?",
+      picks: [
+        { say: "Vy", how: "best", cash: 120, then: "Best rate is the most height per minute." },
+        { say: "Vx", how: "bad", cash: -100, then: "Best angle is for clearing obstacles." } ] },
+    { id: "pf-va1", fact: "va", src: "PHAK Ch. 8; PHAK Ch. 11", quiz: true,
+      q: "You hit rough air. What speed do you want?",
+      picks: [
+        { say: "At or below Va", how: "best", cash: 120, then: "The wing will stall before it gets overloaded." },
+        { say: "The top of the green arc", how: "bad", cash: -100, then: "That's faster than Va. Slow down in the bumps." } ] },
+    { id: "pf-va2", fact: "va", src: "PHAK Ch. 8; PHAK Ch. 11", quiz: true,
+      q: "You're lighter than usual. What happens to Va?",
+      picks: [
+        { say: "It goes down", how: "best", cash: 120, then: "Light airplanes get tossed harder by the same gust." },
+        { say: "It goes up", how: "bad", cash: -100, then: "Backward from what you'd guess: lighter means lower." } ] },
+    { id: "pf-va3", fact: "va", src: "PHAK Ch. 8; PHAK Ch. 11", quiz: true,
+      q: "Where do you find Va?",
+      picks: [
+        { say: "The handbook or a placard", how: "best", cash: 120, then: "It isn't marked on the airspeed indicator." },
+        { say: "A color on the airspeed indicator", how: "bad", cash: -100, then: "Va has no color. Look in the handbook." } ] },
+    { id: "pf-gload1", fact: "gload", src: "PHAK Ch. 5", quiz: true,
+      q: "Level turn, 60 degrees of bank. How many Gs?",
+      picks: [
+        { say: "2", how: "best", cash: 120, then: "The wings are holding up twice your weight." },
+        { say: "1", how: "bad", cash: -100, then: "That's wings level. At 60 degrees it's double." } ] },
+    { id: "pf-gload2", fact: "gload", src: "PHAK Ch. 5", quiz: true,
+      q: "You bank steeply and hold altitude. Your stall speed?",
+      picks: [
+        { say: "Goes up", how: "best", cash: 120, then: "More load on the wing means it stalls faster." },
+        { say: "Stays the same", how: "bad", cash: -100, then: "Stall speed rises with the load." } ] },
+    { id: "pf-stallaoa1", fact: "stallaoa", src: "PHAK Ch. 5", quiz: true,
+      q: "Can an airplane stall at 100 knots?",
+      picks: [
+        { say: "Yes, at any airspeed", how: "best", cash: 120, then: "Pull too much angle and the smooth airflow breaks away." },
+        { say: "No, that's too fast", how: "bad", cash: -100, then: "It's about angle, not speed." } ] },
+    { id: "pf-ground1", fact: "ground", src: "PHAK Ch. 5", quiz: true,
+      q: "You lifted off early and it won't climb. What's going on?",
+      picks: [
+        { say: "You're leaving ground effect too slow", how: "best", cash: 120, then: "Drag comes back as you climb. Build speed down low first." },
+        { say: "The engine is failing", how: "bad", cash: -100, then: "Maybe, but lifting off too slow does exactly this." } ] },
+    { id: "pf-ground2", fact: "ground", src: "PHAK Ch. 5", quiz: true,
+      q: "You're a little fast over the runway and it won't land. Why?",
+      picks: [
+        { say: "Ground effect", how: "best", cash: 120, then: "Less drag near the ground, so the airplane floats." },
+        { say: "A tailwind is lifting you", how: "bad", cash: -100, then: "Tailwinds don't lift. Ground effect makes you float." } ] },
+    { id: "pf-lefty1", fact: "lefty", src: "PHAK Ch. 5", quiz: true,
+      q: "Full power, nose high, slow. Which rudder do you need?",
+      picks: [
+        { say: "Right", how: "best", cash: 120, then: "High power and low speed pull the nose left." },
+        { say: "Left", how: "bad", cash: -100, then: "The nose already wants to go left. Use right." } ] },
+    { id: "pf-backside1", fact: "backside", src: "PHAK Ch. 11", quiz: true,
+      q: "Slow, nose high and sinking on short final. What do you need?",
+      picks: [
+        { say: "Add power", how: "best", cash: 120, then: "At this speed, pulling back only makes it worse." },
+        { say: "Pull back more", how: "bad", cash: -100, then: "That adds drag and gets you closer to a stall." } ] }
   ],
 
   /* ============================================================
@@ -1944,7 +2303,11 @@ window.CONTENT = {
     { id: "a-c", fact: "clsC", label: "Approach answers, Class C ahead", src: "14 CFR 91.130(c)(1); AIM 3-2-4", bad: ["“Aircraft calling, stand by”"], trap: [["Your callsign, “stand by”", "They used the callsign. That's enough for Class C."]], good: ["Callsign, “radar contact”"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight"], hide: ["ifr"], why: "No callsign means you aren't in contact. Stay out of Class C.", oops: "ATC gives you a number to call", fix: { say: "Wait outside", cost: 0 }, air: true },
     { id: "a-cl", fact: "wx152", label: "Class E, clouds above your altitude", src: "14 CFR 91.155(a)", bad: ["Bases 300 feet above you", "Bases 200 feet above you"], trap: [["Bases 500 feet above you", "Exactly 500 feet below the clouds is the minimum."]], good: ["Bases 3,000 feet above you"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight"], hide: ["ifr"], why: "In Class E, stay at least 500 feet below clouds.", oops: "A jet drops out of that cloud", fix: { say: "Plan a lower altitude", cost: 0 }, air: true },
     { id: "a-x", fact: "modec", label: "Broken transponder, 20 miles from Houston", src: "14 CFR 91.215(b)(2), (d)(2)", bad: ["ATC hasn't been asked"], trap: [["ATC approved the flight", "ATC can approve a flight with a broken transponder."]], good: ["Fixed this morning"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight"], hide: ["ifr"], why: "Within 30 miles of Houston you need it, or ATC's approval.", oops: "ATC asks where your signal is", fix: { say: "Call ATC and ask", cost: 0 }, air: true },
-    { id: "a-sv", fact: "svfrn", label: "Special VFR out, no instrument rating", src: "14 CFR 91.157(b)(4)", needs: "night", bad: ["ATC might clear it"], good: ["Not needed, clear skies"], on: ["night", "rnsolo", "rnight"], hide: ["ifr"], why: "Special VFR at night needs an instrument rating and IFR airplane.", legal: "By day no rating is needed. Get the clearance first.", oops: "Lost sight of the ground", fix: { say: "Wait for clear skies", cost: 30 }, air: true }
+    { id: "a-sv", fact: "svfrn", label: "Special VFR out, no instrument rating", src: "14 CFR 91.157(b)(4)", needs: "night", bad: ["ATC might clear it"], good: ["Not needed, clear skies"], on: ["night", "rnsolo", "rnight"], hide: ["ifr"], why: "Special VFR at night needs an instrument rating and IFR airplane.", legal: "By day no rating is needed. Get the clearance first.", oops: "Lost sight of the ground", fix: { say: "Wait for clear skies", cost: 30 }, air: true },
+    { id: "f-wt", fact: "limits", label: "Loaded weight (max 2,400)", src: "14 CFR 91.9(a); PHAK Ch. 9", bad: ["2,460 pounds", "2,415 pounds"], trap: [["2,400 pounds", "Right at the maximum is still inside the limit."]], good: ["2,140 pounds", "2,265 pounds"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight", "ifr"], why: "Over maximum weight is illegal, even by a little.", oops: "Barely cleared the trees", fix: { say: "Leave bags behind", cost: 0 }, perf: true },
+    { id: "f-cg", fact: "shift", label: "CG (limits 83 to 93 inches)", src: "PHAK Ch. 10", bad: ["94.1 inches", "93.4 inches"], trap: [["92.9 inches", "It's close to the back limit, but inside it."]], good: ["88.0 inches", "86.5 inches"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight", "ifr"], why: "The CG is behind the back limit. Move weight forward.", oops: "The nose wouldn't come down", fix: { say: "Move bags forward", cost: 0 }, perf: true },
+    { id: "f-rw", fact: "preper", label: "Takeoff needs 1,900 feet today", src: "14 CFR 91.103(b)", bad: ["Runway is 1,750 feet"], good: ["Runway is 5,000 feet", "Runway is 7,000 feet"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight", "ifr"], why: "You need more runway than that. Compare before every flight.", oops: "Ran off the end", fix: { say: "Use a longer runway", cost: 30 }, perf: true },
+    { id: "f-da", fact: "densalt", label: "Takeoff math, 95-degree day", src: "14 CFR 91.103(b); PHAK Ch. 11", bad: ["Worked out for 59 degrees"], good: ["Worked out for 95 degrees"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight", "ifr"], why: "Hot air is thin. Takeoff will be longer than that.", oops: "Used every foot of runway", fix: { say: "Redo the math", cost: 0 }, perf: true }
   ],
 
   /* ============================================================
