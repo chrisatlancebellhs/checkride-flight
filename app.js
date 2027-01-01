@@ -46,15 +46,16 @@ const $$$ = n => (n < 0 ? "−$" : "$") + Math.abs(Math.round(n)).toLocaleString
 const rec = id => S.facts[id] || { right: 0, step: 0, due: 0, seen: false, back: false, days: [] };
 function record(id, how) {                 // ok | kinda | miss | met
   if (how === "ok" && S.biz.t && S.biz.t.redo) return;       // you saw the answer, then took it back
-  if (how === "ok" && S.biz.t && (S.biz.t.helped || []).includes(id)) how = "kinda";      // right, but with help: it comes back to try alone
+  const helped = how === "ok" && S.biz.t && (S.biz.t.helped || []).includes(id); if (helped) how = "kinda";      // right, but with help: it comes back to try alone
   const r = Object.assign({}, rec(id)), t = today(), first = !r.seen;
   r.seen = true;
   if (how === "ok") {
     r.right++;
     r.back = false;
     if (first || (r.due <= t && r.missDay !== t)) { r.step = Math.min(r.step + 1, GAPS.length - 1); r.due = t + GAPS[r.step]; }
-  } else if (how === "kinda") { r.due = t + 1; }
-  else { r.step = 0; r.due = t; r.missDay = t; r.back = true; }
+  } else if (how === "kinda") { r.due = t + 1; if (helped) r.back = true; }
+  else { r.step = 0; r.due = t; r.missDay = t; r.back = true; r.missed = (r.missed || 0) + 1; }
+  if (S.biz.t && (how === "miss" || helped)) S.biz.t.again = true;
   S.facts[id] = r;
 }
 const mastered = id => rec(id).days.length >= 2;
@@ -218,6 +219,7 @@ function nextTurn() {
     const left = C.perks.filter(p => !(B.perks || []).includes(p.id) && (p.id !== "lights" || has("night")));
     return turn({ type: "perk", two: shuffle(left).slice(0, 2).map(p => p.id) });
   }
+  if (B.focus && B.focus.length) { const q = drill(B.focus.shift()); if (q) return turn(q); }
   if (B.cash >= g.cost && B.n >= B.later) return turn({ type: "buy" });
   // new kinds of paperwork arrive one at a time, once the open misses are under control
   if (B.n % 3 === 0 && Object.values(S.facts).filter(r => r.back).length <= 2) {
@@ -239,6 +241,14 @@ function nextTurn() {
     if (B.rn === 0 || Math.random() < (newer ? .62 : .5)) return renterJob();
   }
   job();
+}
+/* everything missed or answered with help, until you get it right on your own */
+const comingBack = () => Object.keys(S.facts).filter(id => FACTS[id] && S.facts[id].back).sort((a, b) => (S.facts[b].missed || 0) - (S.facts[a].missed || 0));
+function drill(id) {
+  const B = S.biz, old = x => S.used[x.id] === undefined || S.used[x.id] > B.n ? -1 : S.used[x.id];
+  const e = C.events.filter(e => e.fact === id).sort((a, b) => old(a) - old(b))[0], o = Object.values(ORAL).filter(o => o.fact === id).sort((a, b) => old(a) - old(b))[0];
+  if (e) { S.used[e.id] = B.n; return { type: "event", id: e.id, order: shuffle(e.picks.map((_, i) => i)) }; }
+  return o ? { type: "oral", id: o.id, shown: false } : null;
 }
 function examiner() {
   const ids = Object.keys(FACTS).filter(id => rec(id).right > 0 && !rec(id).days.includes(today()));
@@ -352,7 +362,7 @@ function doFix(id) {
   const B = S.biz, t = B.t, p = subject(t), q = PAPER[id], x = look(q, p, t.trip);
   if (x.how === "bad") { record(q.fact, "ok"); star(); t.msg = { good: true, text: "Good catch. " + q.why, src: q.src }; buzz([35, 40, 35]); }
   else if (x.how === "legal") { record(q.fact, "miss"); t.msg = { good: false, text: (q.wx ? "It was fine. " : "It was legal for this trip. ") + legalWhy(q, x), src: q.src }; buzz([90, 70]); }
-  else { t.msg = { good: false, text: "That one was still good. Its clock starts over.", src: q.src }; if (!q.months && !q.hours && !q.percent) t.msg.text = "Nothing was wrong with that one."; buzz(60); }
+  else { record(q.fact, "miss"); t.msg = { good: false, text: "That one was still good. Its clock starts over.", src: q.src }; if (!q.months && !q.hours && !q.percent) t.msg.text = "Nothing was wrong with that one."; buzz(60); }
   const a = x.how === "bad" ? q.why : x.how === "legal" ? (q.wx ? "It was fine. " : "It was legal for this trip. ") + legalWhy(q, x) : "Nothing was wrong with it.";
   logIt({ when: TRIP[t.trip].when, today: todayText(), q: tripName(t), rows: [[q.label, x.text, x.how]], you: q.fix.say, right: x.how === "bad", a, src: q.src, flag: paperFlag(t, q, x.text, (x.how === "bad" ? "No-go. " : "Go. ") + a) });
   B.cash = Math.max(0, B.cash - fixCost(q));
@@ -500,7 +510,7 @@ function outcome(o) {
   const d = S.biz.t.delta || 0, T = S.biz.t, extra = T.type === "job" && T.all ? { rows: T.all } : T.type === "event" ? { ev: T.id } : null, first = extra && extra.rows && PAPER[extra.rows[0][3]];
   app.innerHTML = `<div class="fb ${o.tone}"><div class="head">${o.icon || ""}<span>${esc(o.head)}</span></div>
     ${d ? `<p class="cash ${d < 0 ? "minus" : ""}">${d > 0 ? "+" : ""}${$$$(d)}${d > 0 && o.rent ? "<small>for renting your airplane</small>" : ""}</p>` : ""}
-    ${o.row ? `<div class="exhibit"><b>${esc(o.row[0])}</b><span>${esc(o.row[1])}</span>${o.row[2] ? `<i>${esc(o.row[2])}</i>` : ""}</div>` : ""}${o.why ? `<p class="why">${esc(o.why)}</p>` : ""}${o.note ? `<p class="ans">${esc(o.note)}</p>` : ""}</div>
+    ${o.row ? `<div class="exhibit"><b>${esc(o.row[0])}</b><span>${esc(o.row[1])}</span>${o.row[2] ? `<i>${esc(o.row[2])}</i>` : ""}</div>` : ""}${o.why ? `<p class="why">${esc(o.why)}</p>` : ""}${o.note ? `<p class="ans">${esc(o.note)}</p>` : ""}${S.biz.t.again ? `<p class="again">↻ This one will come back</p>` : ""}</div>
     ${o.src || first || S.undo && !o.fixed ? `<div class="under">${o.src ? infoButton(o.flag.info.fact, o.src, extra) : first ? infoButton(first.fact, "Everything on the clipboard", extra) : "<span></span>"}${S.undo && !o.fixed ? `<button class="flag" id="undo">Undo</button>` : ""}${o.src ? flagButton(o.flag.id) : ""}</div>` : ""}<button class="big" id="next">NEXT${pips()}</button>`;
   if ($("#undo")) $("#undo").onclick = e => { e.stopPropagation(); undo(); };
   if (o.src) wireFlag(o.flag.id, o.flag.info);
@@ -571,7 +581,7 @@ const SCREEN = {
     if (t.phase === "result") {
       const k = e.picks[t.k], good = e.picks.find(x => x.how === "best");
       return outcome({ tone: k.how === "bad" ? (t.first ? "new" : "no") : k.how === "best" ? "ok" : "meh", icon: k.how === "best" ? CHECK : k.how === "bad" && t.first ? "" : WARN,
-        head: e.quiz ? (k.how === "best" ? "That's right" : t.first ? "New one. This one's free." : "Not quite") : k.how === "best" ? "Smart call" : k.how === "costly" ? "Legal, but pricey" : k.risky ? "Legal, but risky" : t.first ? "Not legal. This one's free." : "Not legal", why: k.then, note: e.quiz && k.how !== "best" ? "Answer: " + good.say + "." : t.asked && k.how === "best" ? "It comes back soon, so you can try it alone." : "", src: e.src, rent: isRenter(e.fact),
+        head: e.quiz ? (k.how === "best" ? "That's right" : t.first ? "New one. This one's free." : "Not quite") : k.how === "best" ? "Smart call" : k.how === "costly" ? "Legal, but pricey" : k.risky ? "Legal, but risky" : t.first ? "Not legal. This one's free." : "Not legal", why: k.then, note: e.quiz && k.how !== "best" ? "Answer: " + good.say + "." : "", src: e.src, rent: isRenter(e.fact),
         flag: { id: e.id, info: { q: e.q, a: good.say + ". " + good.then, src: e.src, fact: e.fact } } });
     }
     const top = e.picks.find(x => x.how === "best");
@@ -581,7 +591,7 @@ const SCREEN = {
       mark(); t.k = +b.dataset.k; const k = e.picks[t.k];
       logIt({ q: e.q, you: k.say, right: k.how === "best", a: top.say + ". " + top.then, src: e.src, flag: { id: e.id, info: { q: e.q, a: top.say + ". " + top.then, src: e.src, fact: e.fact } } });
        t.first = !rec(e.fact).seen;
-      record(e.fact, k.how === "best" ? "ok" : k.how === "costly" ? "kinda" : "miss");
+      record(e.fact, k.how === "best" ? "ok" : "miss");
       money(k.how === "bad" && t.first ? 0 : Math.round(k.cash * (1 + .15 * S.biz.goal) / 10) * 10);
       if (k.how === "best") star();
       buzz(k.how === "best" ? [35, 40, 35] : [90, 70, 90]); result({});
@@ -675,8 +685,8 @@ function board(area) {
 const flagged = () => S.flags.filter(x => x.q);
 const flagText = () => "Airworthy: questions for my instructor\n\n" + flagged().map((x, i) => `${i + 1}. ${x.q}\nAnswer: ${x.a}\nSource: ${x.src}  (${x.acs})\nFlagged ${x.on}`).join("\n\n");
 function more() {
-  const list = flagged();
-  app.innerHTML = `<h1>What I know</h1>${AREAS.map(([a, n]) => `<h2>${n}</h2>${board(a)}`).join("")}<p>White: learning. Yellow: three good calls. Light green: said out loud. Dark green: out loud on two days.</p>
+  const list = flagged(), due = comingBack();
+  app.innerHTML = `<h1>What I know</h1><h2>Coming back (${due.length})</h2>${due.length ? `<p>You missed these or called for help. Get one right on your own and it leaves this list.</p>${S.biz ? `<button class="big" id="drill">PRACTICE ${due.length > 5 ? "5 OF THESE" : due.length > 1 ? "THESE" : "THIS"}</button>` : ""}${due.map(id => `<button class="miss" data-info="${esc(id)}" data-src="${esc(FACTS[id].src)}"><b>${esc(FACTS[id].name)}</b><span>${S.facts[id].missed ? "Missed " + (S.facts[id].missed > 1 ? S.facts[id].missed + " times" : "once") : S.facts[id].missDay ? "Missed" : "Called for help"}</span></button>`).join("")}` : "<p>Nothing right now. Anything you miss shows up here.</p>"}${AREAS.map(([a, n]) => `<h2>${n}</h2>${board(a)}`).join("")}<p>White: learning. Yellow: three good calls. Light green: said out loud. Dark green: out loud on two days.</p>
     ${S.biz && perks().length ? `<h2>My upgrades</h2>${perks().map(p => `<p>${p.icon} <b>${esc(p.name)}.</b> ${esc(p.does)}.</p>`).join("")}` : ""}
     <h2>Flagged for my instructor</h2>
     ${list.length ? `<button class="plain" id="share">Share this list</button>` + list.map(x => { const w = FACTS[x.fact] && FACTS[x.fact].watch; return `<div class="fitem"><b>${esc(x.q)}</b>${esc(x.a)}<div class="src">${esc(x.src)} · ${esc(x.acs)}${w ? "<br>" + esc(w) : ""}</div><button class="flag" data-un="${esc(x.id)}">Remove flag</button></div>`; }).join("")
@@ -685,7 +695,8 @@ function more() {
     <button class="plain" id="out">Save a backup file</button><button class="plain" id="in">Load a backup file</button><input type="file" id="file" accept=".json,application/json" hidden>
     <p class="note" id="note" role="status">${saveFailed ? "This phone is blocking saves. Turn off private browsing." : ""}</p><button class="big" id="back">BACK</button>`;
   const note = t => { $("#note").textContent = t; $("#note").scrollIntoView({ block: "nearest" }); };
-  $("#back").onclick = leave;
+  $("#back").onclick = leave; infoExtra = null; wireInfo();
+  if ($("#drill")) $("#drill").onclick = () => { S.biz.focus = due.slice(0, 5); S.undo = null; S.screen = "play"; nextTurn(); };
   $$("[data-un]").forEach(b => b.onclick = () => { S.flags = S.flags.filter(x => x.id !== b.dataset.un); save(); render(); });
   if ($("#share")) $("#share").onclick = async () => {
     const text = flagText();
