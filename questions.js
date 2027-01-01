@@ -1021,7 +1021,163 @@ window.CONTENT = {
     { id: "oxy", name: "Oxygen rules", also: ["heatco"], acs: "PA.I.G.K1l", weak: true, learn: "Pilot oxygen: above 12,500 after 30 minutes. Above 14,000, always.",
       more: "These are cabin altitudes. Above 12,500 up to 14,000, the pilot needs oxygen for any time past 30 minutes. Above 14,000, the pilot uses it the whole time. Above 15,000, every person on board must be provided with it. These are legal limits.", src: "14 CFR 91.211(a)",
       oral: [
-        { id: "oxy-oral1", q: "When do you need oxygen?", a: "Above 12,500 up to 14,000, for time past 30 minutes. Above 14,000, the whole time. Above 15,000, everyone must be provided with it." } ] }
+        { id: "oxy-oral1", q: "When do you need oxygen?", a: "Above 12,500 up to 14,000, for time past 30 minutes. Above 14,000, the whole time. Above 15,000, everyone must be provided with it." } ] },
+    { id: "hypox", name: "Hypoxia", also: ["oxy", "hyperv", "hypkinds"], acs: "PA.I.H.K1a", weak: true, learn: "Hypoxia means too little oxygen. It can feel great, and that's the danger.",
+      more: "Early on you may feel happy and carefree while your judgment slips. Other signs: headache, blue fingernails or lips, tingling, dizziness, sleepiness, and poor vision. Signs differ from person to person. You may not notice it in yourself. The fix is simple: go lower, use oxygen, or both.", src: "PHAK Ch. 17",
+      oral: [
+        { id: "hypox-oral1", q: "What are the signs of hypoxia, and what do you do?", a: "Feeling too good, headache, blue fingernails, tingling, poor judgment and vision. I use oxygen and descend." },
+        { id: "hypox-oral2", q: "Why is hypoxia so dangerous?", a: "It can feel good, and it hurts my judgment. I may not know anything's wrong." } ] },
+    { id: "hypkinds", name: "Four kinds of hypoxia", also: ["hypox", "heatco", "bottle"], acs: "PA.I.H.K1a", learn: "Not enough air, blood can't carry it, blood can't move, cells can't use it.",
+      more: "Hypoxic: not enough oxygen gets in, like being up high. Hypemic: blood can't carry it, like carbon monoxide or after donating blood. Stagnant: blood isn't moving well, like pulling high Gs. Histotoxic: cells can't use it, because of alcohol or drugs. All four starve your brain.", src: "PHAK Ch. 17",
+      oral: [
+        { id: "hypkinds-oral1", q: "What are the four types of hypoxia?", a: "Hypoxic, not enough oxygen at altitude. Hypemic, blood can't carry it, like carbon monoxide. Stagnant, blood isn't moving. Histotoxic, cells can't use it, like with alcohol." } ] },
+    { id: "hyperv", name: "Hyperventilation", also: ["hypox", "stress"], acs: "PA.I.H.K1b", weak: true, learn: "Breathing too fast? Slow down, and talk out loud.",
+      more: "Stress can make you breathe too fast without noticing. That blows off too much carbon dioxide. You may feel dizzy, tingly, hot and cold, or get muscle cramps. It feels a lot like hypoxia. Slow your breathing, talk out loud, or breathe into a paper bag. If you're using oxygen, check that it's working too.", src: "PHAK Ch. 17",
+      oral: [
+        { id: "hyperv-oral1", q: "How do you treat hyperventilation?", a: "Slow my breathing. Talking out loud or breathing into a paper bag helps." },
+        { id: "hyperv-oral2", q: "How is it different from hypoxia?", a: "The signs are alike, but the cause isn't. Hypoxia is too little oxygen. Hyperventilation is too little carbon dioxide from fast breathing." } ] },
+    { id: "ears", name: "Ears and sinuses", also: ["otc", "imsafe"], acs: "PA.I.H.K1c", weak: true, learn: "Don't fly with a cold. Your ears can get stuck coming down.",
+      more: "Air trapped in your ears and sinuses must match the outside. Going up usually takes care of itself. Coming down is harder. Swallow, yawn, or pinch your nose and blow gently. A cold can plug the passages. Then it hurts a lot and can damage an eardrum. Sprays and decongestants may not protect you enough, and pills have side effects.", src: "PHAK Ch. 17",
+      oral: [
+        { id: "ears-oral1", q: "Why not fly with a cold?", a: "My ears and sinuses may not equalize, especially going down. It can be very painful and can damage an eardrum." } ] },
+    { id: "spatial", name: "Spatial disorientation", also: ["leans", "spiral", "accel"], acs: "PA.I.H.K1d", weak: true, learn: "Can't see the horizon? Your body lies. Trust your instruments.",
+      more: "Your balance comes from your eyes, inner ears, and the feel of your seat. Take away the horizon and the last two can fool you completely. You may feel level while turning. Clouds can do it, and so can a dark night over water. Believe the instruments, not your body. Without lots of instrument training, stay out of it.", src: "PHAK Ch. 17",
+      oral: [
+        { id: "spatial-oral1", q: "What is spatial disorientation, and how do you beat it?", a: "Not knowing which way is up. My senses get fooled without a horizon. I trust the instruments and ignore what I feel." },
+        { id: "spatial-oral2", q: "How do you keep it from happening?", a: "Good weather briefings, staying out of poor visibility, being careful on dark nights, and staying good with the instruments." } ] },
+    { id: "leans", name: "The leans", also: ["spatial", "spiral"], acs: "PA.I.H.K1d", learn: "Level out after a slow turn, and you feel tilted the other way.",
+      more: "If a turn starts slowly enough, your inner ear misses it. You think you're level. Then you roll level, and your ear feels that as a bank the other way. You want to lean back toward the turn. It's the most common illusion in flight. Keep the wings level on the instruments until the feeling goes away.", src: "PHAK Ch. 17",
+      oral: [
+        { id: "leans-oral1", q: "What are the leans?", a: "I miss a slow turn. When I level the wings, I feel banked the other way. I stay level using the instruments." } ] },
+    { id: "spiral", name: "Graveyard spiral", also: ["leans", "spatial", "gload"], acs: "PA.I.H.K1d", learn: "In a long turn, you stop feeling it. Level the wings first.",
+      more: "Stay in a steady turn and the feeling of turning goes away. The nose drops, you lose altitude, and you think you're flying straight down a hill. Pulling back only tightens the turn. Level the wings first, using the instruments. Then stop the descent.", src: "PHAK Ch. 17",
+      oral: [
+        { id: "spiral-oral1", q: "What's a graveyard spiral?", a: "A turn I can't feel anymore, losing altitude. Pulling back only tightens it. I level the wings first, then raise the nose." } ] },
+    { id: "accel", name: "Takeoff illusion", also: ["spatial", "blackh"], acs: "PA.I.H.K1d", learn: "Speeding up in the dark can feel like the nose is too high.",
+      more: "When you speed up quickly, your inner ear feels the same as when you tip your head back. On a dark takeoff with no horizon, you may think the nose is way up. You push forward, and the ground is right there. Slowing down fast does the opposite. Use the attitude indicator on dark takeoffs.", src: "PHAK Ch. 17",
+      oral: [
+        { id: "accel-oral1", q: "What illusion can you get on a dark takeoff?", a: "Speeding up feels like the nose is too high. I might push over into the ground, so I watch the attitude indicator." } ] },
+    { id: "motion", name: "Motion sickness", also: ["ears", "otc"], acs: "PA.I.H.K1e", learn: "Passenger feeling sick? Fresh air, look outside, keep their head still.",
+      more: "It happens when your eyes and your inner ears disagree. Signs: pale, sweaty, dizzy, sick to the stomach. Open the vents and have them look at something far away. Pilots shouldn't take medicine like Dramamine, because it can make you sleepy. It's common in early lessons and usually goes away.", src: "PHAK Ch. 17",
+      oral: [
+        { id: "motion-oral1", q: "Your passenger feels airsick. What do you do?", a: "Open the fresh air vents, have them look outside at something far away and keep their head still. Then I land when I can." } ] },
+    { id: "stress", name: "Stress", also: ["tired", "imsafe"], acs: "PA.I.H.K1g", learn: "Stress you carry from home still flies with you.",
+      more: "Short stress is normal, like a gusty landing. Long stress is the problem: money, family, work. It wears you down and your flying gets worse. The FAA says a pilot under that much stress shouldn't fly and should talk to a doctor. In the air, slow down and do one thing at a time.", src: "PHAK Ch. 17",
+      oral: [
+        { id: "stress-oral1", q: "How does stress affect flying?", a: "A little is normal. Too much, or too long, hurts concentration and decisions. If it's that bad, I don't fly." } ] },
+    { id: "tired", name: "Fatigue", also: ["stress", "imsafe", "water"], acs: "PA.I.H.K1h", weak: true, learn: "Too tired? Only sleep fixes it. Stay on the ground.",
+      more: "Tired pilots miss things, get clumsy, and make poor choices. You often can't tell how bad it is. Short-term tiredness is cured by rest and a good night's sleep. Experience and training can't beat it. If you're tired for weeks, see a doctor.", src: "PHAK Ch. 17",
+      oral: [
+        { id: "tired-oral1", q: "How do you deal with fatigue?", a: "Sleep. Training or toughness can't overcome it. If I'm tired, I don't go." } ] },
+    { id: "water", name: "Dehydration", also: ["tired", "imsafe"], acs: "PA.I.H.K1i", learn: "Drink before you're thirsty. Being tired is the first sign.",
+      more: "Hot cockpits, high altitude, coffee and alcohol all dry you out. First you feel tired. Then come headache, dizziness, sleepiness and cramps. Thirst shows up late, so sip water all through the flight. The FAA suggests two to four quarts a day. Eat regular meals too. In bad heat, your body can stop cooling itself. That's heatstroke.", src: "PHAK Ch. 17",
+      oral: [
+        { id: "water-oral1", q: "How do you avoid dehydration?", a: "I drink water before I'm thirsty, go easy on caffeine, and keep the cockpit cool. Fatigue is usually the first sign." } ] },
+    { id: "cold", name: "Hypothermia", also: ["water", "tired"], acs: "PA.I.H.K1j", learn: "Dress for walking home, not for the warm cockpit.",
+      more: "Hypothermia means your body's core is getting too cold, below 95 degrees Fahrenheit. It can happen in weather just under 50. First you shiver hard. Then you think slowly and have trouble talking. Later, the shivering stops, and that's worse. Wet clothes and wind make it much faster. Get shelter, get dry and get warm.", src: "Basic Survival Skills for Aviation",
+      oral: [
+        { id: "cold-oral1", q: "What is hypothermia, and how do you prevent it?", a: "Body core temperature dropping too low. Hard shivering and slow thinking are signs. I bring warm, dry clothes for the land below." } ] },
+    { id: "narrow", name: "Narrow runway illusion", also: ["slopeill", "blackh"], acs: "PA.I.H.K1k", weak: true, learn: "Narrow runway: you feel too high, so you fly too low.",
+      more: "Your eyes learn what a normal runway looks like. A narrow one looks far away, so you think you're high and come in low. You could hit something short of the runway. A wide one does the opposite: you come in high and may level off too soon. Use the PAPI or VASI lights if there are any.", src: "PHAK Ch. 17",
+      oral: [
+        { id: "narrow-oral1", q: "What illusion does a narrow runway give?", a: "I feel too high, so I fly a low approach. A wide runway does the opposite." } ] },
+    { id: "slopeill", name: "Sloping runway illusion", also: ["narrow", "slope"], acs: "PA.I.H.K1k", learn: "Uphill runway: you feel too high, so you fly too low.",
+      more: "It's the same trap as a narrow runway. An uphill runway looks steeper, so you feel high and come in low. A downhill runway makes you feel low, so you come in high. Look up the slope in the Chart Supplement before you go. Check your altimeter on the way down.", src: "PHAK Ch. 17",
+      oral: [
+        { id: "slopeill-oral1", q: "What does an upsloping runway do to your approach?", a: "It makes me feel too high, so I may fly too low. I use PAPI or VASI lights and the altimeter." } ] },
+    { id: "blackh", name: "Black hole approach", also: ["narrow", "nightv", "accel"], acs: "PA.I.H.K1k", weak: true, learn: "Dark land before the runway makes you feel high. You fly too low.",
+      more: "Picture a lit runway with nothing but black in front of it. With nothing to judge by, you feel higher than you are. Water and snow can do it too. So can rain on the windshield and haze. Very bright runway lights can do the opposite. Use PAPI or VASI, and keep checking your altimeter.", src: "PHAK Ch. 17",
+      oral: [
+        { id: "blackh-oral1", q: "What's a black hole approach?", a: "A night approach over dark land or water. I feel too high and fly too low. I use PAPI or VASI and check the altimeter." } ] },
+    { id: "nightv", name: "Night vision", also: ["blackh", "autok", "hypox"], acs: "PA.I.H.K1a", weak: true, learn: "Eyes need 30 minutes in the dark. One bright light ruins it.",
+      more: "Full night vision takes about 30 minutes. A bright light can spoil it in seconds, so close one eye if you need a light. Look a little to the side of things, because the center of your eye is weak in the dark. Night vision starts to fade at only 5,000 feet, because of less oxygen. Smoking hurts it too.", src: "AIM 8-1-6; PHAK Ch. 17",
+      oral: [
+        { id: "nightv-oral1", q: "How do you protect your night vision?", a: "Give my eyes 30 minutes in the dark, avoid bright lights, keep the cockpit dim, and look slightly to the side of objects." } ] },
+    { id: "autok", name: "Lights that seem to move", also: ["nightv", "spatial"], acs: "PA.I.H.K1d", learn: "Stare at one light in the dark and it seems to move.",
+      more: "One star or light on the ground can look like it's drifting if you stare at it. You might try to line up with it and lose control. Keep your eyes moving. Don't mix up a road or a moving train for a runway, either. Lights in a straight line can look just like one.", src: "PHAK Ch. 17",
+      oral: [
+        { id: "autok-oral1", q: "What's autokinesis?", a: "At night, a still light seems to move if I stare at it. I keep my eyes moving and check my instruments." } ] },
+    { id: "scan", name: "Looking for traffic", also: ["nomove", "wload"], acs: "PA.I.H.R3", weak: true, learn: "Look in small steps. Stop a second at each one.",
+      more: "Your eyes only see sharply in a tiny spot in the middle. A smooth sweep misses airplanes. Move your eyes 10 degrees at a time and stop for at least one second. Spend most of your time looking outside. The FAA's guide: no more than 4 to 5 seconds inside for every 16 outside.", src: "AIM 8-1-6",
+      oral: [
+        { id: "scan-oral1", q: "How do you scan for traffic?", a: "Small steps of 10 degrees or less, at least one second each. I keep my eyes outside most of the time." } ] },
+    { id: "nomove", name: "Collision course", also: ["scan"], acs: "PA.I.H.R3", weak: true, learn: "An airplane that doesn't move in your window may hit you.",
+      more: "If it slides across your window, you'll probably pass by. If it stays in one spot and gets bigger, you're headed for the same place. Turn, climb or descend right away. Then keep watching, because the other pilot may move too. Most midair collisions happen on nice days.", src: "AIM 8-1-8",
+      oral: [
+        { id: "nomove-oral1", q: "How do you know another airplane is on a collision course?", a: "It stays in the same spot in my window and gets bigger. I take action right away." } ] },
+    { id: "scuba", name: "Flying after scuba", also: ["oxy"], acs: "PA.I.H.K1l", weak: true, learn: "After scuba diving, wait 12 or 24 hours before flying.",
+      more: "Diving puts extra nitrogen in your body. Fly too soon and it can bubble out, like opening a soda. That's called the bends. For flights up to 8,000 feet: wait 12 hours if the dive needed no decompression stops, or 24 if it did. Going above 8,000 feet, wait 24 hours after any dive. It's for passengers too.", src: "AIM 8-1-2",
+      oral: [
+        { id: "scuba-oral1", q: "How long must you wait to fly after scuba diving?", a: "The FAA recommends 12 hours for flights up to 8,000 feet if the dive needed no decompression stops. If it did, or I'm going higher, 24 hours." } ] },
+    { id: "bottle", name: "Alcohol rule", also: ["hangover", "imsafe"], acs: "PA.I.H.K2", weak: true, learn: "8 hours since a drink, under 0.04, and not under the influence.",
+      more: "All three must be true. Eight hours isn't enough if you're still feeling it. And 0.04 is about half the driving limit in most states. Many pilots wait longer. The FAA says to be more careful than the rule.", src: "14 CFR 91.17(a)",
+      oral: [
+        { id: "bottle-oral1", q: "What are the rules about alcohol and flying?", a: "Eight hours from any drink, under 0.04 alcohol, and not under the influence. I need all three, and waiting longer is smarter." } ] },
+    { id: "hangover", name: "Hangovers", also: ["bottle", "hypkinds"], acs: "PA.I.H.K3", weak: true, learn: "Hungover still counts as under the influence. Coffee won't help.",
+      more: "Nothing speeds up getting alcohol out of your body. One drink takes about three hours to clear. A lot of drinking can stay with you for more than 16 hours. Going up high makes it worse: two drinks can hit like three or four. It also makes hypoxia and dizziness more likely.", src: "PHAK Ch. 17",
+      oral: [
+        { id: "hangover-oral1", q: "Can you fly with a hangover if it's been 8 hours?", a: "No. The FAA says a pilot with a hangover is still under the influence. I wait until I'm really well." } ] },
+    { id: "drunkpax", name: "Drunk passengers", also: ["bottle", "who"], acs: "PA.I.H.K2", learn: "Don't carry anyone who appears drunk, except in an emergency.",
+      more: "The rule covers someone who appears intoxicated, or acts like they're on drugs. A medical patient under proper care is allowed. It makes sense: in a small airplane, they can reach your controls. You decide, and you can always say no.", src: "14 CFR 91.17(b)",
+      oral: [
+        { id: "drunkpax-oral1", q: "Can you take a passenger who has been drinking?", a: "Not if they appear intoxicated, except in an emergency. The same goes for drugs, unless they're a patient under proper care." } ] },
+    { id: "otc", name: "Medicine", also: ["ears", "sick", "imsafe"], acs: "PA.I.H.K3", weak: true, learn: "Many cold and allergy pills can ground you. Check first.",
+      more: "No rule lists every medicine. The rule says no drug that affects you in a way that's unsafe. Allergy pills like Benadryl make you sleepy and last a long time. Wait five times the dosing interval. A pill you take every 6 hours means 30 hours. With any new medicine, wait 48 hours to see how it affects you. Ask an aviation doctor.", src: "PHAK Ch. 17; 14 CFR 91.17(a)(3)",
+      oral: [
+        { id: "otc-oral1", q: "Can you fly after taking an allergy pill?", a: "Maybe not. Many make you drowsy. I check with an aviation doctor and wait at least five dosing intervals." },
+        { id: "otc-oral2", q: "How do you find out if a medicine is OK?", a: "I ask an aviation medical examiner. If I'm not sure, I don't fly." } ] },
+    { id: "imsafe", name: "IMSAFE", also: ["pave", "stress", "tired", "bottle", "otc"], acs: "PA.I.H.K4", weak: true, learn: "IMSAFE: Illness, Medication, Stress, Alcohol, Fatigue, Emotion.",
+      more: "Ask yourself before every flight. Am I sick? Taking any medicine? Under pressure? Had a drink in the last 8 hours, or even 24? Tired? Upset? One yes means stop and think it over. Learn it in pairs: sick or medicated, stressed or drinking, tired or upset.", src: "PHAK Ch. 2",
+      oral: [
+        { id: "imsafe-oral1", q: "How do you decide if you're fit to fly?", a: "IMSAFE: Illness, Medication, Stress, Alcohol, Fatigue, Emotion. If one is a problem, I don't go." } ] },
+    { id: "att5", name: "Five hazardous attitudes", also: ["anti", "impuls", "invuln", "macho", "resign"], acs: "PA.I.H.R2", weak: true, learn: "Don't tell me. Do it quick. Not me. I can. What's the use?",
+      more: "The FAA's names: anti-authority, impulsivity, invulnerability, macho and resignation. Everybody has one now and then. Catch the thought and call it what it is. Then say the cure to yourself. Learn the cures by heart, so they pop up when you need them.", src: "PHAK Ch. 2",
+      oral: [
+        { id: "att5-oral1", q: "Name the five hazardous attitudes.", a: "Anti-authority, impulsivity, invulnerability, macho and resignation. Each one has a cure I say to myself." } ] },
+    { id: "anti", name: "Anti-authority", also: ["att5"], acs: "PA.I.H.R2", learn: "“Don't tell me!” Cure: follow the rules. They're usually right.",
+      more: "This pilot hates being told what to do and thinks rules are silly. You can question a rule or an instruction when you think it's wrong. That's different from ignoring it because you don't like it.", src: "PHAK Ch. 2",
+      oral: [
+        { id: "anti-oral1", q: "What's the cure for anti-authority?", a: "Follow the rules. They are usually right." } ] },
+    { id: "impuls", name: "Impulsivity", also: ["att5", "decide"], acs: "PA.I.H.R2", learn: "“Do it quickly!” Cure: not so fast. Think first.",
+      more: "This pilot has to do something, anything, right now. They grab the first idea instead of the best one. Most problems in the air give you a few seconds to think. Fly the airplane, take a breath, then act.", src: "PHAK Ch. 2",
+      oral: [
+        { id: "impuls-oral1", q: "What's the cure for impulsivity?", a: "Not so fast. Think first." } ] },
+    { id: "invuln", name: "Invulnerability", also: ["att5", "macho"], acs: "PA.I.H.R2", learn: "“It won't happen to me.” Cure: it could happen to me.",
+      more: "This pilot knows accidents happen, but only to other people. So they take bigger chances. It grows every time you get away with something. Getting lucky isn't the same as being safe.", src: "PHAK Ch. 2",
+      oral: [
+        { id: "invuln-oral1", q: "What's the cure for invulnerability?", a: "It could happen to me." } ] },
+    { id: "macho", name: "Macho", also: ["att5", "invuln"], acs: "PA.I.H.R2", learn: "“I can do it. Watch this!” Cure: taking chances is foolish.",
+      more: "This pilot takes risks to impress people. It can be anyone. Watch for it when friends are aboard, or when another pilot just landed in the same wind. You don't have anything to prove.", src: "PHAK Ch. 2",
+      oral: [
+        { id: "macho-oral1", q: "What's the cure for macho?", a: "Taking chances is foolish." } ] },
+    { id: "resign", name: "Resignation", also: ["att5"], acs: "PA.I.H.R2", learn: "“What's the use?” Cure: I'm not helpless. I can make a difference.",
+      more: "This pilot gives up and leaves it to luck or to someone else. They may even go along with a bad request just to be nice. There's almost always something you can still do. Keep flying the airplane.", src: "PHAK Ch. 2",
+      oral: [
+        { id: "resign-oral1", q: "What's the cure for resignation?", a: "I'm not helpless. I can make a difference." } ] },
+    { id: "decide", name: "DECIDE", also: ["srm", "impuls"], acs: "PA.I.H.K4", learn: "DECIDE: Detect, Estimate, Choose, Identify, Do, Evaluate.",
+      more: "Detect that something changed. Estimate if you need to react. Choose the result you want. Identify what would get you there. Do it. Evaluate if it worked. Then go around again. It's good for problems where you have time to think.", src: "PHAK Ch. 2",
+      oral: [
+        { id: "decide-oral1", q: "How do you work through a problem in flight?", a: "DECIDE. Detect, Estimate, Choose, Identify, Do, Evaluate. Then I check again." } ] },
+    { id: "srm", name: "Using all your help", also: ["decide", "follow", "wload"], acs: "PA.I.H.K4", weak: true, learn: "Flying alone, you still have help. Use all of it.",
+      more: "Airlines call it CRM, crew resource management. For one pilot it's SRM. Use everything: controllers, flight service, charts, the autopilot, checklists, even your passengers. They can watch for traffic or hold a chart. Check in with the 5 Ps: Plan, Plane, Pilot, Passengers, Programming. Do that at set points, not just when there's trouble.", src: "PHAK Ch. 2",
+      oral: [
+        { id: "srm-oral1", q: "What is single-pilot resource management?", a: "Using everything I have to make good decisions: controllers, charts, autopilot, checklists and passengers." } ] },
+    { id: "gethome", name: "Get-there-itis", also: ["pave", "mins", "vnr", "spatial"], acs: "PA.I.H.K4", weak: true, learn: "Don't let “we have to get there” make your decisions.",
+      more: "It means you're so set on arriving that you stop looking at other choices. People waiting, a hotel booked, work tomorrow. Then you press on into clouds or dark. Decide before you leave what will make you turn around. Tell your passengers you might be late.", src: "PHAK Ch. 2",
+      oral: [
+        { id: "gethome-oral1", q: "What is get-there-itis, and how do you beat it?", a: "Being so set on arriving that I ignore other choices. I set limits first and have a backup plan." } ] },
+    { id: "wload", name: "Too much at once", also: ["srm", "scan"], acs: "PA.I.H.R3", weak: true, learn: "Too busy? Stop, think, slow down, and pick what matters most.",
+      more: "When you're overloaded, you work harder and get less done. You fix on one thing and miss the rest. Get ahead when it's quiet: weather, radio frequencies, checklists. A passenger talking or a door popping open can pull you away from flying. Fly the airplane first. The rest can wait.", src: "PHAK Ch. 2",
+      oral: [
+        { id: "wload-oral1", q: "How do you handle a heavy workload?", a: "Get things done early when it's quiet. If I'm overloaded, I stop, think, slow down and do the most important thing first." } ] },
+    { id: "expect", name: "Expectation bias", also: ["confirm", "pilotage"], acs: "PA.I.H.R4", learn: "You see what you expect to see. Double-check it.",
+      more: "Pilots have landed at the wrong airport because they expected it to be the right one. Or they heard a clearance they expected, not the one they got. Check with something else: runway heading, a landmark, the GPS. Read back what you actually heard.", src: "FAA-H-8083-2A Ch. 6",
+      oral: [
+        { id: "expect-oral1", q: "What's expectation bias?", a: "Seeing or hearing what I expect, not what's really there. I check it against something else." } ] },
+    { id: "confirm", name: "Confirmation bias", also: ["expect", "tired"], acs: "PA.I.H.R4", learn: "Don't ignore clues that say you're wrong.",
+      more: "You decide something, then push away anything that doesn't fit. The river is on the wrong side, but you tell yourself the map is off. That “uh-oh” feeling is useful. Stop and ask what would prove you wrong. Being tired makes this worse.", src: "FAA-H-8083-2A Ch. 6",
+      oral: [
+        { id: "confirm-oral1", q: "How is confirmation bias different from expectation bias?", a: "Expectation bias is seeing what I expect. Confirmation bias is pushing away clues that don't fit what I already believe." } ] }
   ],
 
   /* ============================================================
@@ -2779,7 +2935,297 @@ window.CONTENT = {
       q: "When must passengers be provided with oxygen?",
       picks: [
         { say: "Above 15,000 feet", how: "best", cash: 120, then: "They don't have to use it. It must be there." },
-        { say: "Above 12,500 feet", how: "bad", cash: -100, then: "That's when the pilot's 30-minute clock starts." } ] }
+        { say: "Above 12,500 feet", how: "bad", cash: -100, then: "That's when the pilot's 30-minute clock starts." } ] },
+    { id: "hm-hypox1", fact: "hypox", src: "PHAK Ch. 17", quiz: true,
+      q: "At 13,000 feet you suddenly feel wonderful and carefree. Your fingernails look blue.",
+      picks: [
+        { say: "Oxygen on, and descend", how: "best", cash: 120, then: "Feeling great can be the first sign." },
+        { say: "Enjoy the view", how: "bad", cash: -100, then: "Blue nails and a happy mood are signs of hypoxia." } ] },
+    { id: "hm-hypox2", fact: "hypox", src: "PHAK Ch. 17", quiz: true,
+      q: "What's an early sign of hypoxia that fools pilots?",
+      picks: [
+        { say: "Feeling great", how: "best", cash: 120, then: "It makes you think everything's fine." },
+        { say: "Sharp chest pain", how: "bad", cash: -100, then: "Early signs are sneaky, like feeling carefree." } ] },
+    { id: "hm-hypkinds1", fact: "hypkinds", src: "PHAK Ch. 17", quiz: true,
+      q: "Carbon monoxide causes which kind of hypoxia?",
+      picks: [
+        { say: "Hypemic, a blood problem", how: "best", cash: 120, then: "Carbon monoxide takes oxygen's place in your blood." },
+        { say: "Hypoxic, an altitude problem", how: "bad", cash: -100, then: "That's thin air. Carbon monoxide can get you at low altitude." } ] },
+    { id: "hm-hypkinds2", fact: "hypkinds", src: "PHAK Ch. 17", quiz: true,
+      q: "You fly too high without oxygen. Which kind of hypoxia is that?",
+      picks: [
+        { say: "Hypoxic", how: "best", cash: 120, then: "Not enough oxygen pressure to get into your blood." },
+        { say: "Histotoxic", how: "bad", cash: -100, then: "That's when alcohol or drugs stop cells from using oxygen." } ] },
+    { id: "hm-hyperv1", fact: "hyperv", src: "PHAK Ch. 17", quiz: true,
+      q: "Nervous passenger at 2,500 feet: breathing fast, tingly and dizzy. What helps?",
+      picks: [
+        { say: "Get them talking slowly", how: "best", cash: 120, then: "Talking slows their breathing. You're too low for altitude hypoxia." },
+        { say: "Tell them to breathe deeper, faster", how: "bad", cash: -100, then: "That's what caused it. They need to slow down." } ] },
+    { id: "hm-hyperv2", fact: "hyperv", src: "PHAK Ch. 17", quiz: true,
+      q: "Hyperventilation means you're losing too much of what?",
+      picks: [
+        { say: "Carbon dioxide", how: "best", cash: 120, then: "Fast breathing blows it off." },
+        { say: "Oxygen", how: "bad", cash: -100, then: "You have plenty. It's carbon dioxide you're short of." } ] },
+    { id: "hm-ears1", fact: "ears", src: "PHAK Ch. 17", quiz: true,
+      q: "When are blocked ears most likely to hurt?",
+      picks: [
+        { say: "Coming down", how: "best", cash: 120, then: "The eardrum gets pushed in, and the passage is harder to open." },
+        { say: "Climbing up", how: "bad", cash: -100, then: "Air usually gets out by itself on the way up." } ] },
+    { id: "hm-ears2", fact: "ears", src: "PHAK Ch. 17", quiz: true,
+      q: "A passenger's ears hurt in the descent. What can they try?",
+      picks: [
+        { say: "Pinch nose, blow gently", how: "best", cash: 120, then: "Swallowing and yawning help too. Descending slowly also helps." },
+        { say: "Hold their breath", how: "bad", cash: -100, then: "That won't open the passage. Swallow, yawn, or blow gently." } ] },
+    { id: "hm-spatial1", fact: "spatial", src: "PHAK Ch. 17", quiz: true,
+      q: "In haze, you feel like you're turning. Instruments say wings level.",
+      picks: [
+        { say: "Trust the instruments", how: "best", cash: 120, then: "Your inner ear is easily fooled without a horizon." },
+        { say: "Turn until it feels right", how: "bad", cash: -100, then: "Now you really are turning. Believe the instruments." } ] },
+    { id: "hm-spatial2", fact: "spatial", src: "PHAK Ch. 17", quiz: true,
+      q: "Which night flight is most likely to fool your senses?",
+      picks: [
+        { say: "Over dark water, no moon", how: "best", cash: 120, then: "You can have great visibility and still no horizon." },
+        { say: "Over a bright city", how: "bad", cash: -100, then: "Lights below help you. Dark water leaves nothing to see." } ] },
+    { id: "hm-leans1", fact: "leans", src: "PHAK Ch. 17", quiz: true,
+      q: "You level the wings and now feel tilted. Instruments say level.",
+      picks: [
+        { say: "Stay level", how: "best", cash: 120, then: "It's the leans. The feeling will fade." },
+        { say: "Bank until it feels right", how: "bad", cash: -100, then: "That puts you right back in the turn." } ] },
+    { id: "hm-spiral1", fact: "spiral", src: "PHAK Ch. 17", quiz: true,
+      q: "In cloud: airspeed rising, altitude dropping, instruments show a bank. First?",
+      picks: [
+        { say: "Level the wings", how: "best", cash: 120, then: "Then ease out of the dive." },
+        { say: "Pull back hard", how: "bad", cash: -100, then: "In a bank, that only tightens the spiral." } ] },
+    { id: "hm-accel1", fact: "accel", src: "PHAK Ch. 17", quiz: true,
+      q: "Dark takeoff. The nose feels way too high. What do you do?",
+      picks: [
+        { say: "Check the attitude indicator", how: "best", cash: 120, then: "Speeding up creates a false nose-up feeling." },
+        { say: "Push the nose down", how: "bad", cash: -100, then: "You could fly into the ground. Check the instruments first." } ] },
+    { id: "hm-motion1", fact: "motion", src: "PHAK Ch. 17", quiz: true,
+      q: "Your passenger turns pale and sweaty. What helps?",
+      picks: [
+        { say: "Fresh air, eyes outside", how: "best", cash: 120, then: "Looking at the horizon helps their eyes and ears agree." },
+        { say: "Read something to distract them", how: "bad", cash: -100, then: "Looking down inside makes it worse." } ] },
+    { id: "hm-motion2", fact: "motion", src: "PHAK Ch. 17", quiz: true,
+      q: "You get airsick in lessons. Should you take Dramamine and fly?",
+      picks: [
+        { say: "No", how: "best", cash: 120, then: "It can make you sleepy. Tell your instructor instead." },
+        { say: "Yes, it's sold without a prescription", how: "bad", cash: -100, then: "It can make you sleepy. That's not safe for a pilot." } ] },
+    { id: "hm-stress1", fact: "stress", src: "PHAK Ch. 17", quiz: true,
+      q: "A pilot just lost a job and can't sleep or focus. Fly today?",
+      picks: [
+        { say: "No", how: "best", cash: 120, then: "Long-term stress makes performance drop fast." },
+        { say: "Yes, flying clears the head", how: "bad", cash: -100, then: "Stress comes along for the ride. Wait until things settle." } ] },
+    { id: "hm-tired1", fact: "tired", src: "PHAK Ch. 17", quiz: true,
+      q: "You slept four hours and worked all day. Friends want a night flight.",
+      picks: [
+        { say: "Say no tonight", how: "best", cash: 120, then: "You may not notice how tired you are." },
+        { say: "Drink coffee and go", how: "bad", cash: -100, then: "Coffee isn't sleep. Only rest fixes it." } ] },
+    { id: "hm-water1", fact: "water", src: "PHAK Ch. 17", quiz: true,
+      q: "Hot day, long flight. When should you drink water?",
+      picks: [
+        { say: "Before you get thirsty", how: "best", cash: 120, then: "Thirst comes too late." },
+        { say: "Only when you're thirsty", how: "bad", cash: -100, then: "By then you're already low on water." } ] },
+    { id: "hm-water2", fact: "water", src: "PHAK Ch. 17", quiz: true,
+      q: "What's usually the first sign you're dehydrated?",
+      picks: [
+        { say: "Feeling tired", how: "best", cash: 120, then: "Headache, cramps and dizziness can follow." },
+        { say: "Blue fingernails", how: "bad", cash: -100, then: "That's hypoxia. Dehydration starts with feeling tired." } ] },
+    { id: "hm-cold1", fact: "cold", src: "Basic Survival Skills for Aviation", quiz: true,
+      q: "After a forced landing, a cold passenger stops shivering and acts confused.",
+      picks: [
+        { say: "They're getting worse", how: "best", cash: 120, then: "Get them sheltered, dry and warm right away." },
+        { say: "They're warming up", how: "bad", cash: -100, then: "When shivering stops with confusion, they're colder." } ] },
+    { id: "hm-cold2", fact: "cold", src: "Basic Survival Skills for Aviation", quiz: true,
+      q: "Winter flight, warm cockpit. What should you bring?",
+      picks: [
+        { say: "Warm clothes for outside", how: "best", cash: 120, then: "Dress for the ground you might land on." },
+        { say: "Just a light shirt", how: "bad", cash: -100, then: "If you land out there, the cockpit won't stay warm." } ] },
+    { id: "hm-narrow1", fact: "narrow", src: "PHAK Ch. 17", quiz: true,
+      q: "A narrow runway makes you feel…",
+      picks: [
+        { say: "Too high", how: "best", cash: 120, then: "So you fly too low and may land short." },
+        { say: "Too low", how: "bad", cash: -100, then: "That's a wide runway. Narrow makes you feel high." } ] },
+    { id: "hm-narrow2", fact: "narrow", src: "PHAK Ch. 17", quiz: true,
+      q: "New airport, very wide runway. What's the danger?",
+      picks: [
+        { say: "Leveling off too high", how: "best", cash: 120, then: "It looks closer than it is. You could drop in hard." },
+        { say: "Landing short", how: "bad", cash: -100, then: "That's a narrow one. Wide makes you come in high." } ] },
+    { id: "hm-slopeill1", fact: "slopeill", src: "PHAK Ch. 17", quiz: true,
+      q: "The runway slopes uphill. Without thinking, you'll fly the approach…",
+      picks: [
+        { say: "Too low", how: "best", cash: 120, then: "It looks like you're high, so you descend." },
+        { say: "Too high", how: "bad", cash: -100, then: "That's a downhill runway." } ] },
+    { id: "hm-blackh1", fact: "blackh", src: "PHAK Ch. 17", quiz: true,
+      q: "Night landing over a dark lake. Which mistake is likely?",
+      picks: [
+        { say: "Coming in too low", how: "best", cash: 120, then: "Nothing in front of the runway, so you feel too high." },
+        { say: "Coming in too high", how: "bad", cash: -100, then: "Dark ground makes you feel high, so you descend too much." } ] },
+    { id: "hm-blackh2", fact: "blackh", src: "PHAK Ch. 17", quiz: true,
+      q: "Rain on the windshield makes you think you're…",
+      picks: [
+        { say: "Higher than you are", how: "best", cash: 120, then: "So you tend to fly too low." },
+        { say: "Lower than you are", how: "bad", cash: -100, then: "Rain makes the horizon look lower. You feel higher." } ] },
+    { id: "hm-nightv1", fact: "nightv", src: "AIM 8-1-6; PHAK Ch. 17", quiz: true,
+      q: "You need a white flashlight during a night flight. What should you do?",
+      picks: [
+        { say: "Close one eye", how: "best", cash: 120, then: "You keep some night vision in that eye." },
+        { say: "Look right at it", how: "bad", cash: -100, then: "Night vision is lost in seconds. It takes 30 minutes to rebuild." } ] },
+    { id: "hm-nightv2", fact: "nightv", src: "AIM 8-1-6; PHAK Ch. 17", quiz: true,
+      q: "At night, how do you look at a dim object?",
+      picks: [
+        { say: "A little to one side", how: "best", cash: 120, then: "The center of your eye doesn't work well in the dark." },
+        { say: "Straight at it", how: "bad", cash: -100, then: "It can disappear. Look slightly to the side." } ] },
+    { id: "hm-autok1", fact: "autok", src: "PHAK Ch. 17", quiz: true,
+      q: "One light ahead seems to be drifting around. What might it be?",
+      picks: [
+        { say: "A light that isn't moving", how: "best", cash: 120, then: "Staring makes it seem to move. Keep your eyes moving." },
+        { say: "Definitely an airplane", how: "bad", cash: -100, then: "Look away and back. Staring makes still lights drift." } ] },
+    { id: "hm-scan1", fact: "scan", src: "AIM 8-1-6", quiz: true,
+      q: "What's the best way to look for airplanes?",
+      picks: [
+        { say: "Short stops, small steps", how: "best", cash: 120, then: "Your eyes need to stop before they can focus." },
+        { say: "One smooth sweep", how: "bad", cash: -100, then: "Moving eyes miss things. Stop about a second each time." } ] },
+    { id: "hm-scan2", fact: "scan", src: "AIM 8-1-6", quiz: true,
+      q: "You've been looking at your tablet for 20 seconds. Problem?",
+      picks: [
+        { say: "Yes, eyes outside", how: "best", cash: 120, then: "Keep inside looks to about 4 or 5 seconds." },
+        { say: "No, the tablet shows traffic", how: "bad", cash: -100, then: "It may not show everyone. Your eyes have to be outside." } ] },
+    { id: "hm-nomove1", fact: "nomove", src: "AIM 8-1-8", quiz: true,
+      q: "An airplane stays in one spot on your windshield and grows.",
+      picks: [
+        { say: "Get out of its way now", how: "best", cash: 120, then: "No movement plus bigger means you're going to meet." },
+        { say: "It's not moving, so ignore it", how: "bad", cash: -100, then: "It only looks still. It's coming right at you." } ] },
+    { id: "hm-scuba1", fact: "scuba", src: "AIM 8-1-2", quiz: true,
+      q: "Easy dive this morning with no stops. Flying at 3,000 feet. Wait how long?",
+      picks: [
+        { say: "12 hours", how: "best", cash: 120, then: "That's for dives without decompression stops, up to 8,000 feet." },
+        { say: "2 hours", how: "bad", cash: -100, then: "Nitrogen needs more time. Wait at least 12 hours." } ] },
+    { id: "hm-scuba2", fact: "scuba", src: "AIM 8-1-2", quiz: true,
+      q: "You dove yesterday at 6 PM. It's 8 AM. You plan 9,500 feet.",
+      picks: [
+        { say: "Wait until 6 PM", how: "best", cash: 120, then: "Above 8,000 feet, wait 24 hours after any dive." },
+        { say: "Go, it's been 12 hours", how: "bad", cash: -100, then: "Twelve only works up to 8,000 feet. This needs 24." } ] },
+    { id: "hm-bottle1", fact: "bottle", src: "14 CFR 91.17(a)", quiz: true,
+      q: "One beer seven hours ago. You feel perfect. Can you fly?",
+      picks: [
+        { say: "No", how: "best", cash: 120, then: "It's 8 hours, no matter how you feel." },
+        { say: "Yes, it was only one", how: "bad", cash: -100, then: "Any alcohol starts the clock. Wait 8 hours." } ] },
+    { id: "hm-bottle2", fact: "bottle", src: "14 CFR 91.17(a)", quiz: true,
+      q: "Big party. Ten hours later you test 0.05. Can you fly?",
+      picks: [
+        { say: "No", how: "best", cash: 120, then: "You need to be under 0.04 too." },
+        { say: "Yes, 8 hours passed", how: "bad", cash: -100, then: "Time alone isn't enough. You must be below 0.04." } ] },
+    { id: "hm-hangover1", fact: "hangover", src: "PHAK Ch. 17", quiz: true,
+      q: "It's been nine hours, but you have a hangover. Fly?",
+      picks: [
+        { say: "No", how: "best", cash: 120, then: "The FAA says you're still under the influence." },
+        { say: "Yes, past 8 hours", how: "bad", cash: -100, then: "You also can't be under the influence. A hangover counts." } ] },
+    { id: "hm-hangover2", fact: "hangover", src: "PHAK Ch. 17", quiz: true,
+      q: "What gets alcohol out of your body faster?",
+      picks: [
+        { say: "Only time", how: "best", cash: 120, then: "Coffee and showers don't work." },
+        { say: "Coffee and a shower", how: "bad", cash: -100, then: "They only make you a wide-awake drunk." } ] },
+    { id: "hm-drunkpax1", fact: "drunkpax", src: "14 CFR 91.17(b)", quiz: true,
+      q: "Your passenger shows up clearly drunk. What's the rule?",
+      picks: [
+        { say: "You can't take them", how: "best", cash: 120, then: "Only an emergency changes that." },
+        { say: "Fine if they sit in back", how: "bad", cash: -100, then: "The rule says no, whichever seat they're in." } ] },
+    { id: "hm-otc1", fact: "otc", src: "PHAK Ch. 17; 14 CFR 91.17(a)(3)", quiz: true,
+      q: "You took Benadryl for allergies last night. Flight's this morning. Go?",
+      picks: [
+        { say: "No", how: "best", cash: 120, then: "It causes drowsiness and stays in your body a long time." },
+        { say: "Yes, it's sold without a prescription", how: "bad", cash: -100, then: "Easy to buy doesn't mean safe to fly with." } ] },
+    { id: "hm-otc2", fact: "otc", src: "PHAK Ch. 17; 14 CFR 91.17(a)(3)", quiz: true,
+      q: "A pill is taken every 6 hours and makes you sleepy. Wait how long?",
+      picks: [
+        { say: "30 hours", how: "best", cash: 120, then: "Five times the dosing interval." },
+        { say: "6 hours", how: "bad", cash: -100, then: "The FAA suggests five times that: 30 hours." } ] },
+    { id: "hm-imsafe1", fact: "imsafe", src: "PHAK Ch. 2", quiz: true,
+      q: "You had a huge fight right before the flight. Which letter?",
+      picks: [
+        { say: "E, Emotion", how: "best", cash: 120, then: "Upset pilots don't think clearly." },
+        { say: "I, Illness", how: "bad", cash: -100, then: "You're not sick. You're upset. That's Emotion." } ] },
+    { id: "hm-imsafe2", fact: "imsafe", src: "PHAK Ch. 2", quiz: true,
+      q: "What does the F in IMSAFE stand for?",
+      picks: [
+        { say: "Fatigue", how: "best", cash: 120, then: "Are you rested enough to fly?" },
+        { say: "Fuel", how: "bad", cash: -100, then: "That's about the airplane. IMSAFE is about you." } ] },
+    { id: "hm-att51", fact: "att5", src: "PHAK Ch. 2", quiz: true,
+      q: "You notice a dangerous thought. What's the first step?",
+      picks: [
+        { say: "Admit it's a hazardous thought", how: "best", cash: 120, then: "Then say the cure to yourself." },
+        { say: "Ignore it", how: "bad", cash: -100, then: "Name it first. Then you can fix it." } ] },
+    { id: "hm-anti1", fact: "anti", src: "PHAK Ch. 2", quiz: true,
+      q: "“That rule is dumb. I'm not doing a checklist.” Which attitude?",
+      picks: [
+        { say: "Anti-authority", how: "best", cash: 120, then: "Cure: follow the rules. They're usually right." },
+        { say: "Resignation", how: "bad", cash: -100, then: "That's giving up. This pilot is fighting the rules." } ] },
+    { id: "hm-impuls1", fact: "impuls", src: "PHAK Ch. 2", quiz: true,
+      q: "The engine coughs. The pilot starts flipping switches at once. Which attitude?",
+      picks: [
+        { say: "Impulsivity", how: "best", cash: 120, then: "Cure: not so fast. Think first." },
+        { say: "Macho", how: "bad", cash: -100, then: "Macho is showing off. This is acting before thinking." } ] },
+    { id: "hm-invuln1", fact: "invuln", src: "PHAK Ch. 2", quiz: true,
+      q: "“I've flown low on fuel lots of times. I'm always fine.”",
+      picks: [
+        { say: "Invulnerability", how: "best", cash: 120, then: "Cure: it could happen to me." },
+        { say: "Anti-authority", how: "bad", cash: -100, then: "They're not fighting rules. They think nothing bad happens to them." } ] },
+    { id: "hm-macho1", fact: "macho", src: "PHAK Ch. 2", quiz: true,
+      q: "“That crosswind? I'll show you how it's done.” Which attitude?",
+      picks: [
+        { say: "Macho", how: "best", cash: 120, then: "Cure: taking chances is foolish." },
+        { say: "Impulsivity", how: "bad", cash: -100, then: "That's rushing. This is showing off." } ] },
+    { id: "hm-resign1", fact: "resign", src: "PHAK Ch. 2", quiz: true,
+      q: "“We're lost and low on fuel. Nothing I can do now.”",
+      picks: [
+        { say: "Resignation", how: "best", cash: 120, then: "Cure: I'm not helpless. I can make a difference." },
+        { say: "Invulnerability", how: "bad", cash: -100, then: "They think they're doomed. Invulnerable pilots think they can't be hurt." } ] },
+    { id: "hm-decide1", fact: "decide", src: "PHAK Ch. 2", quiz: true,
+      q: "You diverted for weather. What's the last step of DECIDE?",
+      picks: [
+        { say: "Evaluate if it worked", how: "best", cash: 120, then: "Keep checking. Things change." },
+        { say: "Done, stop thinking", how: "bad", cash: -100, then: "The last E is Evaluate. Make sure it worked." } ] },
+    { id: "hm-srm1", fact: "srm", src: "PHAK Ch. 2", quiz: true,
+      q: "Alone, busy and unsure of the weather ahead. What's good SRM?",
+      picks: [
+        { say: "Ask a controller for help", how: "best", cash: 120, then: "They're one of your resources." },
+        { say: "Handle it yourself", how: "bad", cash: -100, then: "Help is a radio call away. Good pilots use it." } ] },
+    { id: "hm-srm2", fact: "srm", src: "PHAK Ch. 2", quiz: true,
+      q: "What are the 5 Ps?",
+      picks: [
+        { say: "Plan, Plane, Pilot, Passengers, Programming", how: "best", cash: 120, then: "Check them before and during the flight." },
+        { say: "Power, Pitch, Prop, Pedals, Pressure", how: "bad", cash: -100, then: "Those are airplane things. The 5 Ps check your whole flight." } ] },
+    { id: "hm-gethome1", fact: "gethome", src: "PHAK Ch. 2", quiz: true,
+      q: "Wedding in two hours. Clouds are getting lower ahead. What now?",
+      picks: [
+        { say: "Turn around or land", how: "best", cash: 120, then: "Being late beats not arriving." },
+        { say: "Go lower and keep going", how: "bad", cash: -100, then: "That's scud running. It's a classic trap." } ] },
+    { id: "hm-gethome2", fact: "gethome", src: "PHAK Ch. 2", quiz: true,
+      q: "What's the best time to plan a way out?",
+      picks: [
+        { say: "Before you leave", how: "best", cash: 120, then: "It's easier to decide when nobody's waiting." },
+        { say: "When the weather gets bad", how: "bad", cash: -100, then: "By then you'll want to keep going." } ] },
+    { id: "hm-wload1", fact: "wload", src: "PHAK Ch. 2", quiz: true,
+      q: "A door pops open just after takeoff. What's first?",
+      picks: [
+        { say: "Fly the airplane", how: "best", cash: 120, then: "It's loud, but the airplane still flies." },
+        { say: "Reach over and close it", how: "bad", cash: -100, then: "That takes your eyes off flying. Fly first." } ] },
+    { id: "hm-wload2", fact: "wload", src: "PHAK Ch. 2", quiz: true,
+      q: "When should you look up the next airport's frequencies?",
+      picks: [
+        { say: "While it's still quiet", how: "best", cash: 120, then: "Get ahead before things get busy." },
+        { say: "When you get close", how: "bad", cash: -100, then: "That's the busiest time. Do it early." } ] },
+    { id: "hm-expect1", fact: "expect", src: "FAA-H-8083-2A Ch. 6", quiz: true,
+      q: "You see the airport where you expected it. How do you avoid a mistake?",
+      picks: [
+        { say: "Check the runway heading", how: "best", cash: 120, then: "It might be the wrong airport. Check one more thing." },
+        { say: "Land, it looks right", how: "bad", cash: -100, then: "Pilots have landed at the wrong airport that way." } ] },
+    { id: "hm-confirm1", fact: "confirm", src: "FAA-H-8083-2A Ch. 6", quiz: true,
+      q: "The lake isn't where your chart says it should be. What now?",
+      picks: [
+        { say: "Maybe you're lost. Check again", how: "best", cash: 120, then: "Clues that don't fit are the important ones." },
+        { say: "The chart must be wrong", how: "bad", cash: -100, then: "That's confirmation bias. Believe the clue and check." } ] }
   ],
 
   /* ============================================================
@@ -2826,7 +3272,11 @@ window.CONTENT = {
     { id: "s-fuel", fact: "sump", label: "Fuel sample (uses 100LL)", src: "PHAK Ch. 7", bad: ["Blue, with clear beads at the bottom"], good: ["Clean and blue"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight", "ifr"], why: "Those beads are water. It can stop the engine.", oops: "The engine quit on climb-out", fix: { say: "Drain until it's clean", cost: 0 }, sys: true },
     { id: "s-mag", fact: "magchk", label: "Mag check (150 RPM limit)", src: "PHAK Ch. 7", bad: ["No drop at all", "Drops 225 RPM"], trap: [["Drops 125 RPM", "A drop inside the limit is normal."]], good: ["Drops 75 RPM", "Drops 100 RPM"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight", "ifr"], why: "No drop, or too much, means something's wrong.", oops: "The engine ran rough in the air", fix: { say: "Have a mechanic fix it", cost: 90 }, sys: true },
     { id: "s-oil", fact: "oillow", label: "Oil pressure after start", src: "PHAK Ch. 7", bad: ["Still zero"], good: ["In the green"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight", "ifr"], why: "You should see oil pressure during the start.", oops: "The engine seized", fix: { say: "Shut down and get it fixed", cost: 90 }, sys: true },
-    { id: "s-amp", fact: "ammeter", label: "Ammeter, engine running", src: "PHAK Ch. 7", bad: ["Stays on the minus side"], good: ["Slightly on the plus side"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight", "ifr"], why: "Minus means the battery is draining.", oops: "Radios and lights went dead", fix: { say: "Fix the alternator", cost: 90 }, sys: true }
+    { id: "s-amp", fact: "ammeter", label: "Ammeter, engine running", src: "PHAK Ch. 7", bad: ["Stays on the minus side"], good: ["Slightly on the plus side"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight", "ifr"], why: "Minus means the battery is draining.", oops: "Radios and lights went dead", fix: { say: "Fix the alternator", cost: 90 }, sys: true },
+    { id: "h-beer", fact: "bottle", label: "Pilot's last drink", src: "14 CFR 91.17(a)", bad: ["6 hours ago", "7 hours ago, feels fine"], good: ["3 days ago", "Doesn't drink"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight", "ifr"], why: "It must be at least 8 hours since any alcohol.", oops: "The FAA heard about it", fix: { say: "Send another pilot", cost: 40 }, hum: true },
+    { id: "h-pill", fact: "otc", label: "Pilot's medicine today", src: "PHAK Ch. 17; 14 CFR 91.17(a)(3)", bad: ["Benadryl this morning"], good: ["None"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight", "ifr"], why: "Benadryl makes you drowsy for a long time.", oops: "The pilot nodded off", fix: { say: "Send another pilot", cost: 40 }, hum: true },
+    { id: "h-nap", fact: "tired", label: "Pilot's sleep last night", src: "PHAK Ch. 17", bad: ["3 hours"], good: ["8 hours", "A full night"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight", "ifr"], why: "Too tired to fly. Only rest fixes that.", oops: "The pilot forgot the flaps", fix: { say: "Send another pilot", cost: 40 }, hum: true },
+    { id: "h-dive", fact: "scuba", label: "Last scuba dive (no stops)", src: "AIM 8-1-2", bad: ["6 hours ago"], trap: [["14 hours ago, flying at 3,000 feet", "Twelve hours is enough at 8,000 feet or below."]], good: ["Last week", "Never dives"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight", "ifr"], why: "Wait at least 12 hours after diving.", oops: "Joint pain in the air", fix: { say: "Send another pilot", cost: 40 }, hum: true }
   ],
 
   /* ============================================================

@@ -124,7 +124,7 @@ function sky(p, trip, clean) {
   const B = S.biz; p.wx = {};
   if (!B.sky || B.wn && Math.random() < (B.route ? .1 : .25)) return;
   B.wn = (B.wn || 0) + 1;
-  if (B.wn % 2 === 0 && Object.values(S.facts).filter(r => r.back).length <= 3) { const q = (B.route ? C.route.filter(q => (!q.air || B.air) && (!q.perf || B.perf) && (!q.sys || B.sys)).concat(C.weather) : C.weather).find(q => !B.wkinds.includes(q.id) && has(q.needs)); if (q) { B.wkinds.push(q.id); B.wfresh = q.id; } }
+  if (B.wn % 2 === 0 && Object.values(S.facts).filter(r => r.back).length <= 3) { const q = (B.route ? C.route.filter(q => (!q.air || B.air) && (!q.perf || B.perf) && (!q.sys || B.sys) && (!q.hum || B.hum)).concat(C.weather) : C.weather).find(q => !B.wkinds.includes(q.id) && has(q.needs)); if (q) { B.wkinds.push(q.id); B.wfresh = q.id; } }
   const some = B.wkinds.map(k => PAPER[k]).filter(q => q && has(q.needs) && !(q.hide || []).includes(trip) && (!q.cold || [11, 0, 1].includes(((B.month % 12) + 12) % 12)));
   // the plan and the sky take turns
   const plan = some.filter(q => q.route), can = plan.length && Math.random() < .6 ? plan : some;
@@ -228,14 +228,15 @@ function nextTurn() {
   if (B.n - B.talk >= 6) { const o = examiner(); if (o) { B.talk = B.n; return turn({ type: "oral", id: o.id, shown: false }); } }
   if (B.n - B.ev >= 2 && Math.random() < .62) {
     const e = best(C.events.filter(e => (S.used[e.id] === undefined || B.n - S.used[e.id] > 10 || S.used[e.id] > B.n)
-      && (B.sky || !isSky(e.fact)) && (B.route || !isRoute(e.fact)) && (B.air || !isAir(e.fact)) && (B.perf || !isPerf(e.fact)) && (B.sys || !isSys(e.fact)) && (e.fact !== "hundred" || has("lesson")) && (e.fact !== "flaps" || has("night"))), e => want(e.fact) + (rec(e.fact).seen ? 0 : S.biz.n > 25 ? 5 : 1.5) - (S.used[e.id] !== undefined ? 2 : 0))[0];
+      && (B.sky || !isSky(e.fact)) && (B.route || !isRoute(e.fact)) && (B.air || !isAir(e.fact)) && (B.perf || !isPerf(e.fact)) && (B.sys || !isSys(e.fact)) && (B.hum || !isHum(e.fact)) && (e.fact !== "hundred" || has("lesson")) && (e.fact !== "flaps" || has("night"))), e => want(e.fact) + (rec(e.fact).seen ? 0 : S.biz.n > 25 ? 5 : 1.5) - (S.used[e.id] !== undefined ? 2 : 0))[0];
     if (e) { B.ev = B.n; S.used[e.id] = B.n; return turn({ type: "event", id: e.id, order: shuffle(e.picks.map((_, i) => i)) }); }
   }
   if (B.n >= 9 && B.met && !B.sky) { B.sky = true; B.wn = 0; B.wkinds = ["w-ceil", "w-vis"]; return turn({ type: "meet", sky: true }); }
   if (B.sky && !B.route && B.wn >= 7 && B.n >= 26) { B.route = true; B.routeAt = B.n; B.wkinds.push("r-fuel"); B.wfresh = "r-fuel"; return turn({ type: "meet", route: true }); }
   if (B.route && !B.air && B.n >= Math.max(45, (B.routeAt || 0) + 16)) { B.air = true; B.airAt = B.n; B.wkinds.push("a-b"); B.wfresh = "a-b"; return turn({ type: "meet", air: true }); }
   if (B.air && !B.perf && B.n >= Math.max(64, (B.airAt || 0) + 16)) { B.perf = true; B.perfAt = B.n; B.wkinds.push("f-wt"); B.wfresh = "f-wt"; return turn({ type: "meet", perf: true }); }
-  if (B.perf && !B.sys && B.n >= Math.max(84, (B.perfAt || 0) + 16)) { B.sys = true; B.wkinds.push("s-fuel"); B.wfresh = "s-fuel"; return turn({ type: "meet", sys: true }); }
+  if (B.perf && !B.sys && B.n >= Math.max(84, (B.perfAt || 0) + 16)) { B.sys = true; B.sysAt = B.n; B.wkinds.push("s-fuel"); B.wfresh = "s-fuel"; return turn({ type: "meet", sys: true }); }
+  if (B.sys && !B.hum && B.n >= Math.max(104, (B.sysAt || 0) + 16)) { B.hum = true; B.wkinds.push("h-nap"); B.wfresh = "h-nap"; return turn({ type: "meet", hum: true }); }
   // renters start walking in once the airplane side makes sense
   if (B.n >= 5) {
     if (!B.met) { B.met = true; B.rn = 0; B.rkinds = ["p-review", "p-med40", "p-land"]; return turn({ type: "meet" }); }
@@ -504,7 +505,7 @@ function wireFlag(id, info) {
   };
 }
 /* the shared result screen */
-const isSky = fact => FACTS[fact].acs.startsWith("PA.I.C"), isRoute = fact => FACTS[fact].acs.startsWith("PA.I.D"), isAir = fact => FACTS[fact].acs.startsWith("PA.I.E"), isPerf = fact => FACTS[fact].acs.startsWith("PA.I.F"), isSys = fact => FACTS[fact].acs.startsWith("PA.I.G");
+const isSky = fact => FACTS[fact].acs.startsWith("PA.I.C"), isRoute = fact => FACTS[fact].acs.startsWith("PA.I.D"), isAir = fact => FACTS[fact].acs.startsWith("PA.I.E"), isPerf = fact => FACTS[fact].acs.startsWith("PA.I.F"), isSys = fact => FACTS[fact].acs.startsWith("PA.I.G"), isHum = fact => FACTS[fact].acs.startsWith("PA.I.H");
 const oops = q => q.oops || (q.id === "w-frost" ? "Barely got off the ground" : "Turned back by weather");
 const isRenter = fact => FACTS[fact].acs.startsWith("PA.I.A");
 function outcome(o) {
@@ -541,6 +542,10 @@ const SCREEN = {
   },
 
   meet(t) {
+    if (t.hum) {
+      app.innerHTML = `<div class="mid left"><p class="tag">NEW</p><h1 class="q">Now check the pilot.</h1><p class="lead">Tired, sick, hungover or in a hurry? The airplane can be perfect and the pilot can still be the problem.</p></div><button class="big" id="next">CHECK THE PILOT</button>`;
+      return tapOn(nextTurn);
+    }
     if (t.sys) {
       app.innerHTML = `<div class="mid left"><p class="tag">NEW</p><h1 class="q">Now learn how the airplane works.</h1><p class="lead">Engine, fuel, electricity and instruments. Renters will bring you odd noises and strange gauges.</p></div><button class="big" id="next">OPEN THE HANGAR</button>`;
       return tapOn(nextTurn);
@@ -595,7 +600,7 @@ const SCREEN = {
         flag: { id: e.id, info: { q: e.q, a: good.say + ". " + good.then, src: e.src, fact: e.fact } } });
     }
     const top = e.picks.find(x => x.how === "best");
-    app.innerHTML = `<div class="mid left">${isRenter(e.fact) ? `<p class="tag">A RENTER IS AT THE COUNTER</p>` : isSky(e.fact) ? `<p class="tag">WEATHER DESK</p>` : isRoute(e.fact) ? `<p class="tag">PLANNING TABLE</p>` : isAir(e.fact) ? `<p class="tag">CHART TABLE</p>` : isPerf(e.fact) ? `<p class="tag">LOADING THE AIRPLANE</p>` : isSys(e.fact) ? `<p class="tag">IN THE HANGAR</p>` : ""}<h1 class="q">${esc(e.q)}</h1>${PICS[e.pic] ? `<div class="pic">${PICS[e.pic]}</div>` : ""}${t.asked ? told([top.then, FACTS[e.fact].learn].filter((x, i, a) => a.indexOf(x) === i).join(" ")) : ""}</div><div class="picks">${t.asked ? "" : askButton(e.fact)}${t.order.map(i => `<button class="big pick" data-k="${i}">${esc(e.picks[i].say)}</button>`).join("")}</div>`;
+    app.innerHTML = `<div class="mid left">${isRenter(e.fact) ? `<p class="tag">A RENTER IS AT THE COUNTER</p>` : isSky(e.fact) ? `<p class="tag">WEATHER DESK</p>` : isRoute(e.fact) ? `<p class="tag">PLANNING TABLE</p>` : isAir(e.fact) ? `<p class="tag">CHART TABLE</p>` : isPerf(e.fact) ? `<p class="tag">LOADING THE AIRPLANE</p>` : isSys(e.fact) ? `<p class="tag">IN THE HANGAR</p>` : isHum(e.fact) ? `<p class="tag">CHECK THE PILOT</p>` : ""}<h1 class="q">${esc(e.q)}</h1>${PICS[e.pic] ? `<div class="pic">${PICS[e.pic]}</div>` : ""}${t.asked ? told([top.then, FACTS[e.fact].learn].filter((x, i, a) => a.indexOf(x) === i).join(" ")) : ""}</div><div class="picks">${t.asked ? "" : askButton(e.fact)}${t.order.map(i => `<button class="big pick" data-k="${i}">${esc(e.picks[i].say)}</button>`).join("")}</div>`;
     if ($("#ask")) $("#ask").onclick = () => ask(e.fact, e.id);
     $$(".pick").forEach(b => b.onclick = () => {
       mark(); t.k = +b.dataset.k; const k = e.picks[t.k];
@@ -684,7 +689,7 @@ function jobResult(t) {
   outcome(q ? { tone: "meh", icon: WARN, head: q.wx ? "It was fine to go" : "It was legal", row, why: legalWhy(q, r.show), note: "Someone else took the " + $$$(t.pay) + ".", src: q.src, flag }
     : { tone: "meh", icon: WARN, head: "It was good to go", why: "Everything on the clipboard was legal.", note: "Someone else took the " + $$$(t.pay) + "." });
 }
-const AREAS = [["PA.I.A", "Pilot qualifications"], ["PA.I.B", "Airworthiness"], ["PA.I.C", "Weather"], ["PA.I.D", "Cross-country planning"], ["PA.I.E", "Airspace"], ["PA.I.F", "Performance and limits"], ["PA.I.G", "How the airplane works"]];
+const AREAS = [["PA.I.A", "Pilot qualifications"], ["PA.I.B", "Airworthiness"], ["PA.I.C", "Weather"], ["PA.I.D", "Cross-country planning"], ["PA.I.E", "Airspace"], ["PA.I.F", "Performance and limits"], ["PA.I.G", "How the airplane works"], ["PA.I.H", "Your body and mind"]];
 function board(area) {
   return `<div class="board">${Object.keys(FACTS).filter(id => FACTS[id].acs.startsWith(area)).map(id => { const n = strength(id); return `<div class="cell s${n}"><span>${n ? esc(FACTS[id].name) : "?"}</span></div>`; }).join("")}</div>`;
 }
