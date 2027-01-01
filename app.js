@@ -46,6 +46,7 @@ const $$$ = n => (n < 0 ? "−$" : "$") + Math.abs(Math.round(n)).toLocaleString
 const rec = id => S.facts[id] || { right: 0, step: 0, due: 0, seen: false, back: false, days: [] };
 function record(id, how) {                 // ok | kinda | miss | met
   if (how === "ok" && S.biz.t && S.biz.t.redo) return;       // you saw the answer, then took it back
+  if (how === "ok" && S.biz.t && (S.biz.t.helped || []).includes(id)) how = "kinda";      // right, but with help: it comes back to try alone
   const r = Object.assign({}, rec(id)), t = today(), first = !r.seen;
   r.seen = true;
   if (how === "ok") {
@@ -143,6 +144,12 @@ const perks = () => (S.biz.perks || []).map(id => PERK[id]).filter(Boolean);
 const plus = k => perks().reduce((s, p) => s + (p.adds[k] || 0), 0), times = k => perks().reduce((s, p) => p.adds[k] === undefined ? s : s * p.adds[k], 1);
 const extra = (trip, renter) => plus("all") + plus(renter ? "rent" : "own") + (/^NIGHT/.test(TRIP[trip].when) ? plus("night") : 0);
 const fixCost = q => Math.round(q.fix.cost * (q.route ? 1 : q.wx ? times("wait") : times("fix")) / 5) * 5;
+/* not sure? pay your instructor for the rule, then make the call yourself. Topics you've never met are free. */
+const askCost = fact => rec(fact).seen ? Math.min(S.biz.cash, Math.round(4 * (1 + .15 * S.biz.goal)) * 10) : 0;
+const askButton = fact => { const c = askCost(fact); return `<button class="callin" id="ask"><span>Not sure? Call for help</span> <b>${c ? $$$(-c) : "FREE"}</b></button>`; };
+function ask(fact, id) { const B = S.biz, t = B.t; B.cash -= askCost(fact); (t.helped = t.helped || []).push(fact); (t.asked = t.asked || []).push(id); buzz(25); save(); render(); }
+const told = say => `<div class="told"><b>Your instructor says:</b><p>${esc(say)}</p></div>`;
+const advice = (q, x, p) => (q.months && x.sub && !q.months.noEdge ? "Good through " + lastDay(p.at[q.id] + q.months.limit) + ". " : "") + (x.how === "bad" ? q.why : x.how === "legal" ? legalWhy(q, x) : FACTS[q.fact].learn);
 /* one star per turn, never lost to a mistake */
 function star() { const B = S.biz, t = B.t; if (t.star || t.redo) return; t.star = true; B.good = (B.good || 0) + 1; if (plus("smart")) { const d = t.delta || 0; money(plus("smart")); t.delta += d; } }
 const pips = () => { const n = Math.min(C.perkEvery, S.biz.good || 0); return `<small class="pips">${"★".repeat(n)}${"☆".repeat(C.perkEvery - n)} ${n >= C.perkEvery ? "upgrade ready!" : "to an upgrade"}</small>`; };
@@ -298,7 +305,7 @@ function logJob(t, you, right) {
   const p = subject(t), rows = t.rows.map(id => look(PAPER[id], p, t.trip)), key = rows.filter(x => x.how !== "ok"), bad = rows.filter(x => x.how === "bad"), main = PAPER[(bad[0] || key[0] || rows.find(x => x.edge) || {}).id];
   const until = (bad.length ? bad : key.length ? key : rows.filter(x => x.edge)).filter(x => x.sub && !PAPER[x.id].months.noEdge).map(x => PAPER[x.id].label + ": good through " + lastDay(p.at[x.id] + PAPER[x.id].months.limit) + ".").join(" ");
   const a = (bad.length ? "No-go. " + bad.map(x => PAPER[x.id].why).join(" ") : "Go. " + (key.length ? key.map(x => legalWhy(PAPER[x.id], x)).join(" ") : "Everything was legal.")) + (until ? " " + until : "");
-  t.all = rows.map(x => { const q = PAPER[x.id], end = q.months && x.sub && !q.months.noEdge ? "Good through " + lastDay(p.at[x.id] + q.months.limit) + ". " : ""; return [q.label, x.text, x.how, x.id, x.how === "bad" ? q.why : x.how === "legal" ? legalWhy(q, x) : end + FACTS[q.fact].learn]; });
+  t.all = rows.map(x => { const q = PAPER[x.id]; return [q.label, x.text, x.how, x.id, advice(q, x, p)]; });
   logIt({ when: TRIP[t.trip].when, today: todayText(), q: tripName(t), rows: t.all, you, right, a, src: [...new Set((bad.length ? bad : key).map(x => PAPER[x.id].src))].join("; "),
     flag: main ? paperFlag(t, main, rows.find(x => x.id === main.id).text, a) : null });
 }
@@ -545,13 +552,14 @@ const SCREEN = {
     if (t.phase === "fix") {
       const q = PAPER[t.sel], x = look(q, p, t.trip);
       app.innerHTML = `<div class="mid left"><p class="tag">${q.route ? "THE PLAN" : q.wx ? "WEATHER" : esc(p.tail)}</p><h1 class="q">${esc(q.label)}</h1><p class="lead">${esc(x.text)}</p>${q.months ? `<p class="today">Today is ${todayText()}</p>` : ""}</div>
-        <button class="big" id="do">${esc(q.fix.say).toUpperCase()} <span class="nb">${fixCost(q) ? $$$(-fixCost(q)) : "FREE"}</span></button><button class="big plainbig" id="undo">GO BACK</button>`;
+        ${(t.asked || []).includes(q.id) ? told({ bad: "That's a problem. ", legal: "That's legal for this trip. ", ok: "This one's fine. " }[x.how] + advice(q, x, p)) : askButton(q.fact)}<button class="big" id="do">${esc(q.fix.say).toUpperCase()} <span class="nb">${fixCost(q) ? $$$(-fixCost(q)) : "FREE"}</span></button><button class="big plainbig" id="undo">GO BACK</button>`;
+      if ($("#ask")) $("#ask").onclick = () => ask(q.fact, q.id);
       $("#do").onclick = () => doFix(q.id);
       $("#undo").onclick = () => { t.phase = "ask"; t.sel = null; save(); render(); };
       return;
     }
     app.innerHTML = `<div class="offer"><div>${when(t.trip)}<h1 class="q">${esc(tripName(t))}</h1></div><p class="pay ${t.rush ? "rush" : ""}">${t.rush ? "<small>RUSH</small>" : ""}${$$$(t.pay)}</p></div>
-      <p class="hint ${t.msg ? (t.msg.good ? "good" : "") : "tip"}" role="status">${t.msg ? esc(t.msg.text) : (t.renter ? "Paying to rent. Tap any problem." : esc(p.tail) + ". Tap anything to fix it.")}</p>
+      <p class="hint ${t.msg ? (t.msg.good ? "good" : "") : "tip"}" role="status">${t.msg ? esc(t.msg.text) : (t.renter ? "Paying to rent. Tap one to fix or ask." : esc(p.tail) + ". Tap one to fix or ask.")}</p>
       <p class="today">Today is ${todayText()}</p><div class="files">${t.rows.map(id => { const q = PAPER[id], x = look(q, p, t.trip); return `<button class="file ${q.wx ? "wx" : ""} ${t.fixed.includes(id) ? "done" : ""}" data-f="${id}"><b>${esc(q.label)}</b><span>${esc(x.text)}</span>${t.fixed.includes(id) ? `<i class="dot">i</i>` : ""}</button>`; }).join("")}</div>
       <div class="row"><button class="choice nogo" id="no">${t.renter ? "SAY NO" : "TURN IT DOWN"}</button><button class="choice go" id="yes">${t.renter ? "LET THEM FLY" : "FLY IT"}</button></div>`;
     $$(".file").forEach(b => b.onclick = () => { if (t.fixed.includes(b.dataset.f)) return openInfo(PAPER[b.dataset.f].fact, PAPER[b.dataset.f].src); t.phase = "fix"; t.sel = b.dataset.f; buzz(12); save(); render(); });
@@ -563,12 +571,14 @@ const SCREEN = {
     if (t.phase === "result") {
       const k = e.picks[t.k], good = e.picks.find(x => x.how === "best");
       return outcome({ tone: k.how === "bad" ? (t.first ? "new" : "no") : k.how === "best" ? "ok" : "meh", icon: k.how === "best" ? CHECK : k.how === "bad" && t.first ? "" : WARN,
-        head: e.quiz ? (k.how === "best" ? "That's right" : t.first ? "New one. This one's free." : "Not quite") : k.how === "best" ? "Smart call" : k.how === "costly" ? "Legal, but pricey" : k.risky ? "Legal, but risky" : t.first ? "Not legal. This one's free." : "Not legal", why: k.then, note: e.quiz && k.how !== "best" ? "Answer: " + good.say + "." : "", src: e.src, rent: isRenter(e.fact),
+        head: e.quiz ? (k.how === "best" ? "That's right" : t.first ? "New one. This one's free." : "Not quite") : k.how === "best" ? "Smart call" : k.how === "costly" ? "Legal, but pricey" : k.risky ? "Legal, but risky" : t.first ? "Not legal. This one's free." : "Not legal", why: k.then, note: e.quiz && k.how !== "best" ? "Answer: " + good.say + "." : t.asked && k.how === "best" ? "It comes back soon, so you can try it alone." : "", src: e.src, rent: isRenter(e.fact),
         flag: { id: e.id, info: { q: e.q, a: good.say + ". " + good.then, src: e.src, fact: e.fact } } });
     }
-    app.innerHTML = `<div class="mid left">${isRenter(e.fact) ? `<p class="tag">A RENTER IS AT THE COUNTER</p>` : isSky(e.fact) ? `<p class="tag">WEATHER DESK</p>` : isRoute(e.fact) ? `<p class="tag">PLANNING TABLE</p>` : isAir(e.fact) ? `<p class="tag">CHART TABLE</p>` : ""}<h1 class="q">${esc(e.q)}</h1>${PICS[e.pic] ? `<div class="pic">${PICS[e.pic]}</div>` : ""}</div><div class="picks">${t.order.map(i => `<button class="big pick" data-k="${i}">${esc(e.picks[i].say)}</button>`).join("")}</div>`;
+    const top = e.picks.find(x => x.how === "best");
+    app.innerHTML = `<div class="mid left">${isRenter(e.fact) ? `<p class="tag">A RENTER IS AT THE COUNTER</p>` : isSky(e.fact) ? `<p class="tag">WEATHER DESK</p>` : isRoute(e.fact) ? `<p class="tag">PLANNING TABLE</p>` : isAir(e.fact) ? `<p class="tag">CHART TABLE</p>` : ""}<h1 class="q">${esc(e.q)}</h1>${PICS[e.pic] ? `<div class="pic">${PICS[e.pic]}</div>` : ""}${t.asked ? told([top.then, FACTS[e.fact].learn].filter((x, i, a) => a.indexOf(x) === i).join(" ")) : ""}</div><div class="picks">${t.asked ? "" : askButton(e.fact)}${t.order.map(i => `<button class="big pick" data-k="${i}">${esc(e.picks[i].say)}</button>`).join("")}</div>`;
+    if ($("#ask")) $("#ask").onclick = () => ask(e.fact, e.id);
     $$(".pick").forEach(b => b.onclick = () => {
-      mark(); t.k = +b.dataset.k; const k = e.picks[t.k], top = e.picks.find(x => x.how === "best");
+      mark(); t.k = +b.dataset.k; const k = e.picks[t.k];
       logIt({ q: e.q, you: k.say, right: k.how === "best", a: top.say + ". " + top.then, src: e.src, flag: { id: e.id, info: { q: e.q, a: top.say + ". " + top.then, src: e.src, fact: e.fact } } });
        t.first = !rec(e.fact).seen;
       record(e.fact, k.how === "best" ? "ok" : k.how === "costly" ? "kinda" : "miss");
