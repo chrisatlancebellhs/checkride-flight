@@ -729,7 +729,7 @@ window.CONTENT = {
       oral: [
         { id: "sfra-oral1", q: "What is a Special Flight Rules Area?", a: "Airspace with its own rules in 14 CFR part 93. Washington, DC has one that needs special training. They're marked on the charts." } ] },
     { id: "densalt", name: "Density altitude", also: ["hhh", "thin", "palt"], acs: "PA.I.F.K2a", weak: true, learn: "Density altitude is the altitude your airplane feels like it's at.",
-      more: "It's pressure altitude corrected for temperature. On a hot day the air is thin, so the airplane performs as if it were much higher than the airport really is. An airport near sea level can act like one thousands of feet up. That's why a Texas summer afternoon needs more runway than a winter morning.", src: "PHAK Ch. 11",
+      more: "It's pressure altitude corrected for temperature. On a hot day the air is thin, so the airplane performs as if it were much higher than the airport really is. An airport near sea level can act like one thousands of feet up. That's why a hot summer afternoon needs more runway than a winter morning.", src: "PHAK Ch. 11",
       oral: [
         { id: "densalt-oral1", q: "What is density altitude?", a: "Pressure altitude corrected for nonstandard temperature. The airplane performs as if it were at that altitude." },
         { id: "densalt-oral2", q: "Why should a pilot care about density altitude?", a: "High density altitude means thin air: less power, less thrust and less lift. Takeoffs get longer and climbs get weaker." } ] },
@@ -846,7 +846,182 @@ window.CONTENT = {
     { id: "backside", name: "Slow needs more power", also: ["ground", "stallaoa"], acs: "PA.I.F.K3", learn: "Very slow flight takes more power, not less.",
       more: "Normally you need more power to go faster. Get slow enough and it flips: the slower you go, the more power it takes to hold altitude. It's called the region of reversed command. On a slow, nose-high approach, pulling back won't stop a sink. You need power, and if you're too low and slow, there may not be enough.", src: "PHAK Ch. 11",
       oral: [
-        { id: "backside-oral1", q: "What is the region of reversed command?", a: "Flight so slow that holding altitude takes more power as you slow down. I need power, not just back pressure, to stop a sink." } ] }
+        { id: "backside-oral1", q: "What is the region of reversed command?", a: "Flight so slow that holding altitude takes more power as you slow down. I need power, not just back pressure, to stop a sink." } ] },
+    { id: "ctl3", name: "The three controls", also: ["adverse", "trim"], acs: "PA.I.G.K1a", learn: "Ailerons roll, the elevator pitches, and the rudder yaws.",
+      more: "Turn the yoke and the ailerons move opposite ways, one up and one down. The wing with its aileron up drops. Pull back and the elevator goes up, which pushes the tail down and the nose up. Push a pedal and the rudder swings the nose that way. Some airplanes have a stabilator instead: the whole tail surface moves as one piece.", src: "PHAK Ch. 6",
+      oral: [
+        { id: "ctl3-oral1", q: "What are the primary flight controls, and what does each do?", a: "Ailerons control roll. The elevator or stabilator controls pitch. The rudder controls yaw." } ] },
+    { id: "adverse", name: "Adverse yaw", also: ["ctl3", "lefty"], acs: "PA.I.G.K1a", learn: "Roll into a turn and the nose first swings the wrong way.",
+      more: "The wing going up has its aileron down. That makes more lift, but also more drag, and the drag pulls the nose toward the rising wing. So you roll right and the nose swings left. Use rudder along with aileron to cancel it. It's worst when you're slow and using a lot of aileron.", src: "PHAK Ch. 6",
+      oral: [
+        { id: "adverse-oral1", q: "What is adverse yaw, and how do you fix it?", a: "The rising wing makes more drag, so the nose yaws opposite the bank. I use rudder with the aileron to stay coordinated." } ] },
+    { id: "flapuse", name: "What flaps do", also: ["trim", "asi"], acs: "PA.I.G.K1b", learn: "Flaps add lift and drag, so you can land slower.",
+      more: "Flaps hang off the back edge of the wing. Putting them down adds both lift and drag. The first part mostly adds lift. The last part mostly adds drag. They let one wing do two jobs: fast in cruise, slow for landing. The nose may pitch up or down when they move, so be ready to trim.", src: "PHAK Ch. 6",
+      oral: [
+        { id: "flapuse-oral1", q: "What do flaps do?", a: "They increase both lift and drag, so the airplane can fly slower for landing. They can also change the pitch, so I expect to trim." } ] },
+    { id: "trim", name: "Trim", also: ["ctl3", "flapuse"], acs: "PA.I.G.K1b", learn: "Trim holds the pressure for you. It doesn't aim the airplane.",
+      more: "Trim is usually a small tab on the back of the elevator, moved by a wheel in the cockpit. The tab goes the opposite way from the elevator. Nose-up trim moves the tab down. Air pushes that tab up, and the elevator follows. Set the pitch first with the yoke, then trim until you can let go.", src: "PHAK Ch. 6",
+      oral: [
+        { id: "trim-oral1", q: "What is trim for?", a: "It relieves control pressure. I set pitch with the yoke first, then trim the pressure away." } ] },
+    { id: "stroke4", name: "Four strokes", also: ["mags", "cool"], acs: "PA.I.G.K1c", learn: "Intake, compression, power, exhaust. Suck, squeeze, bang, blow.",
+      more: "Each piston does four moves, over and over. Intake pulls fuel and air in. Compression squeezes it. Power is the burn that pushes the piston and turns the crankshaft. Exhaust pushes the burned gas out. The cylinders take turns, so one is always pushing. Most small airplanes have flat engines cooled by air, with cylinders on both sides.", src: "PHAK Ch. 7",
+      oral: [
+        { id: "stroke4-oral1", q: "Describe your engine's four strokes.", a: "Intake, compression, power and exhaust. Only the power stroke turns the crankshaft. The cylinders take turns so it runs smoothly." } ] },
+    { id: "mags", name: "Magnetos", also: ["magchk", "hotprop", "altfail"], acs: "PA.I.G.K1c", weak: true, learn: "Magnetos make spark on their own. They don't need the battery.",
+      what: { say: "A magneto is a small generator turned by the engine. A spinning magnet inside makes electricity for the spark plugs. Your key switch picks left, right or both.", src: "PHAK Ch. 7" },
+      more: "Most small airplanes have two magnetos. Each cylinder has two spark plugs, and each magneto fires one of them. Two sparks burn the fuel better and give you a backup. If one magneto quits, the engine keeps running with slightly less power.", src: "PHAK Ch. 7",
+      oral: [
+        { id: "mags-oral1", q: "Your alternator and battery both die. Does the engine quit?", a: "No. The magnetos make spark without the electrical system. The engine keeps running." },
+        { id: "mags-oral2", q: "Why are there two magnetos?", a: "Backup and better burning. Each one fires one of the two plugs in every cylinder." } ] },
+    { id: "magchk", name: "Magneto check", also: ["mags", "hotprop"], acs: "PA.I.G.K2", weak: true, learn: "A small RPM drop is good. No drop at all is bad.",
+      more: "Switch from both to one magneto and you lose one spark in each cylinder, so RPM drops a little. Your handbook lists the most it may drop. Too big a drop could be a dirty plug, a bad wire or bad timing. No drop at all isn't normal either. Don't fly until it's fixed.", src: "PHAK Ch. 7",
+      oral: [
+        { id: "magchk-oral1", q: "What are you looking for in the magneto check?", a: "A small RPM drop on each magneto, within the handbook limit. No drop, or too much, means I don't fly." } ] },
+    { id: "hotprop", name: "The propeller can bite", also: ["mags", "magchk"], acs: "PA.I.G.K1c", learn: "Treat every propeller like it could start at any time.",
+      more: "Magnetos need no battery. If the key is left on and someone moves the propeller, the engine can fire. It can happen with the key off too. A small ground wire shuts each magneto off, and if it breaks, that magneto stays live. Keep people clear of the propeller, always.", src: "PHAK Ch. 7",
+      oral: [
+        { id: "hotprop-oral1", q: "Can an engine start with the master switch off?", a: "Yes. Magnetos need no outside power. If the key is on, or a magneto ground wire is broken, moving the prop can fire it." } ] },
+    { id: "carbice", name: "Carburetor ice", also: ["carbsign", "carbheat", "fuelinj"], acs: "PA.I.G.K2", weak: true, learn: "Carburetor ice can form on a warm, humid day.",
+      what: { say: "The carburetor mixes fuel with air before it goes to the cylinders. Air squeezes through a narrow throat, and that pulls fuel in. Some engines use fuel injection instead and have no carburetor.", src: "PHAK Ch. 7" },
+      more: "Inside a carburetor, air speeds up and fuel evaporates. Both make it very cold, as much as 70 degrees Fahrenheit colder. Moisture can freeze in there and choke the engine. It's most likely below 70 degrees with humidity above 80 percent. But it can happen at 100 degrees with only 50 percent humidity. Low power in a descent is a dangerous time.", src: "PHAK Ch. 7",
+      oral: [
+        { id: "carbice-oral1", q: "When is carburetor ice most likely?", a: "Below about 70 degrees Fahrenheit with humidity over 80 percent. But it can happen on much warmer days, especially at low power." } ] },
+    { id: "carbsign", name: "Signs of carburetor ice", also: ["carbice", "carbheat", "csprop"], acs: "PA.I.G.R1", weak: true, learn: "First sign of carburetor ice: RPM slowly drops.",
+      more: "With a fixed-pitch propeller, watch for RPM dropping with the throttle untouched. Then the engine may run rough. With a constant-speed propeller, RPM stays the same because the blades adjust. Watch the manifold pressure drop instead.", src: "PHAK Ch. 7",
+      oral: [
+        { id: "carbsign-oral1", q: "How would you notice carburetor ice?", a: "Fixed-pitch propeller: RPM drops, then maybe roughness. Constant-speed: manifold pressure drops while RPM stays steady." } ] },
+    { id: "carbheat", name: "Carburetor heat", also: ["carbice", "carbsign"], acs: "PA.I.G.R2", weak: true, learn: "Use full carburetor heat and leave it on until the ice is gone.",
+      more: "Heat costs power, so RPM drops first. If there's ice, RPM then climbs as it melts. The engine may run rougher for a while as it swallows the water. Don't turn the heat off! It can take from 30 seconds to several minutes. Don't use it at full power for takeoff. Follow your airplane's handbook.", src: "PHAK Ch. 7",
+      oral: [
+        { id: "carbheat-oral1", q: "You turn on carburetor heat and the engine gets rougher. What do you do?", a: "Leave it fully on. That's melted ice going through the engine. It should smooth out and regain power." } ] },
+    { id: "mixture", name: "Mixture", also: ["deton", "cool"], acs: "PA.I.G.K1c", learn: "Go up, lean. Come down, enrich.",
+      more: "Mixture is how much fuel goes in with the air. Up high the air is thin but the fuel isn't, so you end up with too much fuel. That's called rich. It fouls spark plugs and costs power. Lean it by pulling the mixture control back. Coming down, add fuel again or it gets too lean, runs hot and loses power. Your handbook gives the steps.", src: "PHAK Ch. 7",
+      oral: [
+        { id: "mixture-oral1", q: "Why do you lean the mixture as you climb?", a: "Air gets thinner but fuel doesn't. Without leaning, the mixture gets too rich. That causes roughness and lost power." } ] },
+    { id: "fuelinj", name: "Fuel injection", also: ["carbice"], acs: "PA.I.G.K1c", learn: "Fuel injection has no carburetor, but hot starts can be hard.",
+      more: "Fuel goes straight to each cylinder. There's no carburetor throat to ice up, the fuel spreads more evenly, and the throttle responds faster. The downsides: it's hard to start when hot, and fuel can turn to vapor in the lines on a hot day. Ice can still block the air intake, so there's a second way in, called alternate air.", src: "PHAK Ch. 7",
+      oral: [
+        { id: "fuelinj-oral1", q: "Fuel injection or a carburetor: what's the difference?", a: "Injection sends fuel to each cylinder, so there's less icing risk. But it can be hard to start hot, and the intake can still ice over." } ] },
+    { id: "deton", name: "Detonation", also: ["mixture", "grade", "cool"], acs: "PA.I.G.K2", learn: "Detonation is fuel exploding in the cylinder instead of burning smoothly.",
+      more: "Normal fuel burns smoothly, like a push. Detonation is like a hammer. Causes: fuel grade too low, mixture too lean at high power, or long steep climbs that don't cool the engine. Preignition is different: a hot spot lights the fuel before the spark does. Both mean heat, lost power and damage. They often happen together.", src: "PHAK Ch. 7",
+      oral: [
+        { id: "deton-oral1", q: "What's the difference between detonation and preignition?", a: "Detonation is an explosion instead of a smooth burn. Preignition is fuel lighting too early from a hot spot. Both make heat and can wreck the engine." } ] },
+    { id: "csprop", name: "Constant-speed propeller", also: ["carbsign"], acs: "PA.I.G.K1c", weak: true, learn: "Throttle sets the power. The propeller control sets the RPM.",
+      what: { say: "The governor is a small device that controls the propeller's blade angle. Think of a bike: low pitch is like low gear, good for takeoff. High pitch is like high gear, good for cruise.", src: "PHAK Ch. 7" },
+      more: "A fixed-pitch propeller has one blade angle, so RPM shows your power. A constant-speed propeller changes its own blade angle to hold the RPM you picked. Manifold pressure shows your power. To add power: propeller first, then throttle. To cut power: throttle first, then propeller. The wrong order can strain the cylinders.", src: "PHAK Ch. 7",
+      oral: [
+        { id: "csprop-oral1", q: "How does a constant-speed propeller work?", a: "A governor changes blade angle to hold the RPM I set. Throttle controls power, shown on the manifold pressure gauge." } ] },
+    { id: "cool", name: "Cooling the engine", also: ["deton", "mixture", "oiljobs"], acs: "PA.I.G.K2", learn: "Engine too hot? Speed up, enrich the mixture, or reduce power.",
+      more: "Most small engines are cooled by air coming in the front. Metal plates called baffles steer it around the cylinders. Long, slow climbs at high power cool poorly. If it gets hot, lower the nose, add fuel or ease the power back. If you have cowl flaps, open them. Those are little doors that let hot air out.", src: "PHAK Ch. 7",
+      oral: [
+        { id: "cool-oral1", q: "Your engine temperature is climbing toward the red line. What can you do?", a: "Increase airspeed, enrich the mixture, reduce power, and open the cowl flaps if I have them." } ] },
+    { id: "gearbrk", name: "Gear and brakes", also: ["ctl3"], acs: "PA.I.G.K1d", learn: "Pedals steer on the ground. Each pedal can brake its own wheel.",
+      more: "Brakes are on the two main wheels, and usually run on hydraulic fluid. Press one brake alone to help turn: that's differential braking. Some nosewheels are linked to the pedals. Others swivel freely, so you steer with rudder and brakes. With a nosewheel, the airplane likes to roll straight. Tailwheel airplanes are harder to keep straight.", src: "PHAK Ch. 7",
+      oral: [
+        { id: "gearbrk-oral1", q: "How do you steer on the ground?", a: "With the rudder pedals. Differential braking, one brake at a time, helps with tighter turns." } ] },
+    { id: "oiljobs", name: "What oil does", also: ["oillow", "cool"], acs: "PA.I.G.K1e", learn: "Oil lubricates, cools, seals and cleans the engine.",
+      more: "Oil keeps metal from rubbing and carries heat away. It also seals the gap around the pistons and carries dirt away. Oil pressure tells you right away if it's flowing. You should see pressure as the engine starts. Oil temperature changes slowly, so a cold engine may take minutes to show any. Check the level on the dipstick before every flight.", src: "PHAK Ch. 7",
+      oral: [
+        { id: "oiljobs-oral1", q: "What does engine oil do?", a: "It lubricates, cools, seals around the pistons, and carries away dirt." } ] },
+    { id: "oillow", name: "Reading the oil gauges", also: ["oiljobs", "cool"], acs: "PA.I.G.R1", weak: true, learn: "Started up with no oil pressure? Shut it down.",
+      more: "You should see oil pressure during the start. Green means normal. Red lines mark the lowest and highest allowed. In flight, look at both oil gauges together. High temperature can be a late sign the engine is overheating. Your handbook has the limits and what to do about them.", src: "PHAK Ch. 7",
+      oral: [
+        { id: "oillow-oral1", q: "After starting, what do you check first, and why?", a: "Oil pressure. There should be a reading during the start. If not, I shut down before the engine is damaged." } ] },
+    { id: "feed", name: "How fuel gets there", also: ["selector", "altfail"], acs: "PA.I.G.K1e", weak: true, learn: "High wings can use gravity. Low wings need a fuel pump.",
+      more: "In a high-wing airplane, the tanks usually sit above the engine, so fuel can run downhill. In a low-wing airplane, the tanks sit below it, so fuel must be pumped up. The engine turns the main pump. An electric pump, often called the boost pump, helps with starting and backs it up if the main pump fails.", src: "PHAK Ch. 7",
+      oral: [
+        { id: "feed-oral1", q: "Why does a low-wing airplane have an electric fuel pump?", a: "The tanks are below the engine, so gravity can't do it. The electric pump helps start the engine and backs up the engine-driven pump." } ] },
+    { id: "selector", name: "Fuel selector", also: ["feed", "gauges"], acs: "PA.I.G.K1e", weak: true, learn: "Never run a tank dry. Switch tanks early.",
+      more: "Some airplanes can use both tanks at once. Others make you pick left or right. Then you have to switch now and then, to keep the weight even. If a tank runs dry, air gets in the lines and the engine can be hard to restart. Read the sign by the selector. It may limit which tank to use for takeoff and landing.", src: "PHAK Ch. 7",
+      oral: [
+        { id: "selector-oral1", q: "Why shouldn't you run a fuel tank completely dry?", a: "The engine quits, and air can get in the fuel lines. That makes it hard to restart." } ] },
+    { id: "vents", name: "Fuel vents", also: ["feed", "sump"], acs: "PA.I.G.K1e", learn: "Fuel tanks need an open vent to let air in.",
+      more: "As fuel leaves the tank, air has to take its place. The vent does that. Make sure it's open when you check the airplane. Ice can plug it. Fuel also grows when it warms up, so there's an overflow drain. Seeing a little drip from a full tank on a hot day is normal.", src: "PHAK Ch. 7",
+      oral: [
+        { id: "vents-oral1", q: "What do fuel vents do?", a: "They let outside air in so pressure in the tank stays normal as fuel is used." } ] },
+    { id: "sump", name: "Draining the fuel", also: ["fuelcol", "vents"], acs: "PA.I.G.K1e", weak: true, learn: "Drain every sump before every flight. Water sinks to the bottom.",
+      what: { say: "A sump is a low spot in the fuel tank or fuel system. Water and dirt collect there. A little drain valve lets you take some out before you fly.", src: "PHAK Ch. 7" },
+      more: "Water is heavier than gas, so it settles at the low spots. That's where the drains are. Drain into a clear cup and look for bubbles, a line, cloudiness or dirt. If you see any, keep draining until it's clean. Filling the tanks after the last flight of the day helps keep water from forming inside.", src: "PHAK Ch. 7",
+      oral: [
+        { id: "sump-oral1", q: "How do you check for bad fuel?", a: "I drain each sump and the strainer into a clear cup. I look for water, dirt and the right color, and drain until it's clean." } ] },
+    { id: "fuelcol", name: "Fuel colors", also: ["grade", "sump"], acs: "PA.I.G.K1e", weak: true, learn: "100LL is blue. Jet fuel is clear or straw colored.",
+      more: "The color tells you what you're getting. Red is 80, green is 100, blue is 100LL. Jet A has no color or looks like straw, and smells like kerosene. Signs help too: avgas has white letters on red. Jet fuel has white letters on black. Jet fuel in a gasoline engine is a serious mistake.", src: "PHAK Ch. 7",
+      oral: [
+        { id: "fuelcol-oral1", q: "What color is 100LL, and how is jet fuel different?", a: "100LL is blue. Jet A is clear or straw colored and smells like kerosene. Its signs have a black background." } ] },
+    { id: "grade", name: "Wrong fuel grade", also: ["fuelcol", "deton"], acs: "PA.I.G.K1e", learn: "Right grade not available? Go higher, never lower.",
+      more: "The grade tells how well fuel resists exploding in the cylinder. Too low a grade can overheat the engine and cause detonation. If you can't get the right one, use the next higher grade. The right grade is in the handbook and printed by the fuel caps. Car gas isn't allowed unless the airplane has FAA approval for it.", src: "PHAK Ch. 7",
+      oral: [
+        { id: "grade-oral1", q: "The airport doesn't have your fuel grade. What can you use?", a: "The next higher grade. Never lower, because it can cause detonation." } ] },
+    { id: "gauges", name: "Fuel gauges", also: ["selector", "gallons"], acs: "PA.I.G.R1", weak: true, learn: "Don't trust fuel gauges. Look in the tanks.",
+      more: "The FAA's handbook says gauges only have to be accurate when they read empty. Anything else needs checking. So look in each tank before you fly, then compare it with the gauge. In the air, go by time and fuel burn, and watch the gauges too.", src: "PHAK Ch. 7",
+      oral: [
+        { id: "gauges-oral1", q: "How accurate are fuel gauges?", a: "The FAA's handbook says they only have to be accurate at empty. I look in the tanks and keep track of time and fuel burn." } ] },
+    { id: "altern", name: "Alternator and battery", also: ["altfail", "ammeter", "mags"], acs: "PA.I.G.K1f", weak: true, learn: "The battery starts the engine. The alternator runs everything after that.",
+      what: { say: "An alternator is a small generator turned by the engine. It makes electricity for the lights, radios and other equipment, just like the one in a car.", src: "PHAK Ch. 7" },
+      more: "Once the engine is running, it turns the alternator. The alternator powers the lights and radios and recharges the battery. It makes slightly more voltage than the battery, which is how it pushes a charge in. A 12-volt battery gets about 14 volts. Remember, the spark plugs aren't on this system. The magnetos run them.", src: "PHAK Ch. 7",
+      oral: [
+        { id: "altern-oral1", q: "Describe your electrical system.", a: "An engine-driven alternator powers the equipment and charges the battery. The battery starts the engine and is the backup. Breakers or fuses protect the circuits." } ] },
+    { id: "altfail", name: "Alternator failure", also: ["altern", "ammeter", "mags"], acs: "PA.I.G.R2", weak: true, learn: "Alternator quits? Turn off what you don't need, and land soon.",
+      more: "Your battery is all you have left, and it may not last long. The engine keeps running because the magnetos make their own spark. Shut off everything you don't need, then plan to land at the nearest suitable airport. Electric flaps and landing gear use a lot of power. They could finish off a weak battery. Follow your handbook's checklist.", src: "AFH Ch. 18; PHAK Ch. 7",
+      oral: [
+        { id: "altfail-oral1", q: "Your alternator fails in flight. What do you do?", a: "Follow the checklist. Shut off what I don't need to save the battery, and land at the nearest suitable airport. The engine keeps running." } ] },
+    { id: "ammeter", name: "Ammeter", also: ["altern", "altfail"], acs: "PA.I.G.R1", learn: "Ammeter on the minus side means the battery is draining.",
+      more: "An ammeter with zero in the middle shows if the battery is charging or draining. Plus is charging. Minus is draining. Pegged at minus points to the alternator. Pegged at plus points to the voltage regulator. Some airplanes have a loadmeter that starts at zero and shows how hard the alternator is working. Some just have a warning light.", src: "PHAK Ch. 7",
+      oral: [
+        { id: "ammeter-oral1", q: "What does your ammeter tell you?", a: "Whether the battery is charging or draining. A steady minus in flight means the alternator isn't keeping up." } ] },
+    { id: "glass", name: "Glass cockpit", also: ["autop", "vacuum"], acs: "PA.I.G.K1g", learn: "A glass cockpit puts your flight instruments on one screen.",
+      more: "The main screen is the PFD, or primary flight display. Airspeed is a moving strip on the left. Altitude is usually on the right. Inside there are no spinning gyros. Solid-state sensors, called AHRS, do that job. A second screen, the MFD, can show other information.", src: "PHAK Ch. 8",
+      oral: [
+        { id: "glass-oral1", q: "What's a PFD?", a: "The primary flight display. It puts the main flight instruments on one screen." } ] },
+    { id: "autop", name: "Autopilot", also: ["glass"], acs: "PA.I.G.R3", learn: "Know how to turn the autopilot off before you turn it on.",
+      more: "An autopilot can hold things like altitude and heading. It cuts your work, but you're still the one flying. You can always overpower it by hand. Every system is different, so learn all the ways to disconnect yours from its instructions. If it does something you don't expect, turn it off and fly.", src: "PHAK Ch. 6",
+      oral: [
+        { id: "autop-oral1", q: "The autopilot does something you didn't expect. What do you do?", a: "Disconnect it and fly by hand. Then figure out why." } ] },
+    { id: "pitot", name: "Pitot and static", also: ["pitotblk", "staticblk", "altstatic"], acs: "PA.I.G.K1h", weak: true, learn: "Only the airspeed indicator uses the pitot tube.",
+      what: { say: "The pitot tube is a small tube that points straight into the wind. The faster you go, the harder air pushes into it. That's how the airspeed indicator knows your speed.", src: "PHAK Ch. 8" },
+      more: "The pitot tube faces forward and catches moving air. The static port feels still outside air. Three instruments use static air: airspeed, altimeter and vertical speed. Only airspeed uses both. So if the pitot tube plugs, you lose just airspeed. If the static port plugs, all three go wrong.", src: "PHAK Ch. 8",
+      oral: [
+        { id: "pitot-oral1", q: "Which instruments use the pitot-static system?", a: "Airspeed, altimeter and vertical speed. All three use static air. Only airspeed also uses the pitot tube." } ] },
+    { id: "pitotblk", name: "Blocked pitot tube", also: ["pitot", "pitotheat", "staticblk"], acs: "PA.I.G.R1", learn: "Pitot tube and its drain both blocked? Airspeed acts like an altimeter.",
+      more: "The tube has a small drain hole. If the front plugs but the drain is open, airspeed falls to zero. If both plug, pressure is trapped inside. Then airspeed won't change when you speed up or slow down. Climb and it reads higher. Descend and it reads lower. Pitot heat helps keep ice out.", src: "PHAK Ch. 8",
+      oral: [
+        { id: "pitotblk-oral1", q: "Your pitot tube and drain hole both ice over. What does airspeed do?", a: "It acts like an altimeter. It reads higher as I climb and lower as I descend, whatever my real speed is." } ] },
+    { id: "staticblk", name: "Blocked static port", also: ["altstatic", "pitot", "pitotblk"], acs: "PA.I.G.R1", weak: true, learn: "Static port blocked: altimeter freezes and vertical speed shows zero.",
+      more: "Old air is trapped inside, so the altimeter stays at the altitude where it plugged. Vertical speed sits at zero. Airspeed still moves, but it lies. Above that altitude it reads too slow. Below it, too fast. Too fast is the dangerous one on landing, because you're really slower than it says.", src: "PHAK Ch. 8",
+      oral: [
+        { id: "staticblk-oral1", q: "Your static port gets blocked. What do you see?", a: "Altimeter frozen, vertical speed at zero. Airspeed reads low above that altitude and high below it." } ] },
+    { id: "altstatic", name: "Alternate static", also: ["staticblk", "pitot"], acs: "PA.I.G.R2", learn: "Alternate static makes altitude and airspeed read a little high.",
+      more: "It's a backup valve that takes air from inside the cabin. Pressure in there is usually slightly lower than outside. So the altimeter and airspeed read a little high. Vertical speed shows a quick climb, then settles down. Your handbook gives the exact error.", src: "PHAK Ch. 8",
+      oral: [
+        { id: "altstatic-oral1", q: "You open the alternate static source. What changes?", a: "The altimeter and airspeed read slightly high. Vertical speed shows a brief climb, then settles." } ] },
+    { id: "vacuum", name: "Vacuum instruments", also: ["drift", "glass", "altern"], acs: "PA.I.G.K1h", weak: true, learn: "The vacuum pump usually runs the attitude and heading indicators.",
+      more: "Many airplanes have a pump on the engine that pulls air past two gyros to keep them spinning. Gyros are spinning wheels that hold steady. The turn coordinator usually runs on electricity instead. That's on purpose, so one failure can't take all three. Watch the vacuum gauge. If it's low, don't trust those two instruments. Glass cockpits don't work this way.", src: "PHAK Ch. 8",
+      oral: [
+        { id: "vacuum-oral1", q: "The vacuum pump fails. What do you lose?", a: "Usually the attitude and heading indicators. The turn coordinator is usually electric, so it still works." } ] },
+    { id: "drift", name: "Heading indicator drift", also: ["vacuum", "turnerr", "ands"], acs: "PA.I.G.K1h", learn: "Reset the heading indicator to the compass about every 15 minutes.",
+      more: "The heading indicator is steady, but it slowly drifts off. Friction does some of it, and the turning earth does the rest. Fly straight and level at a steady speed when you reset it. Otherwise the compass itself is wrong. Some fancier ones set themselves.", src: "PHAK Ch. 8",
+      oral: [
+        { id: "drift-oral1", q: "Why do you reset the heading indicator?", a: "It drifts because of friction and the earth turning. I match it to the compass about every 15 minutes, straight and level at a steady speed." } ] },
+    { id: "turnerr", name: "Compass in turns", also: ["ands", "drift", "headings"], acs: "PA.I.G.K1h", learn: "Turning by compass: stop early for north, late for south.",
+      more: "The compass tilts in a turn and gives a false reading. Remember UNOS: undershoot north, overshoot south. Turning to north, roll out before you reach it. Turning to south, go past it. How much? About 15 degrees plus half your latitude. At 30 degrees latitude, that's 30 degrees.", src: "PHAK Ch. 8",
+      oral: [
+        { id: "turnerr-oral1", q: "How do you turn to north using only the compass?", a: "I stop early, about 15 degrees plus half my latitude. For south, I go past by the same amount." } ] },
+    { id: "ands", name: "Compass and speed", also: ["turnerr", "drift"], acs: "PA.I.G.K1h", learn: "Heading east or west: speed up, compass shows north. Slow, south.",
+      more: "The word is ANDS: accelerate north, decelerate south. The airplane isn't turning. The compass card just tips when you change speed. Headings near east and west are where it happens. Hold a steady speed and it settles down.", src: "PHAK Ch. 8",
+      oral: [
+        { id: "ands-oral1", q: "What does ANDS mean?", a: "Accelerate north, decelerate south. On east or west headings, the compass shows a false turn when I change speed." } ] },
+    { id: "heatco", name: "Cabin heat and carbon monoxide", also: ["oxy", "sick"], acs: "PA.I.G.K1i", weak: true, learn: "Cabin heat comes off the exhaust. A crack can poison you.",
+      more: "Outside air is warmed by flowing around the hot muffler, then goes into the cabin. If the exhaust has a crack, carbon monoxide can come too. You can't see it or smell it. Headache, dizziness, sleepiness or blurry vision are warnings. Turn off the heater and open fresh air and windows. Use oxygen if you have it. Carry a detector.", src: "PHAK Ch. 7; PHAK Ch. 17",
+      oral: [
+        { id: "heatco-oral1", q: "Headache and exhaust smell with the heater on. What do you do?", a: "Assume it's carbon monoxide. Heater off, fresh air vents and windows open, oxygen if I have it, and land." } ] },
+    { id: "pitotheat", name: "Ice protection", also: ["ice", "pitotblk"], acs: "PA.I.G.K1j", weak: true, learn: "Pitot heat does not make an airplane safe for icing.",
+      more: "Most light airplanes only have a heated pitot tube. That keeps your airspeed working. It does nothing for the wings or propeller. If you hit ice in an airplane not approved for it, get out right away. Anti-ice stops ice from forming. Deice removes ice that's already there.", src: "PHAK Ch. 7",
+      oral: [
+        { id: "pitotheat-oral1", q: "Your airplane has pitot heat. Can you fly into icing?", a: "No. Most light airplanes aren't approved for icing. Pitot heat only protects the pitot tube. If I find ice, I leave right away." } ] },
+    { id: "oxy", name: "Oxygen rules", also: ["heatco"], acs: "PA.I.G.K1l", weak: true, learn: "Pilot oxygen: above 12,500 after 30 minutes. Above 14,000, always.",
+      more: "These are cabin altitudes. Above 12,500 up to 14,000, the pilot needs oxygen for any time past 30 minutes. Above 14,000, the pilot uses it the whole time. Above 15,000, every person on board must be provided with it. These are legal limits.", src: "14 CFR 91.211(a)",
+      oral: [
+        { id: "oxy-oral1", q: "When do you need oxygen?", a: "Above 12,500 up to 14,000, for time past 30 minutes. Above 14,000, the whole time. Above 15,000, everyone must be provided with it." } ] }
   ],
 
   /* ============================================================
@@ -2264,7 +2439,347 @@ window.CONTENT = {
       q: "Slow, nose high and sinking on short final. What do you need?",
       picks: [
         { say: "Add power", how: "best", cash: 120, then: "At this speed, pulling back only makes it worse." },
-        { say: "Pull back more", how: "bad", cash: -100, then: "That adds drag and gets you closer to a stall." } ] }
+        { say: "Pull back more", how: "bad", cash: -100, then: "That adds drag and gets you closer to a stall." } ] },
+    { id: "sy-ctl31", fact: "ctl3", src: "PHAK Ch. 6", quiz: true,
+      q: "You turn the yoke right. What does the right aileron do?",
+      picks: [
+        { say: "Goes up", how: "best", cash: 120, then: "It cuts lift on that side, so the right wing drops." },
+        { say: "Goes down", how: "bad", cash: -100, then: "That's the left one. Down adds lift and raises the wing." } ] },
+    { id: "sy-ctl32", fact: "ctl3", src: "PHAK Ch. 6", quiz: true,
+      q: "Which control swings the nose left and right?",
+      picks: [
+        { say: "The rudder", how: "best", cash: 120, then: "That motion is called yaw. Your feet control it." },
+        { say: "The elevator", how: "bad", cash: -100, then: "The elevator moves the nose up and down." } ] },
+    { id: "sy-adverse1", fact: "adverse", src: "PHAK Ch. 6", quiz: true,
+      q: "You roll right with no rudder. Which way does the nose go first?",
+      picks: [
+        { say: "Left", how: "best", cash: 120, then: "The rising left wing has more drag. Add right rudder." },
+        { say: "Right", how: "bad", cash: -100, then: "It gets there later. Drag on the left wing pulls it left." } ] },
+    { id: "sy-adverse2", fact: "adverse", src: "PHAK Ch. 6", quiz: true,
+      q: "When is adverse yaw worst?",
+      picks: [
+        { say: "When you're slow", how: "best", cash: 120, then: "Slow flight needs bigger aileron movements. That makes more drag." },
+        { say: "When you're fast", how: "bad", cash: -100, then: "Fast controls work well with small movements." } ] },
+    { id: "sy-flapuse1", fact: "flapuse", src: "PHAK Ch. 6", quiz: true,
+      q: "The last notch of flaps mostly adds what?",
+      picks: [
+        { say: "Drag", how: "best", cash: 120, then: "Early flap travel adds lift. The last part mostly adds drag." },
+        { say: "Lift", how: "bad", cash: -100, then: "That's the first part. The end is mostly drag." } ] },
+    { id: "sy-flapuse2", fact: "flapuse", src: "PHAK Ch. 6", quiz: true,
+      q: "You lower flaps and the nose moves. What now?",
+      picks: [
+        { say: "Hold it, then trim", how: "best", cash: 120, then: "Flaps can push the nose either way. It depends on the airplane." },
+        { say: "Nothing, it fixes itself", how: "bad", cash: -100, then: "You hold the pitch you want. Then trim." } ] },
+    { id: "sy-trim1", fact: "trim", src: "PHAK Ch. 6", quiz: true,
+      q: "You're holding steady back pressure in a climb. What helps?",
+      picks: [
+        { say: "Trim nose up", how: "best", cash: 120, then: "Trim until your hand can relax." },
+        { say: "Keep pulling", how: "bad", cash: -100, then: "It works, but you'll get tired and wander off altitude." } ] },
+    { id: "sy-stroke41", fact: "stroke4", src: "PHAK Ch. 7", quiz: true,
+      q: "Which stroke turns the propeller?",
+      picks: [
+        { say: "Power", how: "best", cash: 120, then: "The burning mixture drives the piston and turns the crankshaft." },
+        { say: "Compression", how: "bad", cash: -100, then: "That one only squeezes the mixture. It uses power." } ] },
+    { id: "sy-stroke42", fact: "stroke4", src: "PHAK Ch. 7", quiz: true,
+      q: "What comes right after intake?",
+      picks: [
+        { say: "Compression", how: "best", cash: 120, then: "Suck, squeeze, bang, blow." },
+        { say: "Power", how: "bad", cash: -100, then: "Squeeze it first. Then light it." } ] },
+    { id: "sy-mags1", fact: "mags", src: "PHAK Ch. 7", quiz: true,
+      q: "The whole electrical system dies in flight. What does the engine do?",
+      picks: [
+        { say: "Keeps running", how: "best", cash: 120, then: "Magnetos make their own spark. No battery needed." },
+        { say: "Quits", how: "bad", cash: -100, then: "Magnetos don't use the electrical system at all." } ] },
+    { id: "sy-mags2", fact: "mags", src: "PHAK Ch. 7", quiz: true,
+      q: "Why does each cylinder have two spark plugs?",
+      picks: [
+        { say: "Better burning, and a backup", how: "best", cash: 120, then: "Each plug is fired by a different magneto." },
+        { say: "One for starting, one for flying", how: "bad", cash: -100, then: "Both fire the whole time. Each has its own magneto." } ] },
+    { id: "sy-magchk1", fact: "magchk", src: "PHAK Ch. 7", quiz: true,
+      q: "You switch to the left magneto. RPM doesn't drop at all.",
+      picks: [
+        { say: "Don't fly", how: "best", cash: 120, then: "No drop isn't normal. Get it checked." },
+        { say: "Great, a perfect engine", how: "bad", cash: -100, then: "A healthy one drops a little. No drop is a warning." } ] },
+    { id: "sy-magchk2", fact: "magchk", src: "PHAK Ch. 7", quiz: true,
+      q: "You switch to one magneto and the engine quits.",
+      picks: [
+        { say: "Don't fly", how: "best", cash: 120, then: "That magneto isn't working. You've lost your backup." },
+        { say: "Fly on the good one", how: "bad", cash: -100, then: "You'd take off with no backup. Fix it first." } ] },
+    { id: "sy-hotprop1", fact: "hotprop", src: "PHAK Ch. 7", quiz: true,
+      q: "Master off, key off. Is it safe to turn the propeller?",
+      picks: [
+        { say: "No, treat it as live", how: "best", cash: 120, then: "A broken ground wire leaves the magneto ready to fire." },
+        { say: "Yes, everything's off", how: "bad", cash: -100, then: "A broken ground wire would leave a magneto live." } ] },
+    { id: "sy-carbice1", fact: "carbice", src: "PHAK Ch. 7", quiz: true,
+      q: "It's 65 degrees and very humid. Can carburetor ice form?",
+      picks: [
+        { say: "Yes, very likely", how: "best", cash: 120, then: "The carburetor can chill the air by up to 70 degrees." },
+        { say: "No, it's too warm", how: "bad", cash: -100, then: "Air gets much colder inside. This is prime carburetor ice weather." } ] },
+    { id: "sy-carbice2", fact: "carbice", src: "PHAK Ch. 7", quiz: true,
+      q: "When is carburetor ice especially dangerous?",
+      picks: [
+        { say: "Descending at low power", how: "best", cash: 120, then: "Ice can build unnoticed until you need power again." },
+        { say: "Taking off at full power", how: "bad", cash: -100, then: "Ice can form any time, but low power hides it." } ] },
+    { id: "sy-carbsign1", fact: "carbsign", src: "PHAK Ch. 7", quiz: true,
+      q: "Fixed-pitch propeller. RPM sags and you didn't touch anything. First guess?",
+      picks: [
+        { say: "Carburetor ice", how: "best", cash: 120, then: "If you have a carburetor, go full carburetor heat now." },
+        { say: "Nothing, it's normal", how: "bad", cash: -100, then: "RPM shouldn't drift down alone. Ice may be building." } ] },
+    { id: "sy-carbsign2", fact: "carbsign", src: "PHAK Ch. 7", quiz: true,
+      q: "Constant-speed propeller. What shows carburetor ice?",
+      picks: [
+        { say: "Manifold pressure drops", how: "best", cash: 120, then: "The propeller adjusts itself to hold RPM, which hides the trouble." },
+        { say: "RPM drops", how: "bad", cash: -100, then: "Blades adjust to hold RPM. Look at manifold pressure." } ] },
+    { id: "sy-carbheat1", fact: "carbheat", src: "PHAK Ch. 7", quiz: true,
+      q: "Carburetor heat is on and the engine runs rougher. Now what?",
+      picks: [
+        { say: "Leave it fully on", how: "best", cash: 120, then: "That's melted ice going through. It should smooth out soon." },
+        { say: "Turn it off", how: "bad", cash: -100, then: "The ice stays, and it can get worse." } ] },
+    { id: "sy-carbheat2", fact: "carbheat", src: "PHAK Ch. 7", quiz: true,
+      q: "Carburetor heat on: RPM drops, then slowly rises. What happened?",
+      picks: [
+        { say: "Ice melted", how: "best", cash: 120, then: "The drop is from hot air. The rise is ice leaving." },
+        { say: "Nothing was there", how: "bad", cash: -100, then: "With no ice, RPM drops and stays down." } ] },
+    { id: "sy-mixture1", fact: "mixture", src: "PHAK Ch. 7", quiz: true,
+      q: "You descend from 8,000 feet with the mixture still lean. Problem?",
+      picks: [
+        { say: "It gets too lean", how: "best", cash: 120, then: "Thicker air needs more fuel. Enrich it on the way down." },
+        { say: "It gets too rich", how: "bad", cash: -100, then: "That's climbing. Going down, the air gets thicker." } ] },
+    { id: "sy-mixture2", fact: "mixture", src: "PHAK Ch. 7", quiz: true,
+      q: "You run up at a high mountain airport. The engine's rough. Likely cause?",
+      picks: [
+        { say: "Mixture too rich", how: "best", cash: 120, then: "Thin air and full fuel foul the plugs. Lean it." },
+        { say: "Mixture too lean", how: "bad", cash: -100, then: "Full rich is set for sea level. Up here it's too much." } ] },
+    { id: "sy-fuelinj1", fact: "fuelinj", src: "PHAK Ch. 7", quiz: true,
+      q: "Your engine is fuel injected. Can ice still cause trouble?",
+      picks: [
+        { say: "Yes, it can block the intake", how: "best", cash: 120, then: "That's impact ice. Alternate air gives the engine another way to breathe." },
+        { say: "No, never", how: "bad", cash: -100, then: "No carburetor ice, but ice can still cover the intake." } ] },
+    { id: "sy-deton1", fact: "deton", src: "PHAK Ch. 7", quiz: true,
+      q: "A hot spot lights the fuel before the spark. What's that called?",
+      picks: [
+        { say: "Preignition", how: "best", cash: 120, then: "Pre means before. It lit too early." },
+        { say: "Detonation", how: "bad", cash: -100, then: "That's the fuel exploding instead of burning smoothly." } ] },
+    { id: "sy-deton2", fact: "deton", src: "PHAK Ch. 7", quiz: true,
+      q: "Steep climb, engine getting too hot. Mixture is lean. What helps?",
+      picks: [
+        { say: "Richer mixture, lower nose", how: "best", cash: 120, then: "Extra fuel and more airflow both cool the engine." },
+        { say: "Leaner mixture", how: "bad", cash: -100, then: "Lean at high power is a cause of detonation." } ] },
+    { id: "sy-csprop1", fact: "csprop", src: "PHAK Ch. 7", quiz: true,
+      q: "Constant-speed propeller. You want more power. What moves first?",
+      picks: [
+        { say: "Propeller control", how: "best", cash: 120, then: "RPM up first, then manifold pressure. It protects the cylinders." },
+        { say: "Throttle", how: "bad", cash: -100, then: "High pressure at low RPM strains the engine." } ] },
+    { id: "sy-csprop2", fact: "csprop", src: "PHAK Ch. 7", quiz: true,
+      q: "Constant-speed propeller. What shows your power?",
+      picks: [
+        { say: "Manifold pressure", how: "best", cash: 120, then: "RPM holds steady, so it can't tell you about power." },
+        { say: "Only RPM", how: "bad", cash: -100, then: "That works for a fixed-pitch propeller." } ] },
+    { id: "sy-cool1", fact: "cool", src: "PHAK Ch. 7", quiz: true,
+      q: "The engine is running hot in a climb. Best move?",
+      picks: [
+        { say: "Lower the nose", how: "best", cash: 120, then: "More speed means more cooling air." },
+        { say: "Raise the nose", how: "bad", cash: -100, then: "Slower flight means less cooling air. It gets hotter." } ] },
+    { id: "sy-cool2", fact: "cool", src: "PHAK Ch. 7", quiz: true,
+      q: "The engine is too hot. What about the mixture?",
+      picks: [
+        { say: "Make it richer", how: "best", cash: 120, then: "Extra fuel helps cool the cylinders." },
+        { say: "Make it leaner", how: "bad", cash: -100, then: "Too lean runs hotter and can cause detonation." } ] },
+    { id: "sy-gearbrk1", fact: "gearbrk", src: "PHAK Ch. 7", quiz: true,
+      q: "Press only the left brake while taxiing. What happens?",
+      picks: [
+        { say: "It turns left", how: "best", cash: 120, then: "One wheel slows and the airplane swings that way." },
+        { say: "It turns right", how: "bad", cash: -100, then: "The braked wheel holds back, so you swing toward it." } ] },
+    { id: "sy-oiljobs1", fact: "oiljobs", src: "PHAK Ch. 7", quiz: true,
+      q: "You start a cold engine. Which gauge should move right away?",
+      picks: [
+        { say: "Oil pressure", how: "best", cash: 120, then: "No pressure means the oil may not be flowing. Shut down." },
+        { say: "Oil temperature", how: "bad", cash: -100, then: "That can take several minutes. Watch the pressure first." } ] },
+    { id: "sy-oillow1", fact: "oillow", src: "PHAK Ch. 7", quiz: true,
+      q: "The engine starts. Oil pressure stays at zero. You…",
+      picks: [
+        { say: "Shut it down", how: "best", cash: 120, then: "An engine without oil wrecks itself quickly." },
+        { say: "Let it warm up first", how: "bad", cash: -100, then: "Oil temperature is slow. Pressure should be there from the start." } ] },
+    { id: "sy-feed1", fact: "feed", src: "PHAK Ch. 7", quiz: true,
+      q: "Low wing. The engine-driven fuel pump fails. What saves you?",
+      picks: [
+        { say: "The electric boost pump", how: "best", cash: 120, then: "That's why it's there. Turn it on." },
+        { say: "Gravity", how: "bad", cash: -100, then: "The tanks are below the engine. Fuel won't run uphill." } ] },
+    { id: "sy-feed2", fact: "feed", src: "PHAK Ch. 7", quiz: true,
+      q: "Which airplane can feed fuel by gravity alone?",
+      picks: [
+        { say: "High wing", how: "best", cash: 120, then: "The tanks are above the engine, so it runs downhill." },
+        { say: "Low wing", how: "bad", cash: -100, then: "Its tanks are below the engine. It needs a pump." } ] },
+    { id: "sy-selector1", fact: "selector", src: "PHAK Ch. 7", quiz: true,
+      q: "Only left and right on your fuel selector. Why switch during flight?",
+      picks: [
+        { say: "To keep the wings balanced", how: "best", cash: 120, then: "Burning one side makes the other wing heavy. It also avoids a dry tank." },
+        { say: "It isn't needed", how: "bad", cash: -100, then: "One tank would run dry while the other stays full." } ] },
+    { id: "sy-selector2", fact: "selector", src: "PHAK Ch. 7", quiz: true,
+      q: "The engine quits right after one tank ran dry. First thought?",
+      picks: [
+        { say: "Switch to the other tank", how: "best", cash: 120, then: "There may be plenty of fuel on the other side." },
+        { say: "Out of fuel, land now", how: "bad", cash: -100, then: "Check the other tank first. Keep flying the airplane." } ] },
+    { id: "sy-vents1", fact: "vents", src: "PHAK Ch. 7", quiz: true,
+      q: "Hot day, tanks just filled. Fuel drips from the overflow drain. Normal?",
+      picks: [
+        { say: "Yes", how: "best", cash: 120, then: "Fuel expands as it warms up. The drain gives it somewhere to go." },
+        { say: "No, ground the airplane", how: "bad", cash: -100, then: "Warm fuel expands. A little overflow is expected." } ] },
+    { id: "sy-sump1", fact: "sump", src: "PHAK Ch. 7", quiz: true,
+      q: "There's a clear layer under the blue fuel in your cup. What is it?",
+      picks: [
+        { say: "Water", how: "best", cash: 120, then: "Keep draining and checking until no trace is left." },
+        { say: "Cleaner fuel", how: "bad", cash: -100, then: "Water sinks below gas. That layer can stop your engine." } ] },
+    { id: "sy-sump2", fact: "sump", src: "PHAK Ch. 7", quiz: true,
+      q: "Two samples show water. The third is clean. Good to go?",
+      picks: [
+        { say: "Check the other drains too", how: "best", cash: 120, then: "Every tank and the strainer must be clean." },
+        { say: "Yes, one tank is enough", how: "bad", cash: -100, then: "Water can hide in another low spot." } ] },
+    { id: "sy-fuelcol1", fact: "fuelcol", src: "PHAK Ch. 7", quiz: true,
+      q: "The fuel truck has white letters on a black background. What's in it?",
+      picks: [
+        { say: "Jet fuel", how: "best", cash: 120, then: "Stop them! Avgas signs are red." },
+        { say: "Avgas", how: "bad", cash: -100, then: "Avgas is white letters on red. Black means jet fuel." } ] },
+    { id: "sy-fuelcol2", fact: "fuelcol", src: "PHAK Ch. 7", quiz: true,
+      q: "You ordered 100LL. What color should your sample be?",
+      picks: [
+        { say: "Blue", how: "best", cash: 120, then: "The LL means low lead." },
+        { say: "Green", how: "bad", cash: -100, then: "Green is grade 100. Low lead is blue." } ] },
+    { id: "sy-grade1", fact: "grade", src: "PHAK Ch. 7", quiz: true,
+      q: "Your engine needs grade 100. They only have grade 80.",
+      picks: [
+        { say: "Don't use it", how: "best", cash: 120, then: "A lower grade can overheat the engine and cause detonation." },
+        { say: "It's close enough", how: "bad", cash: -100, then: "Never go lower. Only the next higher grade will do." } ] },
+    { id: "sy-grade2", fact: "grade", src: "PHAK Ch. 7", quiz: true,
+      q: "Can you fill up with regular car gas?",
+      picks: [
+        { say: "Only with special FAA approval", how: "best", cash: 120, then: "It's called a Supplemental Type Certificate, or STC." },
+        { say: "Sure, gas is gas", how: "bad", cash: -100, then: "Not without FAA approval for that airplane." } ] },
+    { id: "sy-gauges1", fact: "gauges", src: "PHAK Ch. 7", quiz: true,
+      q: "The gauges say full. Do you still look in the tanks?",
+      picks: [
+        { say: "Yes, every time", how: "best", cash: 120, then: "Gauges only have to be right at empty." },
+        { say: "No, that's what gauges are for", how: "bad", cash: -100, then: "They only have to be right when they read empty." } ] },
+    { id: "sy-altern1", fact: "altern", src: "PHAK Ch. 7", quiz: true,
+      q: "In cruise, what powers your radios?",
+      picks: [
+        { say: "The alternator", how: "best", cash: 120, then: "The battery is only for starting and backup." },
+        { say: "The battery", how: "bad", cash: -100, then: "It would go dead. The alternator does the work and recharges it." } ] },
+    { id: "sy-altfail1", fact: "altfail", src: "AFH Ch. 18; PHAK Ch. 7", quiz: true,
+      q: "The alternator just failed. First, what about your equipment?",
+      picks: [
+        { say: "Turn off what you don't need", how: "best", cash: 120, then: "Save the battery for the radio and other things you need." },
+        { say: "Leave it all on", how: "bad", cash: -100, then: "The battery could be dead in minutes." } ] },
+    { id: "sy-altfail2", fact: "altfail", src: "AFH Ch. 18; PHAK Ch. 7", quiz: true,
+      q: "Alternator failed an hour from home. Good airport 10 minutes away.",
+      picks: [
+        { say: "Land at the close one", how: "best", cash: 120, then: "Nobody knows how long your battery will last." },
+        { say: "Go home", how: "bad", cash: -100, then: "The battery may die first. Land while your radio works." } ] },
+    { id: "sy-ammeter1", fact: "ammeter", src: "PHAK Ch. 7", quiz: true,
+      q: "In cruise, the ammeter sits on the minus side. What's happening?",
+      picks: [
+        { say: "The battery is draining", how: "best", cash: 120, then: "The alternator isn't keeping up. Save power and plan to land." },
+        { say: "The battery is charging", how: "bad", cash: -100, then: "That's the plus side. Minus means power is leaving." } ] },
+    { id: "sy-glass1", fact: "glass", src: "PHAK Ch. 8", quiz: true,
+      q: "What replaced spinning gyros in a glass cockpit?",
+      picks: [
+        { say: "Solid-state sensors", how: "best", cash: 120, then: "It's called AHRS. Nothing is spinning in there." },
+        { say: "Smaller gyros", how: "bad", cash: -100, then: "No spinning parts. Solid-state sensors do the job." } ] },
+    { id: "sy-autop1", fact: "autop", src: "PHAK Ch. 6", quiz: true,
+      q: "The autopilot turns the wrong way. What's first?",
+      picks: [
+        { say: "Disconnect it and fly", how: "best", cash: 120, then: "You can sort out the buttons later." },
+        { say: "Keep pressing buttons", how: "bad", cash: -100, then: "Meanwhile nobody's flying. Turn it off first." } ] },
+    { id: "sy-pitot1", fact: "pitot", src: "PHAK Ch. 8", quiz: true,
+      q: "The pitot tube is plugged. Which instruments are affected?",
+      picks: [
+        { say: "Airspeed only", how: "best", cash: 120, then: "The altimeter and vertical speed use only static air." },
+        { say: "All three", how: "bad", cash: -100, then: "That's a blocked static port. Pitot feeds only airspeed." } ] },
+    { id: "sy-pitot2", fact: "pitot", src: "PHAK Ch. 8", quiz: true,
+      q: "How many instruments use static air?",
+      picks: [
+        { say: "Three", how: "best", cash: 120, then: "Airspeed, altimeter and vertical speed." },
+        { say: "One", how: "bad", cash: -100, then: "Airspeed, altimeter and vertical speed all need it." } ] },
+    { id: "sy-pitotblk1", fact: "pitotblk", src: "PHAK Ch. 8", quiz: true,
+      q: "Pitot tube and drain are both blocked. You climb. Airspeed shows…",
+      picks: [
+        { say: "An increase", how: "best", cash: 120, then: "It's false! Don't pull back to chase it." },
+        { say: "A decrease", how: "bad", cash: -100, then: "That's in a descent. Climbing makes it read higher." } ] },
+    { id: "sy-pitotblk2", fact: "pitotblk", src: "PHAK Ch. 8", quiz: true,
+      q: "Only the front of the pitot tube is blocked. Airspeed goes to…",
+      picks: [
+        { say: "Zero", how: "best", cash: 120, then: "The pressure leaks out through the open drain hole." },
+        { say: "It freezes in place", how: "bad", cash: -100, then: "That's when the drain hole is blocked too." } ] },
+    { id: "sy-staticblk1", fact: "staticblk", src: "PHAK Ch. 8", quiz: true,
+      q: "You're climbing but the altimeter is stuck and vertical speed shows zero.",
+      picks: [
+        { say: "Blocked static port", how: "best", cash: 120, then: "Use the alternate static source if you have one." },
+        { say: "Blocked pitot tube", how: "bad", cash: -100, then: "That would only bother the airspeed indicator." } ] },
+    { id: "sy-staticblk2", fact: "staticblk", src: "PHAK Ch. 8", quiz: true,
+      q: "Static port blocked up high. You descend to land. Airspeed reads…",
+      picks: [
+        { say: "Too fast", how: "best", cash: 120, then: "You're really slower than it says. Careful on final." },
+        { say: "Too slow", how: "bad", cash: -100, then: "That's above where it got blocked. Below, it reads fast." } ] },
+    { id: "sy-altstatic1", fact: "altstatic", src: "PHAK Ch. 8", quiz: true,
+      q: "You switch to alternate static. The altimeter now reads…",
+      picks: [
+        { say: "Slightly high", how: "best", cash: 120, then: "Cabin pressure is a bit lower, like being higher up." },
+        { say: "Slightly low", how: "bad", cash: -100, then: "Cabin pressure is lower, so it thinks you're higher." } ] },
+    { id: "sy-vacuum1", fact: "vacuum", src: "PHAK Ch. 8", quiz: true,
+      q: "The vacuum gauge reads zero. Which instruments can't you trust?",
+      picks: [
+        { say: "Attitude and heading", how: "best", cash: 120, then: "Their gyros slow down and start to lean. Cross-check the others." },
+        { say: "Airspeed and altimeter", how: "bad", cash: -100, then: "Those use outside air pressure, not vacuum." } ] },
+    { id: "sy-vacuum2", fact: "vacuum", src: "PHAK Ch. 8", quiz: true,
+      q: "The vacuum pump quits. What usually still shows a turn?",
+      picks: [
+        { say: "Turn coordinator", how: "best", cash: 120, then: "It's usually electric, so it's a backup." },
+        { say: "Heading indicator", how: "bad", cash: -100, then: "It usually runs on that same vacuum pump." } ] },
+    { id: "sy-drift1", fact: "drift", src: "PHAK Ch. 8", quiz: true,
+      q: "When should you match the heading indicator to the compass?",
+      picks: [
+        { say: "Straight, level, steady speed", how: "best", cash: 120, then: "That's when the compass tells the truth." },
+        { say: "During a turn", how: "bad", cash: -100, then: "The compass is wrong in turns. Level off first." } ] },
+    { id: "sy-turnerr1", fact: "turnerr", src: "PHAK Ch. 8", quiz: true,
+      q: "Turning to north by compass. When do you roll out?",
+      picks: [
+        { say: "Before it reads north", how: "best", cash: 120, then: "UNOS: undershoot north, overshoot south." },
+        { say: "After it passes north", how: "bad", cash: -100, then: "That's for south. For north, stop early." } ] },
+    { id: "sy-ands1", fact: "ands", src: "PHAK Ch. 8", quiz: true,
+      q: "Flying east, you speed up. What does the compass show?",
+      picks: [
+        { say: "A turn toward north", how: "best", cash: 120, then: "It's false. You're still going east." },
+        { say: "A turn toward south", how: "bad", cash: -100, then: "That's when you slow down. ANDS: accelerate north." } ] },
+    { id: "sy-heatco1", fact: "heatco", src: "PHAK Ch. 7; PHAK Ch. 17", quiz: true,
+      q: "Heater on, you smell exhaust and your head hurts. First?",
+      picks: [
+        { say: "Heater off, fresh air on", how: "best", cash: 120, then: "The heater may be bringing in carbon monoxide." },
+        { say: "Turn the heater up", how: "bad", cash: -100, then: "That could bring in more of the poison." } ] },
+    { id: "sy-heatco2", fact: "heatco", src: "PHAK Ch. 7; PHAK Ch. 17", quiz: true,
+      q: "No exhaust smell. Could there still be carbon monoxide?",
+      picks: [
+        { say: "Yes", how: "best", cash: 120, then: "It has no smell. A cheap detector can warn you." },
+        { say: "No, you'd smell it", how: "bad", cash: -100, then: "It has no smell at all. Carry a detector." } ] },
+    { id: "sy-pitotheat1", fact: "pitotheat", src: "PHAK Ch. 7", quiz: true,
+      q: "You have pitot heat. Forecast says icing in the clouds. OK?",
+      picks: [
+        { say: "No", how: "best", cash: 120, then: "It only warms one small tube. Wings and propeller still ice up." },
+        { say: "Yes, that's what it's for", how: "bad", cash: -100, then: "It only keeps airspeed working. Stay out of icing." } ] },
+    { id: "sy-pitotheat2", fact: "pitotheat", src: "PHAK Ch. 7", quiz: true,
+      q: "What's the difference between anti-ice and deice?",
+      picks: [
+        { say: "Anti prevents, de removes", how: "best", cash: 120, then: "Anti-ice works before ice forms. Deice works after." },
+        { say: "They're the same", how: "bad", cash: -100, then: "Anti-ice stops it forming. Deice takes it off." } ] },
+    { id: "sy-oxy1", fact: "oxy", src: "14 CFR 91.211(a)", quiz: true,
+      q: "You'll cruise at 13,500 for two hours. Does the pilot need oxygen?",
+      picks: [
+        { say: "Yes, after 30 minutes", how: "best", cash: 120, then: "From 12,500 to 14,000 you get 30 minutes without it." },
+        { say: "No, that's below 14,000", how: "bad", cash: -100, then: "Above 12,500 you only get 30 minutes." } ] },
+    { id: "sy-oxy2", fact: "oxy", src: "14 CFR 91.211(a)", quiz: true,
+      q: "When must passengers be provided with oxygen?",
+      picks: [
+        { say: "Above 15,000 feet", how: "best", cash: 120, then: "They don't have to use it. It must be there." },
+        { say: "Above 12,500 feet", how: "bad", cash: -100, then: "That's when the pilot's 30-minute clock starts." } ] }
   ],
 
   /* ============================================================
@@ -2307,7 +2822,11 @@ window.CONTENT = {
     { id: "f-wt", fact: "limits", label: "Loaded weight (max 2,400)", src: "14 CFR 91.9(a); PHAK Ch. 9", bad: ["2,460 pounds", "2,415 pounds"], trap: [["2,400 pounds", "Right at the maximum is still inside the limit."]], good: ["2,140 pounds", "2,265 pounds"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight", "ifr"], why: "Over maximum weight is illegal, even by a little.", oops: "Barely cleared the trees", fix: { say: "Leave bags behind", cost: 0 }, perf: true },
     { id: "f-cg", fact: "shift", label: "CG (limits 83 to 93 inches)", src: "PHAK Ch. 10", bad: ["94.1 inches", "93.4 inches"], trap: [["92.9 inches", "It's close to the back limit, but inside it."]], good: ["88.0 inches", "86.5 inches"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight", "ifr"], why: "The CG is behind the back limit. Move weight forward.", oops: "The nose wouldn't come down", fix: { say: "Move bags forward", cost: 0 }, perf: true },
     { id: "f-rw", fact: "preper", label: "Takeoff needs 1,900 feet today", src: "14 CFR 91.103(b)", bad: ["Runway is 1,750 feet"], good: ["Runway is 5,000 feet", "Runway is 7,000 feet"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight", "ifr"], why: "You need more runway than that. Compare before every flight.", oops: "Ran off the end", fix: { say: "Use a longer runway", cost: 30 }, perf: true },
-    { id: "f-da", fact: "densalt", label: "Takeoff math, 95-degree day", src: "14 CFR 91.103(b); PHAK Ch. 11", bad: ["Worked out for 59 degrees"], good: ["Worked out for 95 degrees"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight", "ifr"], why: "Hot air is thin. Takeoff will be longer than that.", oops: "Used every foot of runway", fix: { say: "Redo the math", cost: 0 }, perf: true }
+    { id: "f-da", fact: "densalt", label: "Takeoff math, 95-degree day", src: "14 CFR 91.103(b); PHAK Ch. 11", bad: ["Worked out for 59 degrees"], good: ["Worked out for 95 degrees"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight", "ifr"], why: "Hot air is thin. Takeoff will be longer than that.", oops: "Used every foot of runway", fix: { say: "Redo the math", cost: 0 }, perf: true },
+    { id: "s-fuel", fact: "sump", label: "Fuel sample (uses 100LL)", src: "PHAK Ch. 7", bad: ["Blue, with clear beads at the bottom"], good: ["Clean and blue"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight", "ifr"], why: "Those beads are water. It can stop the engine.", oops: "The engine quit on climb-out", fix: { say: "Drain until it's clean", cost: 0 }, sys: true },
+    { id: "s-mag", fact: "magchk", label: "Mag check (150 RPM limit)", src: "PHAK Ch. 7", bad: ["No drop at all", "Drops 225 RPM"], trap: [["Drops 125 RPM", "A drop inside the limit is normal."]], good: ["Drops 75 RPM", "Drops 100 RPM"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight", "ifr"], why: "No drop, or too much, means something's wrong.", oops: "The engine ran rough in the air", fix: { say: "Have a mechanic fix it", cost: 90 }, sys: true },
+    { id: "s-oil", fact: "oillow", label: "Oil pressure after start", src: "PHAK Ch. 7", bad: ["Still zero"], good: ["In the green"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight", "ifr"], why: "You should see oil pressure during the start.", oops: "The engine seized", fix: { say: "Shut down and get it fixed", cost: 90 }, sys: true },
+    { id: "s-amp", fact: "ammeter", label: "Ammeter, engine running", src: "PHAK Ch. 7", bad: ["Stays on the minus side"], good: ["Slightly on the plus side"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight", "ifr"], why: "Minus means the battery is draining.", oops: "Radios and lights went dead", fix: { say: "Fix the alternator", cost: 90 }, sys: true }
   ],
 
   /* ============================================================
