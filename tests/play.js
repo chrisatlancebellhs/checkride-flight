@@ -6,8 +6,8 @@ const srv = http.createServer((q, r) => { let f = path.join(root, decodeURICompo
 let fails = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); if (!c) fails++; };
 
 /* runs inside the page: plays real buttons, checks layout and fairness on every screen */
-const robot = ({ turns, skill, layout, seed, stopAt }) => {
-  let x = seed; Math.random = () => { x = (x * 1664525 + 1013904223) % 4294967296; return x / 4294967296; };
+const robot = ({ turns, skill, layout, seed, stopAt, poor }) => {
+  let x = seed; Math.random = () => { x = x + 0x6D2B79F5 | 0; let t = Math.imul(x ^ x >>> 15, 1 | x); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const T = window.__test, $ = s => document.querySelector("#app " + s), C = window.CONTENT;
   const out = { seen: {}, bad: [], unfair: [], jobs: 0, badJobs: 0, legalJobs: 0, clean: 0, goals: [], letters: 0, orals: 0, events: 0, renters: 0, papers: {}, evs: {}, same: 0, broke: 0 };
   const check = name => {
@@ -22,11 +22,15 @@ const robot = ({ turns, skill, layout, seed, stopAt }) => {
     document.querySelectorAll("#app .fb, #app .files, #app .mid").forEach(e => { if (e.scrollHeight > e.clientHeight + 2) say("overflows by " + (e.scrollHeight - e.clientHeight)); });
   };
   if (document.body.className === "home") { check("home"); $("#play").click(); }
-  let lastBad = null, knows = {};
+  let lastBad = null; const groupOf = {}; C.groups.forEach(g => g.facts.forEach(f => { groupOf[f] = g.name; })); out.asked = {}; out.late = {}; out.firstAt = {};
   for (let g = 0; g < turns * 8 && T.state().biz.n <= turns; g++) {
     const S = T.state(), B = S.biz, t = B.t; check(t.type + (t.renter ? "-renter" : "") + "/" + t.phase + (t.shown ? "/shown" : "") + (t.r && t.r.kind ? "/" + t.r.kind : ""));
     if (stopAt && stopAt === t.type + (t.renter ? "-renter" : "") + "/" + t.phase + (t.r && t.r.kind ? "/" + t.r.kind : "") && (B.n > 25 || ["plan", "meet"].includes(t.type)) && (stopAt !== "meet/ask" || t.sky)) return out;
-    const good = Math.random() < skill;
+    const topic = t.type === "event" ? T.EVENT[t.id].fact : t.type === "oral" ? T.ORAL[t.id].fact : null, grp = topic && groupOf[topic];
+    if (grp && t.phase === "ask" && !t.shown) { out.asked[grp] = (out.asked[grp] || 0) + 1; if (B.n > turns / 2) out.late[grp] = (out.late[grp] || 0) + 1; }
+    for (const k in S.cats) if (!out.firstAt[k]) out.firstAt[k] = B.n;
+    if (t.type === "meet") (out.gates = out.gates || []).push(B.n); if (t.phase === "ask") { out.kinds = out.kinds || {}; out.kinds[t.type] = (out.kinds[t.type] || 0) + 1; }
+    const good = poor && poor.includes(grp) ? false : Math.random() < skill;
     if (t.type === "job" && t.phase === "ask") {
       const p = T.subject(t), rows = t.rows.map(id => T.look(T.PAPER[id], p, t.trip));
       if (t.renter) { if (!t.fixed.length) out.renters++; const o = t.renter.off; if (o["p-land"] && t.rows.includes("p-night")) out.unfair.push("contradiction"); if (rows.length < 2) out.unfair.push("short list"); }
@@ -38,7 +42,7 @@ const robot = ({ turns, skill, layout, seed, stopAt }) => {
       if (good) { if (bad.length) $(`[data-f=${bad[0].id}]`).click(); else $("#yes").click(); }
       else { const k = Math.random(); if (k < .6) $("#yes").click(); else if (k < .8) $("#no").click(); else { const l = rows.find(r => !t.fixed.includes(r.id)); l ? $(`[data-f=${l.id}]`).click() : $("#yes").click(); } }
     } else if (t.type === "job" && t.phase === "fix") $("#do").click();
-    else if (t.type === "event" && t.phase === "ask") { out.events++; out.evs[t.id] = (out.evs[t.id] || 0) + 1; const e = C.events.find(e => e.id === t.id), k = good ? e.picks.findIndex(p => p.how === "best") : Math.floor(Math.random() * e.picks.length); $(`[data-k="${k}"]`).click(); }
+    else if (t.type === "event" && t.phase === "ask") { out.events++; out.evs[t.id] = (out.evs[t.id] || 0) + 1; const e = C.events.find(e => e.id === t.id), k = good ? e.picks.findIndex(p => p.how === "best") : poor && poor.includes(grp) ? e.picks.findIndex(p => p.how !== "best") : Math.floor(Math.random() * e.picks.length); $(`[data-k="${k}"]`).click(); }
     else if (t.type === "letter" && t.phase === "ask") { out.letters++; $("#open").click(); }
     else if (t.type === "perk" && t.phase === "ask") { (out.perks = out.perks || []).push(B.n); $(".perk, #tip").click(); }
     else if (t.type === "buy" && t.phase === "ask") { out.metAt = out.metAt || Object.values(S.facts).filter(f => f.seen).length; out.goals.push(B.n); $("#yes").click(); }
@@ -65,7 +69,25 @@ const robot = ({ turns, skill, layout, seed, stopAt }) => {
     const [a, a2, m, g, g2] = await Promise.all([run(1, 1), run(1, 2), run(.8, 3), run(0, 4), run(0, 5)]);
     for (const [n, r] of [["knows it all", a], ["knows it all", a2], ["80 percent", m], ["guesses", g], ["guesses", g2]]) console.log(`      ${n}: earned ${r.earned}, bought at turns ${r.goals}, planes ${r.planes}, ${r.jobs} trips, ${r.renters} renters (${r.badJobs} no-go, ${r.legalJobs} with traps), events ${r.events}, examiner ${r.orals}, letters ${r.letters}, topics met ${r.met}, strong ${r.strong}, same problem twice ${r.same}, annual on its last month ${r.annualEdge || 0}, upgrades at ${(r.perks || []).join()}, topics before night rentals ${r.metAt}`);
     console.log("      papers:", JSON.stringify(a.papers));
-    ok(a.earned > 2 * g.earned && a2.earned > 2 * g2.earned, "knowing the rules earns more than twice what guessing does"); ok(a.perks[0] <= 8 && a2.perks[0] <= 8, "first upgrade within 8 turns"); ok([a, a2].every(r => r.goals[0] >= 12 && r.goals[0] <= 24), "night rentals come after 12 to 24 turns"); ok(a.met === 224 && a2.met === 224, "all 224 topics come up within 940 turns " + a.unmet.concat(a2.unmet).join());
+    ok(a.earned > 2 * g.earned && a2.earned > 2 * g2.earned, "knowing the rules earns more than twice what guessing does"); ok(a.perks[0] <= 8 && a2.perks[0] <= 8, "first upgrade within 8 turns"); ok([a, a2].every(r => r.goals[0] >= 12 && r.goals[0] <= 24), "night rentals come after 12 to 24 turns"); ok(a.met >= 200 && a2.met >= 200, "strong everywhere: most topics still come up within 940 turns, " + a.met + " and " + a2.met);
+    ok(m.met >= 200, "80 percent right: most topics come up, " + m.met);
+  }
+  async function hone() {     // broad first, then more of what you miss
+    const all = await (async () => { const p = await open(), g = await p.evaluate(() => { const C = window.CONTENT, n = {}; C.groups.forEach(g => g.facts.forEach(f => { n[f] = (n[f] || 0) + 1; })); return { names: C.groups.map(g => g.name), wrong: C.facts.filter(f => n[f.id] !== 1).map(f => f.id).concat(Object.keys(n).filter(f => !C.facts.some(x => x.id === f))) }; }); await p.context().close(); return g; })();
+    ok(!all.wrong.length, "every topic is in exactly one category " + all.wrong.join());
+    for (const [poor, seed] of [[["Carburetor and mixture", "Weather warnings"], 11], [["Airspace rules", "Illusions"], 12]]) {
+      const p = await open(), r = await p.evaluate(robot, { turns: 420, skill: 1, seed, poor }); await p.context().close();
+      const good = all.names.filter(n => !poor.includes(n)), avg = good.reduce((s, n) => s + (r.late[n] || 0), 0) / good.length, weak = poor.map(n => r.late[n] || 0), last = Math.max(...Object.values(r.firstAt)), never = all.names.filter(n => !r.firstAt[n]);
+      console.log(`      misses ${poor.join(" and ")}: asked ${weak.join(" and ")} times late on, ${avg.toFixed(1)} for the others; all ${all.names.length - never.length} categories seen by turn ${last} (${Object.entries(r.firstAt).sort((a, b) => b[1] - a[1]).slice(0, 5).map(x => x.join(" ")).join(", ")}); never ${never.join()}`);
+      const total = Object.values(r.late).reduce((a, b) => a + b, 0), share = weak.reduce((a, b) => a + b, 0) / total; ok(Math.min(...weak) >= 3 * avg, "a category you keep missing is asked at least 3 times as much"); ok(share <= .7, "but it never takes over: " + Math.round(share * 100) + " percent of the questions"); ok(!never.length && last <= 170, "every category is sampled early, by turn " + last);
+    }
+    const p = await open(); await p.click("#play"); await settle(p);
+    await p.evaluate(() => { const T = window.__test, S = T.state(); S.cats = { Fuel: [0, 0, 1], Engine: [1, 1, 1, 1], Illusions: [1, 0, 1, 1] }; S.screen = "more"; T.render(); }); await settle(p); const t = await p.innerText("#app");
+    ok(/Work on these/.test(t) && await p.locator("[data-cat]").count() === 2 && /Engine\s+Strong/.test(t) && /Fuel\s+Needs work/.test(t), "What I know shows weak and strong categories"); await shot(p, "i1-weak");
+    await p.click('[data-cat="Fuel"]'); await settle(p); const f = await p.evaluate(() => { const T = window.__test, t = T.state().biz.t; return T.EVENT[t.id] ? T.EVENT[t.id].fact : T.ORAL[t.id].fact; }); ok(["feed", "selector", "vents", "sump", "fuelcol", "grade", "gauges"].includes(f), "tapping a weak category asks about it now " + f); await shot(p, "i2-extra");
+    await p.evaluate(() => { const s = JSON.parse(JSON.stringify(window.__test.state())); delete s.cats; s.facts = { feed: { right: 1, step: 0, due: 0, seen: true, back: true, days: [] } }; localStorage.setItem("checkride-flight-v1", JSON.stringify(s)); window.__test.state().cats = {}; Object.assign(window.__test.state(), { facts: s.facts, cats: null }); });
+    await p.goto("about:blank"); await p.goto(url); ok(JSON.stringify((await st(p)).cats) === '{"Fuel":[0]}', "an older save keeps working and carries its misses over"); await p.context().close();
+
   }
   async function resume() {     // the phone kills the app at every kind of moment
     const p = await open(); let same = 0, n = 0; await shot(p, "00-home"); await p.click("#play");
@@ -228,7 +250,7 @@ const robot = ({ turns, skill, layout, seed, stopAt }) => {
   async function gallery() { if (!shots) return; await Promise.all(["job/ask", "job/result/caught", "job/result/paid", "event/ask", "event/result", "letter/ask", "letter/result", "buy/ask", "buy/result", "job/result/warn", "job/result/missed", "plan/ask", "job-renter/ask", "job-renter/fix", "job-renter/result/caught", "job-renter/result/paid", "job-renter/result/safe", "meet/ask", "perk/ask", "perk/result"].map(async (k, i) => { const p = await open(360, 640); await p.evaluate(robot, { turns: 300, skill: .7, seed: 11 + i, stopAt: k }); await shot(p, "7" + i.toString(36) + "-" + k.replace(/\//g, "-")); await p.context().close(); })); }
 
   // "a" or "b" as the last word runs half the tests, so two can run side by side
-  const half = process.argv[3], A = [sizes(320, 568, 21), sizes(360, 640, 22), sizes(412, 780, 23), sizes(360, 640, 24), sizes(360, 640, 25), sizes(320, 568, 26), gallery], Bs = [balance, resume, extras, undoing, reopened, updates, dates, weather, route, lines, chart, what, all4, helpme, misses, learn, taps, offline];
+  const half = process.argv[3], A = [sizes(320, 568, 21), sizes(360, 640, 22), sizes(412, 780, 23), sizes(360, 640, 24), sizes(360, 640, 25), sizes(320, 568, 26), gallery], Bs = [balance, hone, resume, extras, undoing, reopened, updates, dates, weather, route, lines, chart, what, all4, helpme, misses, learn, taps, offline];
   await Promise.all((half === "a" ? A : half === "b" ? Bs : A.concat(Bs)).map(f => f().catch(e => ok(false, e.message.split("\n").slice(0, 4).join(" ")))));
   ok(!errs.length, "no script errors " + [...new Set(errs)].slice(0, 3).join("; ")); await b.close(); srv.close(); process.exit(fails ? 1 : 0);
 })();

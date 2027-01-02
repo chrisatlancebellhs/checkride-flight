@@ -11,6 +11,7 @@
    WHAT IS IN HERE
      facts    the topics, plus the out-loud examiner questions
               (more is the plain explanation behind the round i button)
+     groups   small categories of topics, used to find what you need more of
      trips    the kinds of rentals and lessons
      papers   everything on an airplane that can expire or break
      rentals  renters who walk in, and "pilots", what to check on them
@@ -1178,6 +1179,46 @@ window.CONTENT = {
       more: "You decide something, then push away anything that doesn't fit. The river is on the wrong side, but you tell yourself the map is off. That “uh-oh” feeling is useful. Stop and ask what would prove you wrong. Being tired makes this worse.", src: "FAA-H-8083-2A Ch. 6",
       oral: [
         { id: "confirm-oral1", q: "How is confirmation bias different from expectation bias?", a: "Expectation bias is seeing what I expect. Confirmation bias is pushing away clues that don't fit what I already believe." } ] }
+  ],
+
+  // small categories. The game asks a few from each, then more from the ones you miss
+  groups: [
+    { name: "Medical and papers", facts: ["med", "basic", "sick", "docs", "logbook"] },
+    { name: "Staying current", facts: ["review", "pax", "nightpax", "ready", "newplane", "endorse", "pay"] },
+    { name: "Inspections", facts: ["annual", "hundred", "xpdr", "altim", "elt", "eltbat", "aviate"] },
+    { name: "Airplane papers", facts: ["arrow", "certloc", "expire", "who", "ad", "permit", "prevent"] },
+    { name: "Required equipment", facts: ["inop", "equip", "flaps", "tomato"] },
+    { name: "Reading weather reports", facts: ["ceiling", "height", "cats", "wxwind", "codes", "zulu", "spread", "taf", "tempo", "fb"] },
+    { name: "Weather warnings", facts: ["airmet", "sigmet", "conv", "pirep", "brief", "outlook", "vnr"] },
+    { name: "Storms and ice", facts: ["storm20", "lift", "stages", "micro", "radar", "ice", "frost", "wave"] },
+    { name: "How weather works", facts: ["fronts", "stable", "fogs", "isobars", "gfa", "must", "mins"] },
+    { name: "Trip math", facts: ["vfrfuel", "gallons", "speed", "gs", "headings", "vardev", "eta", "cruise"] },
+    { name: "Flight plans", facts: ["fplan", "planparts", "planopen", "planclose", "follow"] },
+    { name: "Finding your way", facts: ["minalt", "pilotage", "notam", "charts", "chsupp", "efb", "pave"] },
+    { name: "Special airspace", facts: ["rarea", "moa", "walert", "tfr", "icept", "isignal"] },
+    { name: "Airspace rules", facts: ["clsA", "clsB", "clsBgear", "clsC", "clsD", "partD", "speed200", "modec", "adsb"] },
+    { name: "Airspace on the chart", facts: ["clsCsize", "clsE", "clsG", "overlap", "lines", "fade", "chalt"] },
+    { name: "Airspace weather", facts: ["vismin", "wxb", "wx152", "wxhi", "wxg", "svfr", "svfrn"] },
+    { name: "Chart symbols", facts: ["mef", "towers", "aptsym", "turns", "sfra"] },
+    { name: "Hot and high", facts: ["densalt", "palt", "hhh", "thin", "isa"] },
+    { name: "Runway distance", facts: ["preper", "charts2", "windto", "fastland", "heavy", "slope", "hydro", "xwind"] },
+    { name: "Weight and balance", facts: ["wbmath", "wbterms", "fullseats", "cgaft", "cgfwd", "shift"] },
+    { name: "Speeds and limits", facts: ["limits", "asi", "vxvy", "va"] },
+    { name: "How it flies", facts: ["gload", "stallaoa", "ground", "lefty", "backside"] },
+    { name: "Controls", facts: ["ctl3", "adverse", "flapuse", "trim", "gearbrk"] },
+    { name: "Engine", facts: ["stroke4", "mags", "magchk", "hotprop", "csprop", "cool", "deton", "oiljobs", "oillow"] },
+    { name: "Carburetor and mixture", facts: ["carbice", "carbsign", "carbheat", "mixture", "fuelinj"] },
+    { name: "Fuel", facts: ["feed", "selector", "vents", "sump", "fuelcol", "grade", "gauges"] },
+    { name: "Electrical", facts: ["altern", "altfail", "ammeter", "glass", "autop"] },
+    { name: "Flight instruments", facts: ["pitot", "pitotblk", "staticblk", "altstatic", "vacuum", "drift", "turnerr", "ands"] },
+    { name: "Heat, ice and oxygen", facts: ["heatco", "pitotheat", "oxy"] },
+    { name: "Oxygen and breathing", facts: ["hypox", "hypkinds", "hyperv", "scuba"] },
+    { name: "Fit to fly", facts: ["ears", "motion", "stress", "tired", "water", "cold"] },
+    { name: "Alcohol and medicine", facts: ["bottle", "hangover", "drunkpax", "otc", "imsafe"] },
+    { name: "Illusions", facts: ["spatial", "leans", "spiral", "accel", "narrow", "slopeill", "blackh"] },
+    { name: "Eyes outside", facts: ["scan", "nomove", "nightv", "autok"] },
+    { name: "Bad attitudes", facts: ["att5", "anti", "impuls", "invuln", "macho", "resign"] },
+    { name: "Good decisions", facts: ["decide", "srm", "gethome", "wload", "expect", "confirm"] }
   ],
 
   /* ============================================================

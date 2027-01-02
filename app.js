@@ -11,21 +11,24 @@ if (!C || !C.papers) {
   app.innerHTML = '<h1 class="q">The questions file has a typo.</h1><p class="lead">Undo your last edit to questions.js, then reopen the app. Your progress is safe.</p>';
   return;
 }
-const FACTS = {}, ORAL = {}, PAPER = {}, EVENT = {}, TRIP = {};
+const FACTS = {}, ORAL = {}, PAPER = {}, EVENT = {}, TRIP = {}, GROUP = {};
+C.groups.forEach(g => g.facts.forEach(id => { GROUP[id] = g; }));
 C.facts.forEach(f => { FACTS[f.id] = f; f.oral.forEach(o => { ORAL[o.id] = Object.assign({ fact: f.id }, o); }); });
 C.papers.concat(C.pilots, C.weather, C.route).forEach(p => PAPER[p.id] = p); C.events.forEach(e => EVENT[e.id] = e); C.trips.concat(C.rentals).forEach(t => TRIP[t.id] = t);
 const PERK = {}; C.perks.forEach(p => PERK[p.id] = p); C.weather.concat(C.route).forEach(q => { q.wx = true; }); C.route.forEach(q => { q.route = true; });
 
 /* ---------- saved state: written to the phone after every tap ---------- */
-const fresh = () => ({ v: 1, screen: "home", facts: {}, used: {}, flags: [], biz: null, log: [], at: 0, undo: null, old: null, via: "", info: null });
+const fresh = () => ({ v: 1, screen: "home", facts: {}, cats: null, used: {}, flags: [], biz: null, log: [], at: 0, undo: null, old: null, via: "", info: null });
 const valid = s => !!s && s.v === 1 && !!s.facts && typeof s.facts === "object" && Array.isArray(s.flags);
 function upgrade(s) {
   const n = fresh(); for (const k in n) if (s[k] !== undefined && s[k] !== null) n[k] = s[k];
   if (!["home", "play", "back", "more", "over", "menu"].includes(n.screen)) n.screen = "home";
   for (const id in n.facts) { const r = n.facts[id]; if (r.right === undefined) r.right = Math.min(3, r.lv || 0); if (!r.days) r.days = []; }
+  // results by category. An older save gets a head start from what each topic remembers
+  if (!n.cats) { n.cats = {}; for (const g of window.CONTENT.groups) { const l = g.facts.map(id => n.facts[id]).filter(r => r && r.seen && (r.right || r.back)).map(r => r.back ? 0 : 1); if (l.length) n.cats[g.name] = l.slice(-6); } }
   return n;
 }
-function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (valid(s)) return upgrade(s); } catch (e) {} return fresh(); }
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (valid(s)) return upgrade(s); } catch (e) {} return upgrade(fresh()); }
 let S = load(), saveFailed = false;
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); saveFailed = false; } catch (e) { saveFailed = true; } }
 
@@ -56,6 +59,7 @@ function record(id, how) {                 // ok | kinda | miss | met
   } else if (how === "kinda") { r.due = t + 1; if (helped) r.back = true; }
   else { r.step = 0; r.due = t; r.missDay = t; r.back = true; r.missed = (r.missed || 0) + 1; }
   if (S.biz.t && (how === "miss" || helped)) S.biz.t.again = true;
+  if (how === "ok" || how === "miss" || helped) { const c = GROUP[id].name; (S.cats[c] = S.cats[c] || []).push(how === "ok" ? 1 : 0); if (S.cats[c].length > 6) S.cats[c].shift(); }
   S.facts[id] = r;
 }
 const mastered = id => rec(id).days.length >= 2;
@@ -64,10 +68,31 @@ function strength(id) {
   const r = rec(id);
   return !r.seen ? 0 : mastered(id) ? 5 : r.right >= 3 ? (r.days.length ? 4 : 3) : r.right ? 2 : 1;
 }
+/* ---------- broad first, then hone in ----------
+   Every category gets a few questions. Miss two of the last five and it's "weak": it comes up
+   a lot more. Four or more with none missed and it's "strong": just a check now and then. */
+function standing(name) {
+  const l = S.cats[name] || [], last = l.slice(-5), miss = last.filter(x => !x).length;
+  return { n: l.length, miss, is: miss >= 2 ? "weak" : l.length < 3 ? "new" : miss || l.length < 4 ? "mid" : "strong" };
+}
+const push = id => ({ new: 1.5, weak: 2, mid: .5, strong: -1.5 })[standing(GROUP[id].name).is];
+const askedAt = name => { const n = (S.biz.catAt || {})[name]; return n === undefined || n > S.biz.n ? -1 : n; };
+/* pick the next surprise: the category first, so one weak spot can't crowd out everything else */
+function nextEvent(can) {
+  const by = {}; can.forEach(e => { const g = GROUP[e.fact].name; (by[g] = by[g] || []).push(e); });
+  const names = Object.keys(by), of = k => names.filter(n => standing(n).is === k), fresh = of("new"), weak = of("weak"), rest = names.filter(n => !fresh.includes(n) && !weak.includes(n));
+  const old = (l, f) => best(l, n => -askedAt(n) + (f ? f(n) : 0) + Math.random() * 4)[0], roll = Math.random();
+  const back = can.filter(e => rec(e.fact).back), unseen = fresh.some(n => !standing(n).n);
+  const from = back.length && roll < (unseen ? .25 : .4) ? old([...new Set(back.map(e => GROUP[e.fact].name))])       // a miss comes back
+    : fresh.length && (Math.random() < (unseen ? .8 : .6) || !weak.length && !rest.length) ? best(fresh, n => -standing(n).n + Math.random())[0]  // still finding out
+    : weak.length && (Math.random() < .7 || !rest.length) ? old(weak, n => standing(n).miss * 4)       // needs work
+    : rest.length ? old(rest, n => standing(n).is === "mid" ? 15 : 0) : names[0];                     // a quick check
+  return best(by[from] || [], e => want(e.fact) + (rec(e.fact).seen ? 0 : 3) - (S.used[e.id] !== undefined ? 2 : 0))[0];
+}
 /* how much this topic needs to come up right now */
 function want(id) {
   const r = rec(id);
-  return (r.back ? 6 : !r.seen ? 2.5 : r.due <= today() ? 3 : 0) + (FACTS[id].weak ? 1.5 : 0) + Math.max(0, 3 - r.right) * .5 + Math.random() * 2;
+  return (r.back ? 6 : !r.seen ? 2.5 : r.due <= today() ? 3 : 0) + (FACTS[id].weak ? 1.5 : 0) + Math.max(0, 3 - r.right) * .5 + push(id) + Math.random() * 2;
 }
 
 /* ============================================================
@@ -226,17 +251,18 @@ function nextTurn() {
     const q = C.papers.find(q => !B.kinds.includes(q.id) && has(q.needs)); if (q) B.kinds.push(q.id);
   }
   if (B.n - B.talk >= 6) { const o = examiner(); if (o) { B.talk = B.n; return turn({ type: "oral", id: o.id, shown: false }); } }
-  if (B.n - B.ev >= 2 && Math.random() < .62) {
-    const e = best(C.events.filter(e => (S.used[e.id] === undefined || B.n - S.used[e.id] > 10 || S.used[e.id] > B.n)
-      && (B.sky || !isSky(e.fact)) && (B.route || !isRoute(e.fact)) && (B.air || !isAir(e.fact)) && (B.perf || !isPerf(e.fact)) && (B.sys || !isSys(e.fact)) && (B.hum || !isHum(e.fact)) && (e.fact !== "hundred" || has("lesson")) && (e.fact !== "flaps" || has("night"))), e => want(e.fact) + (rec(e.fact).seen ? 0 : S.biz.n > 25 ? 5 : 1.5) - (S.used[e.id] !== undefined ? 2 : 0))[0];
-    if (e) { B.ev = B.n; S.used[e.id] = B.n; return turn({ type: "event", id: e.id, order: shuffle(e.picks.map((_, i) => i)) }); }
+  const sweep = B.hum && C.groups.some(g => !standing(g.name).n);      // the first look around goes quicker
+  if (B.n - B.ev >= (sweep ? 1 : 2) && Math.random() < (sweep ? .7 : B.n > 25 ? .8 : .62)) {
+    const e = nextEvent(C.events.filter(e => (S.used[e.id] === undefined || B.n - S.used[e.id] > 10 || S.used[e.id] > B.n)
+      && (B.sky || !isSky(e.fact)) && (B.route || !isRoute(e.fact)) && (B.air || !isAir(e.fact)) && (B.perf || !isPerf(e.fact)) && (B.sys || !isSys(e.fact)) && (B.hum || !isHum(e.fact)) && (e.fact !== "hundred" || has("lesson")) && (e.fact !== "flaps" || has("night"))));
+    if (e) { B.ev = B.n; (B.catAt = B.catAt || {})[GROUP[e.fact].name] = B.n; S.used[e.id] = B.n; return turn({ type: "event", id: e.id, order: shuffle(e.picks.map((_, i) => i)) }); }
   }
   if (B.n >= 9 && B.met && !B.sky) { B.sky = true; B.wn = 0; B.wkinds = ["w-ceil", "w-vis"]; return turn({ type: "meet", sky: true }); }
   if (B.sky && !B.route && B.wn >= 7 && B.n >= 26) { B.route = true; B.routeAt = B.n; B.wkinds.push("r-fuel"); B.wfresh = "r-fuel"; return turn({ type: "meet", route: true }); }
-  if (B.route && !B.air && B.n >= Math.max(45, (B.routeAt || 0) + 16)) { B.air = true; B.airAt = B.n; B.wkinds.push("a-b"); B.wfresh = "a-b"; return turn({ type: "meet", air: true }); }
-  if (B.air && !B.perf && B.n >= Math.max(64, (B.airAt || 0) + 16)) { B.perf = true; B.perfAt = B.n; B.wkinds.push("f-wt"); B.wfresh = "f-wt"; return turn({ type: "meet", perf: true }); }
-  if (B.perf && !B.sys && B.n >= Math.max(84, (B.perfAt || 0) + 16)) { B.sys = true; B.sysAt = B.n; B.wkinds.push("s-fuel"); B.wfresh = "s-fuel"; return turn({ type: "meet", sys: true }); }
-  if (B.sys && !B.hum && B.n >= Math.max(104, (B.sysAt || 0) + 16)) { B.hum = true; B.wkinds.push("h-nap"); B.wfresh = "h-nap"; return turn({ type: "meet", hum: true }); }
+  if (B.route && !B.air && B.n >= Math.max(34, (B.routeAt || 0) + 8)) { B.air = true; B.airAt = B.n; B.wkinds.push("a-b"); B.wfresh = "a-b"; return turn({ type: "meet", air: true }); }
+  if (B.air && !B.perf && B.n >= Math.max(42, (B.airAt || 0) + 8)) { B.perf = true; B.perfAt = B.n; B.wkinds.push("f-wt"); B.wfresh = "f-wt"; return turn({ type: "meet", perf: true }); }
+  if (B.perf && !B.sys && B.n >= Math.max(50, (B.perfAt || 0) + 8)) { B.sys = true; B.sysAt = B.n; B.wkinds.push("s-fuel"); B.wfresh = "s-fuel"; return turn({ type: "meet", sys: true }); }
+  if (B.sys && !B.hum && B.n >= Math.max(58, (B.sysAt || 0) + 8)) { B.hum = true; B.wkinds.push("h-nap"); B.wfresh = "h-nap"; return turn({ type: "meet", hum: true }); }
   // renters start walking in once the airplane side makes sense
   if (B.n >= 5) {
     if (!B.met) { B.met = true; B.rn = 0; B.rkinds = ["p-review", "p-med40", "p-land"]; return turn({ type: "meet" }); }
@@ -247,15 +273,16 @@ function nextTurn() {
 }
 /* everything missed or answered with help, until you get it right on your own */
 const comingBack = () => Object.keys(S.facts).filter(id => FACTS[id] && S.facts[id].back).sort((a, b) => (S.facts[b].missed || 0) - (S.facts[a].missed || 0));
-function drill(id) {
+function drill(id, peek) {
   const B = S.biz, old = x => S.used[x.id] === undefined || S.used[x.id] > B.n ? -1 : S.used[x.id];
   const e = C.events.filter(e => e.fact === id).sort((a, b) => old(a) - old(b))[0], o = Object.values(ORAL).filter(o => o.fact === id).sort((a, b) => old(a) - old(b))[0];
+  if (peek) return e || o;
   if (e) { S.used[e.id] = B.n; return { type: "event", id: e.id, order: shuffle(e.picks.map((_, i) => i)) }; }
   return o ? { type: "oral", id: o.id, shown: false } : null;
 }
 function examiner() {
   const ids = Object.keys(FACTS).filter(id => rec(id).right > 0 && !rec(id).days.includes(today()));
-  const f = best(ids, id => want(id) + (rec(id).right >= 3 ? 4 : 0) - (rec(id).talk === today() ? 6 : 0))[0];
+  const f = best(ids, id => want(id) + (rec(id).right >= 3 ? 4 : 0) - (rec(id).talk === today() ? 6 : 0) - (askedAt(GROUP[id].name) >= S.biz.n - 12 && askedAt(GROUP[id].name) >= 0 ? 2 : 0))[0];
   return f && best(Object.values(ORAL).filter(o => o.fact === f), o => (S.used[o.id] === undefined ? 5 : 0) + Math.random())[0];
 }
 function job() {
@@ -305,13 +332,13 @@ function renterJob() {
 
 /* ---------- looking back, and taking back a choice ---------- */
 const subject = t => t.renter || S.biz.planes[t.plane];
-function mark() { S.undo = { biz: JSON.stringify(S.biz), facts: JSON.stringify(S.facts), oral: S.biz.t.type === "oral" }; }
+function mark() { S.undo = { biz: JSON.stringify(S.biz), facts: JSON.stringify(S.facts), cats: JSON.stringify(S.cats), oral: S.biz.t.type === "oral" }; }
 function logIt(e) { S.log.unshift(e); S.log.length = Math.min(S.log.length, 20); }
 function undo() {
   if (!S.undo) return;
   S.biz = JSON.parse(S.undo.biz);
   // money and time go back; a miss still comes around again, because that's how it sticks
-  if (S.undo.oral) S.facts = JSON.parse(S.undo.facts); else S.biz.t.redo = true;
+  if (S.undo.oral) { S.facts = JSON.parse(S.undo.facts); if (S.undo.cats) S.cats = JSON.parse(S.undo.cats); } else S.biz.t.redo = true;
   S.undo = null; S.log.shift(); S.screen = "play"; shownCash = null; buzz(25); save(); render();
 }
 function logJob(t, you, right) {
@@ -600,7 +627,7 @@ const SCREEN = {
         flag: { id: e.id, info: { q: e.q, a: good.say + ". " + good.then, src: e.src, fact: e.fact } } });
     }
     const top = e.picks.find(x => x.how === "best");
-    app.innerHTML = `<div class="mid left">${isRenter(e.fact) ? `<p class="tag">A RENTER IS AT THE COUNTER</p>` : isSky(e.fact) ? `<p class="tag">WEATHER DESK</p>` : isRoute(e.fact) ? `<p class="tag">PLANNING TABLE</p>` : isAir(e.fact) ? `<p class="tag">CHART TABLE</p>` : isPerf(e.fact) ? `<p class="tag">LOADING THE AIRPLANE</p>` : isSys(e.fact) ? `<p class="tag">IN THE HANGAR</p>` : isHum(e.fact) ? `<p class="tag">CHECK THE PILOT</p>` : ""}<h1 class="q">${esc(e.q)}</h1>${PICS[e.pic] ? `<div class="pic">${PICS[e.pic]}</div>` : ""}${t.asked ? told([top.then, FACTS[e.fact].learn].filter((x, i, a) => a.indexOf(x) === i).join(" ")) : ""}</div><div class="picks">${t.asked ? "" : askButton(e.fact)}${t.order.map(i => `<button class="big pick" data-k="${i}">${esc(e.picks[i].say)}</button>`).join("")}</div>`;
+    app.innerHTML = `<div class="mid left">${standing(GROUP[e.fact].name).is === "weak" && !isRenter(e.fact) ? `<p class="tag">EXTRA PRACTICE: ${esc(GROUP[e.fact].name.toUpperCase())}</p>` : isRenter(e.fact) ? `<p class="tag">A RENTER IS AT THE COUNTER</p>` : isSky(e.fact) ? `<p class="tag">WEATHER DESK</p>` : isRoute(e.fact) ? `<p class="tag">PLANNING TABLE</p>` : isAir(e.fact) ? `<p class="tag">CHART TABLE</p>` : isPerf(e.fact) ? `<p class="tag">LOADING THE AIRPLANE</p>` : isSys(e.fact) ? `<p class="tag">IN THE HANGAR</p>` : isHum(e.fact) ? `<p class="tag">CHECK THE PILOT</p>` : ""}<h1 class="q">${esc(e.q)}</h1>${PICS[e.pic] ? `<div class="pic">${PICS[e.pic]}</div>` : ""}${t.asked ? told([top.then, FACTS[e.fact].learn].filter((x, i, a) => a.indexOf(x) === i).join(" ")) : ""}</div><div class="picks">${t.asked ? "" : askButton(e.fact)}${t.order.map(i => `<button class="big pick" data-k="${i}">${esc(e.picks[i].say)}</button>`).join("")}</div>`;
     if ($("#ask")) $("#ask").onclick = () => ask(e.fact, e.id);
     $$(".pick").forEach(b => b.onclick = () => {
       mark(); t.k = +b.dataset.k; const k = e.picks[t.k];
@@ -690,8 +717,11 @@ function jobResult(t) {
     : { tone: "meh", icon: WARN, head: "It was good to go", why: "Everything on the clipboard was legal.", note: "Someone else took the " + $$$(t.pay) + "." });
 }
 const AREAS = [["PA.I.A", "Pilot qualifications"], ["PA.I.B", "Airworthiness"], ["PA.I.C", "Weather"], ["PA.I.D", "Cross-country planning"], ["PA.I.E", "Airspace"], ["PA.I.F", "Performance and limits"], ["PA.I.G", "How the airplane works"], ["PA.I.H", "Your body and mind"]];
-function board(area) {
-  return `<div class="board">${Object.keys(FACTS).filter(id => FACTS[id].acs.startsWith(area)).map(id => { const n = strength(id); return `<div class="cell s${n}"><span>${n ? esc(FACTS[id].name) : "?"}</span></div>`; }).join("")}</div>`;
+const STAND = { weak: "Needs work", mid: "Getting there", strong: "Strong", new: "Still checking" };
+const weakest = () => C.groups.filter(g => ["weak", "mid"].includes(standing(g.name).is) && standing(g.name).miss).sort((a, b) => standing(b.name).miss - standing(a.name).miss).slice(0, 5);
+const catBoards = area => C.groups.filter(g => FACTS[g.facts[0]].acs.startsWith(area)).map(g => { const k = standing(g.name).is; return `<h3 class="cat">${esc(g.name)} <em class="${k}">${STAND[k]}</em></h3>${board(g.facts)}`; }).join("");
+function board(ids) {
+  return `<div class="board">${ids.map(id => { const n = strength(id); return `<div class="cell s${n}"><span>${n ? esc(FACTS[id].name) : "?"}</span></div>`; }).join("")}</div>`;
 }
 
 /* ============================================================
@@ -701,7 +731,7 @@ const flagged = () => S.flags.filter(x => x.q);
 const flagText = () => "Airworthy: questions for my instructor\n\n" + flagged().map((x, i) => `${i + 1}. ${x.q}\nAnswer: ${x.a}\nSource: ${x.src}  (${x.acs})\nFlagged ${x.on}`).join("\n\n");
 function more() {
   const list = flagged(), due = comingBack();
-  app.innerHTML = `<h1>What I know</h1><h2>Coming back (${due.length})</h2>${due.length ? `<p>You missed these or called for help. Get one right on your own and it leaves this list.</p>${S.biz ? `<button class="big" id="drill">PRACTICE ${due.length > 5 ? "5 OF THESE" : due.length > 1 ? "THESE" : "THIS"}</button>` : ""}${due.map(id => `<button class="miss" data-info="${esc(id)}" data-src="${esc(FACTS[id].src)}"><b>${esc(FACTS[id].name)}</b><span>${S.facts[id].missed ? "Missed " + (S.facts[id].missed > 1 ? S.facts[id].missed + " times" : "once") : S.facts[id].missDay ? "Missed" : "Called for help"}</span></button>`).join("")}` : "<p>Nothing right now. Anything you miss shows up here.</p>"}${AREAS.map(([a, n]) => `<h2>${n}</h2>${board(a)}`).join("")}<p>White: learning. Yellow: three good calls. Light green: said out loud. Dark green: out loud on two days.</p>
+  app.innerHTML = `<h1>What I know</h1>${weakest().length ? `<h2>Work on these</h2><p>The game is already asking you more of these. Tap one to practice it now.</p>${weakest().map(g => `<button class="miss ${standing(g.name).is === "mid" ? "some" : ""}" data-cat="${esc(g.name)}"><b>${esc(g.name)}</b><span>${STAND[standing(g.name).is]}</span></button>`).join("")}` : ""}<h2>Coming back (${due.length})</h2>${due.length ? `<p>You missed these or called for help. Get one right on your own and it leaves this list.</p>${S.biz ? `<button class="big" id="drill">PRACTICE ${due.length > 5 ? "5 OF THESE" : due.length > 1 ? "THESE" : "THIS"}</button>` : ""}${due.map(id => `<button class="miss" data-info="${esc(id)}" data-src="${esc(FACTS[id].src)}"><b>${esc(FACTS[id].name)}</b><span>${S.facts[id].missed ? "Missed " + (S.facts[id].missed > 1 ? S.facts[id].missed + " times" : "once") : S.facts[id].missDay ? "Missed" : "Called for help"}</span></button>`).join("")}` : "<p>Nothing right now. Anything you miss shows up here.</p>"}${AREAS.map(([a, n]) => `<h2>${n}</h2>${catBoards(a)}`).join("")}<p>White: learning. Yellow: three good calls. Light green: said out loud. Dark green: out loud on two days.</p>
     ${S.biz && perks().length ? `<h2>My upgrades</h2>${perks().map(p => `<p>${p.icon} <b>${esc(p.name)}.</b> ${esc(p.does)}.</p>`).join("")}` : ""}
     <h2>Flagged for my instructor</h2>
     ${list.length ? `<button class="plain" id="share">Share this list</button>` + list.map(x => { const w = FACTS[x.fact] && FACTS[x.fact].watch; return `<div class="fitem"><b>${esc(x.q)}</b>${esc(x.a)}<div class="src">${esc(x.src)} · ${esc(x.acs)}${w ? "<br>" + esc(w) : ""}</div><button class="flag" data-un="${esc(x.id)}">Remove flag</button></div>`; }).join("")
@@ -711,6 +741,7 @@ function more() {
     <p class="note" id="note" role="status">${saveFailed ? "This phone is blocking saves. Turn off private browsing." : ""}</p><button class="big" id="back">BACK</button>`;
   const note = t => { $("#note").textContent = t; $("#note").scrollIntoView({ block: "nearest" }); };
   $("#back").onclick = leave; infoExtra = null; wireInfo();
+  $$("[data-cat]").forEach(b => b.onclick = () => { if (!S.biz) return; const g = C.groups.find(g => g.name === b.dataset.cat); S.biz.focus = best(g.facts.filter(id => drill(id, true)), want).slice(0, 5); S.undo = null; S.screen = "play"; nextTurn(); });
   if ($("#drill")) $("#drill").onclick = () => { S.biz.focus = due.slice(0, 5); S.undo = null; S.screen = "play"; nextTurn(); };
   $$("[data-un]").forEach(b => b.onclick = () => { S.flags = S.flags.filter(x => x.id !== b.dataset.un); save(); render(); });
   if ($("#share")) $("#share").onclick = async () => {
@@ -775,5 +806,5 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.addEventListener("message", e => { if (e.data === "updated" && (S.screen === "home" || !downAt)) location.reload(); });
   navigator.serviceWorker.register("sw.js").then(r => { if (r.active && navigator.onLine) r.active.postMessage("refresh"); }).catch(() => {});
 }
-window.__test = { state: () => S, render, nextTurn, look, strength, newBiz, PAPER, EVENT, ORAL, FACTS, subject, papersFor: t => (t.renter ? renterPapers(t.renter, t.trip) : active()).concat(wxRows(subject(t))) };   // used only by tests/play.js
+window.__test = { standing, state: () => S, render, nextTurn, look, strength, newBiz, PAPER, EVENT, ORAL, FACTS, subject, papersFor: t => (t.renter ? renterPapers(t.renter, t.trip) : active()).concat(wxRows(subject(t))) };   // used only by tests/play.js
 })();
