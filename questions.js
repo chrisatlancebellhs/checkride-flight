@@ -26,6 +26,8 @@
    on 2026-12-31 (eCFR current as of 2026-12-28). Weather facts were read
    on 2026-12-31 in the 2026 Aviation Weather Handbook (FAA-H-8083-28B),
    the AIM, PHAK Ch. 12 and the eCFR.
+   Airport, radio and right-of-way facts were read on 2027-01-02 in the AIM,
+   Pilot/Controller Glossary, PHAK Ch. 14, AFH Ch. 8, 14 CFR 91 and 49 CFR 830.
    ============================================================ */
 
 window.CONTENT = {
@@ -1178,7 +1180,253 @@ window.CONTENT = {
     { id: "confirm", name: "Confirmation bias", also: ["expect", "tired"], acs: "PA.I.H.R4", learn: "Don't ignore clues that say you're wrong.",
       more: "You decide something, then push away anything that doesn't fit. The river is on the wrong side, but you tell yourself the map is off. That “uh-oh” feeling is useful. Stop and ask what would prove you wrong. Being tired makes this worse.", src: "FAA-H-8083-2A Ch. 6",
       oral: [
-        { id: "confirm-oral1", q: "How is confirmation bias different from expectation bias?", a: "Expectation bias is seeing what I expect. Confirmation bias is pushing away clues that don't fit what I already believe." } ] }
+        { id: "confirm-oral1", q: "How is confirmation bias different from expectation bias?", a: "Expectation bias is seeing what I expect. Confirmation bias is pushing away clues that don't fit what I already believe." } ] },
+    { id: "redsign", name: "Red signs", also: ["holdline", "incursion", "taxiclr"], acs: "PA.II.D.K3", learn: "Red sign, white letters: stop. There's a runway ahead, or it's off limits.",
+      more: "Red signs are the serious ones. Most show runway numbers, like 15-33, right where you must hold before that runway. The left number is the end to your left. One with no numbers, just a white bar in a circle, means no entry. At a tower airport you need permission to go past a runway sign. Without a tower, you look and make sure it's clear.", src: "AIM 2-3-8",
+      oral: [
+        { id: "redsign-oral1", q: "What does a red sign with white letters mean?", a: "It's a mandatory sign. I stop there. It marks a runway ahead or a place I can't go." } ] },
+    { id: "locsign", name: "Black signs", also: ["dirsign", "redsign"], acs: "PA.II.D.K3", weak: true, learn: "Black sign, yellow letters: that's where you are.",
+      more: "A black sign with a yellow letter names the taxiway you're on right now. With yellow numbers, it names the runway you're on. An easy way to remember it: black square, you're there. Check it any time you're unsure. It's the fastest way to find yourself on the airport diagram.", src: "AIM 2-3-9",
+      oral: [
+        { id: "locsign-oral1", q: "What does a black sign with a yellow letter tell you?", a: "Where I am. It names the taxiway or runway I'm on." } ] },
+    { id: "dirsign", name: "Yellow signs", also: ["locsign"], acs: "PA.II.D.K3", learn: "Yellow sign, black letters: which way to go.",
+      more: "Yellow signs point to other places. A letter with an arrow shows where that taxiway goes. Words with an arrow lead to places like RAMP, FUEL or a runway. They're usually on your left before the intersection. Yellow signs with other words give you information, like noise rules.", src: "AIM 2-3-10; AIM 2-3-11",
+      oral: [
+        { id: "dirsign-oral1", q: "What does a yellow sign with an arrow tell you?", a: "Which way to go. It points to another taxiway or a place like parking or fuel." } ] },
+    { id: "distsign", name: "Runway distance signs", also: ["locsign", "preper"], acs: "PA.II.D.K3", learn: "Black sign, white number: thousands of feet of runway left.",
+      more: "Some runways have these signs along the side. A 3 means 3,000 feet left. They count down as you go: 3, 2, 1. They're handy on takeoff. If you aren't doing what you expected by your decision point, you can see how much room you have to stop.", src: "AIM 2-3-13",
+      oral: [
+        { id: "distsign-oral1", q: "What does a black sign with a white number beside a runway mean?", a: "Runway distance left, in thousands of feet. A 3 means 3,000 feet." } ] },
+    { id: "runwaynum", name: "Runway numbers", also: ["holdline"], acs: "PA.II.D.K3", learn: "Runway 18 points about 180 degrees, magnetic. Just add a zero.",
+      more: "The number is the runway's magnetic direction, rounded to the nearest 10 degrees, with the last zero dropped. So runway 9 points east and 27 points west. The other end is always 18 apart. Side by side runways add L, C or R, as you see them coming in to land.", src: "AIM 2-3-3; AIM 4-3-6",
+      oral: [
+        { id: "runwaynum-oral1", q: "How are runways numbered?", a: "By magnetic heading, to the nearest 10 degrees, without the last zero. Parallel ones add left, center or right." } ] },
+    { id: "holdline", name: "Runway hold lines", also: ["redsign", "clearrwy", "incursion"], acs: "PA.II.D.K3", weak: true, learn: "Four yellow lines. Solid lines on your side? Stop.",
+      more: "It's two solid lines and two dashed ones, painted across the taxiway before a runway. Solid side toward you means hold here. No part of the airplane may stick past it. At a tower airport, you need clearance to cross. Coming off the runway you meet the dashed side first, so keep going across it.", src: "AIM 2-3-5",
+      oral: [
+        { id: "holdline-oral1", q: "Describe the hold line at a runway.", a: "Four yellow lines, two solid and two dashed. I stop if the solid lines are on my side." } ] },
+    { id: "clearrwy", name: "Clear of the runway", also: ["holdline", "grndctl"], acs: "PA.II.D.K2", learn: "After landing, get the whole airplane past the hold line. Then stop.",
+      more: "You aren't clear of the runway until every part of the airplane is across the hold line. Take the first exit you can make safely, or the one the tower gives you. Don't turn onto another runway without permission. At a tower airport, hold after crossing the line, and stay on the tower's frequency until they send you to ground.", src: "AIM 4-3-21",
+      oral: [
+        { id: "clearrwy-oral1", q: "When are you clear of the runway after landing?", a: "When the whole airplane is past the hold line." } ] },
+    { id: "dispthr", name: "Displaced threshold", also: ["closedx"], acs: "PA.II.D.K3", weak: true, learn: "White arrows before the numbers? Take off there, but don't land there.",
+      more: "The landing start has been moved down the runway. You can use the arrow part to take off in either direction. You can roll through it when landing from the other end. You just can't touch down on it coming in over it. It makes your landing runway shorter.", src: "AIM 2-3-3",
+      oral: [
+        { id: "dispthr-oral1", q: "What can you do on a displaced threshold?", a: "Take off in either direction, or roll out when landing the other way. I can't land on it." } ] },
+    { id: "closedx", name: "Yellow X and chevrons", also: ["dispthr", "notam"], acs: "PA.II.D.K3", learn: "Yellow X: closed. Yellow chevrons: don't use it at all.",
+      more: "A yellow X at each end means the runway is closed. It can also be a big lighted X. Yellow chevrons are V shapes on pavement before or after a runway. It looks like runway, but you can't land, take off or taxi on it. It may not hold an airplane. Some closures have no X, so check NOTAMs too.", src: "AIM 2-3-6; AIM 2-3-3",
+      oral: [
+        { id: "closedx-oral1", q: "How can you tell a runway is closed?", a: "A yellow X at each end. Not every closure is marked, so I check NOTAMs and ATIS." } ] },
+    { id: "markcolor", name: "White or yellow paint", also: ["holdline", "expect"], acs: "PA.II.D.K3", learn: "White paint is runway. Yellow paint is taxiway.",
+      more: "Runway markings are white: numbers, center stripes, the bars you aim for. Taxiway lines, hold lines and closed areas are yellow. So if you're lined up for takeoff and see a yellow center line, something's wrong. The big white blocks about 1,000 feet down are the aiming point for landing.", src: "AIM 2-3-2; AIM 2-3-3",
+      oral: [
+        { id: "markcolor-oral1", q: "What color are runway and taxiway markings?", a: "Runway markings are white. Taxiway and hold lines are yellow." } ] },
+    { id: "moveline", name: "Where ground control starts", also: ["grndctl", "holdline"], acs: "PA.II.D.K3", learn: "One solid, one dashed yellow line: past it, ground control is in charge.",
+      more: "This line splits the ramp from the movement area, which is the part the tower controls. The solid line is on the ramp side. The dashed line is on the controlled side. Before you cross it going out, call ground. Don't mix it up with a runway hold line, which has four lines.", src: "AIM 2-3-6; AIM 4-3-18",
+      oral: [
+        { id: "moveline-oral1", q: "How do you know where you need ground control's permission?", a: "At the nonmovement area boundary. It's one solid and one dashed yellow line. I call before crossing." } ] },
+    { id: "papi", name: "PAPI lights", also: ["vasi"], acs: "PA.II.D.K3", weak: true, learn: "Two white, two red: you're right on path. More red means too low.",
+      more: "A PAPI is four lights in a row, usually on the left side of the runway. Four white is high. Three white is a little high. Two and two is on path. Three red is a little low. Four red is too low. They usually aim you down a 3 degree path. Line up with the runway before you trust them.", src: "AIM 2-1-2",
+      oral: [
+        { id: "papi-oral1", q: "What do the PAPI lights tell you?", a: "Two white and two red means on path. More white is high. More red is low. Four red is too low." } ] },
+    { id: "vasi", name: "VASI lights", also: ["papi"], acs: "PA.II.D.K3", learn: "Red over white, you're all right.",
+      more: "A VASI has two bars, one near and one far. Red over white means you're on path. White over white means too high. Red over red means too low. It's usually set for a 3 degree path. Staying on it keeps you clear of things on the ground. At a Class D tower airport, staying at or above it is a rule.", src: "AIM 2-1-2; 14 CFR 91.129(e)(3)",
+      oral: [
+        { id: "vasi-oral1", q: "How do you read a two-bar VASI?", a: "Red over white is on path. White over white is high. Red over red is low." } ] },
+    { id: "edgelts", name: "Runway and taxiway lights", also: ["pcl", "reil"], acs: "PA.II.D.K3", learn: "White edges: runway. Blue edges: taxiway.",
+      more: "Runway edge lights are white. On instrument runways, they turn yellow for the last 2,000 feet, or half the runway if that's shorter. That warns you the end is coming. The runway's start looks green when you're landing. The far end looks red. Taxiway edges are blue, and some have green lights down the middle.", src: "AIM 2-1-4; AIM 2-1-10",
+      oral: [
+        { id: "edgelts-oral1", q: "What color are runway and taxiway lights?", a: "Runway edges are white, turning yellow near the end of instrument runways. Green at the start, red at the end. Taxiway edges are blue." } ] },
+    { id: "beacon", name: "Airport beacon", also: ["mins", "svfr"], acs: "PA.II.D.K3", learn: "Green and white flashes: a land airport. On by day often means bad weather.",
+      more: "A civilian land airport flashes white, green, white, green. A military field flashes two quick whites, then a green. If the beacon is on during the day, the weather may be below 1,000 feet or 3 miles. That's only a hint. Some run on a timer or a light sensor, so check the actual weather.", src: "AIM 2-1-9",
+      oral: [
+        { id: "beacon-oral1", q: "What does an airport beacon look like, and why might it be on in the day?", a: "White and green. Military ones flash two whites. In the day, it often means the weather is below 1,000 feet or 3 miles." } ] },
+    { id: "pcl", name: "Turning on the lights yourself", also: ["edgelts", "chsupp", "ctaf"], acs: "PA.II.D.K3", weak: true, learn: "Click the mic 7 times for bright lights. They stay on 15 minutes.",
+      more: "Many airports without a working tower let you turn on the lights by radio. Tune the right frequency and click your mic button within 5 seconds. 7 clicks is brightest, 5 is medium, 3 is low. Each time restarts the 15 minutes, so click again before you land. The frequency is in the Chart Supplement. It isn't always the CTAF.", src: "AIM 2-1-8",
+      oral: [
+        { id: "pcl-oral1", q: "How do you turn on runway lights at night with no tower?", a: "Click the mic 7 times on the right frequency. They stay on 15 minutes. I click again before landing." } ] },
+    { id: "redlts", name: "Red lights in the pavement", also: ["holdline", "incursion"], acs: "PA.II.D.K3", learn: "Never cross red lights in the pavement, even with a clearance.",
+      more: "Some big airports have red lights in the taxiway or runway that turn on when it isn't safe to go. Stop, or stay stopped, and tell the controller. When they go out, you still need a clearance. Flashing yellow lights beside or across a taxiway mean a runway is right there.", src: "AIM 2-1-6; AIM 2-1-10",
+      oral: [
+        { id: "redlts-oral1", q: "The tower clears you across, but red lights are on in the pavement. What do you do?", a: "I stop, and tell the tower. I never cross red lights." } ] },
+    { id: "reil", name: "Flashing lights at the runway end", also: ["edgelts"], acs: "PA.II.D.K3", learn: "Two flashing lights mark the runway's start.",
+      more: "They're called REIL, runway end identifier lights. There's one on each side of the runway's start, and they flash together. They help you pick out the runway from city lights, or from ground that looks the same as the pavement.", src: "AIM 2-1-3",
+      oral: [
+        { id: "reil-oral1", q: "What are REILs?", a: "Two flashing lights, one on each side of the runway's start. They help me find the runway." } ] },
+    { id: "taxiclr", name: "What a taxi clearance allows", also: ["holdline", "luaw", "readback"], acs: "PA.II.D.K2", weak: true, learn: "“Taxi to runway 17” doesn't let you onto it, or across others.",
+      more: "Each runway on the way needs its own “cross” clearance. So does your takeoff runway. Taxi up to it and hold short until you hear “cleared for takeoff” or “line up and wait.” If you aren't sure what you heard, stop and ask. Nobody minds.", src: "AIM 4-3-18; 14 CFR 91.129(i)",
+      oral: [
+        { id: "taxiclr-oral1", q: "Ground says taxi to runway 17. Can you cross other runways on the way?", a: "No. I need a clear instruction to cross each one. I also can't go onto 17 without one." } ] },
+    { id: "readback", name: "What to read back", also: ["taxiclr", "callsign", "words"], acs: "PA.II.D.K2", weak: true, learn: "Read back every hold short, every runway, and your call sign.",
+      more: "Say back the runway you're assigned, any clearance onto a runway, and any “hold short” or “line up and wait.” Use your call sign so they know who answered. If you don't read back a hold short, they have to ask for it. Just saying “roger” isn't enough. This is how mistakes get caught.", src: "AIM 4-3-18; PHAK Ch. 14",
+      oral: [
+        { id: "readback-oral1", q: "What taxi instructions must you read back?", a: "The runway assignment, any clearance onto a runway, and any hold short or line up and wait." } ] },
+    { id: "progtaxi", name: "Progressive taxi", also: ["locsign", "taxiclr"], acs: "PA.II.D.K2", weak: true, learn: "Lost on the ground? Ask for progressive taxi.",
+      more: "The controller will walk you through it step by step: turn left here, next right. You can ask any time, for any reason. Say “student pilot, unfamiliar, request progressive taxi.” Look at the airport diagram before you start the engine, and write down long instructions.", src: "AIM 4-3-18; PHAK Ch. 14",
+      oral: [
+        { id: "progtaxi-oral1", q: "You're unsure of the taxi route at a big airport. What do you do?", a: "Stop, and ask for progressive taxi instructions." } ] },
+    { id: "incursion", name: "Runway incursions", also: ["holdline", "readback", "taxiclr"], acs: "PA.II.D.R4", weak: true, learn: "Runway incursion: someone's on a runway who shouldn't be.",
+      more: "It's any airplane, car or person in the wrong place on a runway that creates a collision hazard. Pilots cause about 65 percent. Look at the diagram first, including hot spots, which are places with a history of trouble. Read back hold shorts. Look both ways before every runway. No chatting or checklists while you're rolling.", src: "PHAK Ch. 14; P/CG H",
+      oral: [
+        { id: "incursion-oral1", q: "What's a runway incursion, and how do you prevent one?", a: "Someone or something wrongly on a runway. I study the diagram, read back hold shorts, look before crossing, and ask when unsure." },
+        { id: "incursion-oral2", q: "What's a hot spot?", a: "A place on the airport with a history of collision risk or runway incursions. It's marked on the airport diagram." } ] },
+    { id: "luaw", name: "Line up and wait", also: ["taxiclr", "readback"], acs: "PA.II.D.K2", weak: true, learn: "“Line up and wait” puts you on the runway. It isn't takeoff clearance.",
+      more: "Taxi onto the runway, line up, and stop. Wait to hear “cleared for takeoff.” Look up the final approach before you pull on. If you've sat there a while with no word, ask. The FAA looked at accidents like this. Two minutes or more had often passed.", src: "AIM 5-2-5; P/CG L",
+      oral: [
+        { id: "luaw-oral1", q: "What does “line up and wait” mean?", a: "Get on the runway, line up, and stop. I can't take off until I'm cleared." } ] },
+    { id: "crosslts", name: "Lights on the ground", also: ["beacon", "luaw"], acs: "PA.II.D.K5", learn: "Turn your lights on when you cross or enter a runway.",
+      more: "Being seen is the point. Crossing a runway, turn on all your outside lights if you can. Lined up and waiting, have everything on except the landing light. Turn that on when you're cleared for takeoff. Then others can tell you're about to roll. Go easy on strobes if they'd blind someone.", src: "AIM 4-3-24",
+      oral: [
+        { id: "crosslts-oral1", q: "What lights do you use crossing a runway, and for takeoff?", a: "All outside lights when crossing. Lined up, everything but the landing light, which goes on for takeoff." } ] },
+    { id: "lahso", name: "Land and hold short", also: ["unable"], acs: "PA.II.D.K2", weak: true, learn: "Student pilots shouldn't accept land and hold short. Say “unable.”",
+      more: "The tower may clear you to land and stop before another runway, called LAHSO. The FAA says student pilots, or anyone not familiar with it, shouldn't take part. You can always say no. If you do accept, you must be sure you can stop in the distance they give you, and you must hold short.", src: "AIM 4-3-11",
+      oral: [
+        { id: "lahso-oral1", q: "What is LAHSO, and must you accept it?", a: "Land and hold short of a crossing runway. I can always decline, and student pilots shouldn't do it." } ] },
+    { id: "grndctl", name: "Ground control", also: ["towerctl", "moveline", "callfmt"], acs: "PA.III.A.K1", weak: true, learn: "Ground control moves you on taxiways. Not on or off runways by yourself.",
+      more: "At a tower airport, call ground before you leave the ramp, and after the tower sends you there. Say who you are, where you are, and what you want: “at the south ramp, ready to taxi, with information Bravo.” Most ground frequencies are 121.6 to 121.9. If you hear “contact ground point seven,” that's 121.7.", src: "AIM 4-3-14; AIM 4-3-18",
+      oral: [
+        { id: "grndctl-oral1", q: "When do you talk to ground control?", a: "Before taxiing out at a tower airport, and after landing when the tower tells me to." } ] },
+    { id: "towerctl", name: "Tower", also: ["grndctl", "apprctl", "clsD"], acs: "PA.III.A.K1", weak: true, learn: "Tower controls takeoffs, landings and the sky close by.",
+      more: "Call about 15 miles out if nobody else is working you. In Class D you must be talking to the tower before you go in. Ready to go? Switch from ground to tower at the runway. After takeoff, stay with them until you're out of their airspace.", src: "AIM 4-3-2; AIM 4-3-14; 14 CFR 91.129(c)(1)",
+      oral: [
+        { id: "towerctl-oral1", q: "When do you talk to the tower?", a: "For takeoff, for landing, and before entering their airspace. I call about 15 miles out." } ] },
+    { id: "apprctl", name: "Approach control", also: ["towerctl", "center", "follow"], acs: "PA.III.A.K1", weak: true, learn: "Near a busy airport, call approach first. They hand you to the tower.",
+      more: "Approach uses radar to sort out traffic around busy airports. Arriving VFR at one, call them first if they offer it. They give you wind, runway and traffic, then tell you when to switch to the tower. They also give flight following nearby. ", src: "AIM 4-1-8",
+      oral: [
+        { id: "apprctl-oral1", q: "When would you call approach control?", a: "Coming into a busy airport, before the tower. They use radar, give me traffic, and hand me to the tower." } ] },
+    { id: "clrdel", name: "Clearance delivery", also: ["grndctl"], acs: "PA.III.A.K1", learn: "Clearance delivery gives you your clearance. They don't move you.",
+      more: "Busy airports split this job off from ground. They read you your clearance before you taxi. They don't control any traffic. Mostly it's for instrument flights.", src: "AIM 4-3-18",
+      oral: [
+        { id: "clrdel-oral1", q: "What does clearance delivery do?", a: "Gives me my clearance at busy airports before I call ground. They don't control traffic." } ] },
+    { id: "center", name: "Center", also: ["follow", "apprctl"], acs: "PA.III.A.K1", weak: true, learn: "Center covers the long stretches between airports.",
+      more: "Its full name is an air route traffic control center. It mostly works airliners and others on instrument flight plans, high and far from cities. Out on a long trip with no approach control nearby, call center for flight following: “Houston Center, request VFR traffic advisories.” They help if they aren't too busy.", src: "AIM 4-1-1; AIM 4-2-3",
+      oral: [
+        { id: "center-oral1", q: "Who do you call for flight following far from any big airport?", a: "Center." } ] },
+    { id: "ctaf", name: "CTAF, for no-tower airports", also: ["selfann", "pcl"], acs: "PA.III.A.K1", weak: true, learn: "No tower? Everyone talks on one shared frequency, the CTAF.",
+      more: "CTAF stands for common traffic advisory frequency. Nobody is in charge on it. Pilots just tell each other where they are. It's on your chart and in the Chart Supplement. Often it's a UNICOM, where someone at the airport may answer. If there's no UNICOM, it's usually 122.9. When a part-time tower closes, use the CTAF too.", src: "AIM 4-1-9",
+      oral: [
+        { id: "ctaf-oral1", q: "What's a CTAF?", a: "The one frequency pilots share at an airport without a working tower. We tell each other where we are." } ] },
+    { id: "atis", name: "ATIS", also: ["callfmt", "apprctl"], acs: "PA.III.A.K1", learn: "Listen to ATIS before you call. Then say its letter.",
+      more: "ATIS is a recording at busy airports: wind, weather, altimeter, runway in use, and warnings. Each new one gets the next letter. Say “with information Bravo” on your first call so they know you have it. Don't say “have numbers.” That only means wind, runway and altimeter. At small airports, listen to the automated weather instead.", src: "AIM 4-1-13",
+      oral: [
+        { id: "atis-oral1", q: "What is ATIS, and how do you use it?", a: "A recording of weather and airport information. I listen first, then say its letter on my first call." } ] },
+    { id: "fssradio", name: "Flight service", also: ["planopen", "planclose", "brief"], acs: "PA.III.A.K1", learn: "Flight service gives weather and flight plans. Call them “radio.”",
+      more: "They give briefings, open and close flight plans, and help lost pilots. On the air, they're called “radio.” If you don't know the frequency, try 122.2. Tell them which frequency you're on and where you are, because they listen to many.", src: "AIM 4-1-3; AIM 4-2-14",
+      oral: [
+        { id: "fssradio-oral1", q: "What does flight service do for you in the air?", a: "Weather, opening and closing my flight plan, and help if I'm lost. I call them on 122.2." } ] },
+    { id: "callfmt", name: "Your first call", also: ["callsign", "atis", "selfann"], acs: "PA.III.A.K2", weak: true, learn: "Who you're calling, who you are, where you are, what you want.",
+      more: "“Waco Tower, Skyhawk one two three alpha bravo, ten miles south, landing, with information Bravo.” That's it. Listen first so you don't talk over someone. Think about what you'll say, then press the button. If it's a busy place, keep it short and let them answer.", src: "AIM 4-2-3; AIM 4-2-2",
+      oral: [
+        { id: "callfmt-oral1", q: "What goes in your first radio call?", a: "Who I'm calling, who I am, where I am, and what I want." } ] },
+    { id: "callsign", name: "Your call sign", also: ["callfmt", "readback"], acs: "PA.III.A.K2", learn: "Use your full call sign first. Shorten it only after the controller does.",
+      more: "On the first call, say the airplane type and every letter and number. You drop the N when you say the type. Once the controller shortens it to the last three, you can too. Don't shorten it if someone with a similar one is on the frequency. Mixed-up call signs lead to the wrong airplane following an instruction.", src: "AIM 4-2-4",
+      oral: [
+        { id: "callsign-oral1", q: "When can you shorten your call sign?", a: "After the controller does it first, and never if another one sounds like mine." } ] },
+    { id: "words", name: "Roger, wilco, affirmative", also: ["readback", "unable"], acs: "PA.III.A.K2", learn: "Roger: I heard you. Wilco: I'll do it. Affirmative: yes. Negative: no.",
+      more: "Roger only means you got the message. It doesn't mean yes, and it doesn't mean you'll do it. Wilco is short for will comply. If you're asked a yes or no question, say affirmative or negative. Didn't catch it? “Say again.” If you forget the right word, just use plain English.", src: "P/CG A; P/CG N; P/CG R; P/CG W",
+      oral: [
+        { id: "words-oral1", q: "What's the difference between roger and wilco?", a: "Roger means I heard it. Wilco means I heard it, understand, and will do it." } ] },
+    { id: "unable", name: "Saying “unable”", also: ["lahso", "words"], acs: "PA.III.A.K2", weak: true, learn: "If you can't do it safely, say “unable.” You're the pilot in command.",
+      more: "You must follow controller instructions, except in an emergency. But if one would put you in a cloud or an unsafe spot, say “unable” and why. They'll give you something else. Don't say yes and then not do it. And if you didn't understand, ask right away.", src: "P/CG U; 14 CFR 91.123(a), (b)",
+      oral: [
+        { id: "unable-oral1", q: "A controller's heading would take you into a cloud. What do you do?", a: "Say “unable” and tell them why. I can't fly into a cloud VFR." } ] },
+    { id: "selfann", name: "Calls at a no-tower airport", also: ["ctaf", "legs", "straightin"], acs: "PA.III.A.K2", weak: true, learn: "No tower: announce 10 miles out, then downwind, base, final, and clear.",
+      more: "Say the airport's name first and last, since others share the frequency. Say who you are, where you are, and what you're doing. Leaving, call before you taxi and before you go onto the runway. Never say “any traffic in the area, please advise.” Some airplanes have no radio, so keep looking.", src: "AIM 4-1-9",
+      oral: [
+        { id: "selfann-oral1", q: "What calls do you make landing at a no-tower airport?", a: "Ten miles out, entering downwind, base, final, and clear of the runway." } ] },
+    { id: "squawk", name: "Transponder codes", also: ["radioout", "modec", "follow"], acs: "PA.III.A.K4", weak: true, learn: "1200 VFR. 7500 hijack. 7600 radio out. 7700 emergency.",
+      more: "1200 tells controllers you're VFR and not talking to them. When you get your own code for flight following, set it. Press IDENT only when asked. Be careful turning past 7500, 7600 and 7700, because they set off alarms. A way to remember: 75, taken alive. 76, radio nix. 77, going to heaven.", src: "AIM 4-1-20; AIM 6-3-4; AIM 6-4-2; AIM 6-3-1",
+      oral: [
+        { id: "squawk-oral1", q: "What do 1200, 7500, 7600 and 7700 mean?", a: "1200 is VFR. 7500 is hijack. 7600 is radio failure. 7700 is emergency." } ] },
+    { id: "stuckmic", name: "When it goes quiet", also: ["radioout", "altfail"], acs: "PA.III.A.K6", learn: "No answer? Check volume, frequency and a stuck mic first.",
+      more: "Most radio failures aren't failures. Turn up the volume, check the frequency, and make sure your button isn't stuck. A stuck button blocks everyone, and you can't hear anything. Try the last frequency that worked. Climbing helps too, because radio works by line of sight.", src: "AIM 4-2-2",
+      oral: [
+        { id: "stuckmic-oral1", q: "You can't hear anyone on the radio. What do you check?", a: "Volume, frequency, and whether my mic button is stuck. Then I try another frequency." } ] },
+    { id: "radioout", name: "Radio out near a tower", also: ["lgreen", "lred", "squawk"], acs: "PA.III.A.K5", weak: true, learn: "Radio dead at a tower airport: 7600, watch the pattern, watch the tower.",
+      more: "Set 7600. Stay outside or above the Class D airspace until you see which way traffic is flowing. Then join the pattern and watch the tower for light signals. If your transmitter still works, keep saying where you are. You need good VFR weather, the tower in sight, and a green light to land. A no-tower airport may be easier.", src: "AIM 4-2-13; 14 CFR 91.129(d)(2); AIM 6-4-2; PHAK Ch. 14",
+      oral: [
+        { id: "radioout-oral1", q: "Your radios fail and you need to land at a Class D airport. What do you do?", a: "Squawk 7600, stay out or above until I see the traffic flow, join the pattern, and watch for a green light." } ] },
+    { id: "lgreen", name: "Green light signals", also: ["lred", "lother", "lack"], acs: "PA.III.A.K3", weak: true, learn: "Steady green: cleared to take off or land. Flashing green: taxi, or come back.",
+      more: "On the ground, steady green clears you for takeoff. Flashing green clears you to taxi. In the air, steady green clears you to land. Flashing green means come back for landing, and wait for a steady green. Steady is the real yes. Flashing means get ready.", src: "14 CFR 91.125",
+      oral: [
+        { id: "lgreen-oral1", q: "What do green light signals mean in the air?", a: "Steady green, cleared to land. Flashing green, return for landing and wait for steady green." } ] },
+    { id: "lred", name: "Red light signals", also: ["lgreen", "lother"], acs: "PA.III.A.K3", weak: true, learn: "Steady red: stop, or keep circling. Flashing red: get off, or don't land.",
+      more: "On the ground, steady red means stop. Flashing red means taxi clear of the runway. In the air, steady red means give way to others and keep circling. Flashing red means the airport is unsafe, so don't land.", src: "14 CFR 91.125",
+      oral: [
+        { id: "lred-oral1", q: "What do red light signals mean in the air?", a: "Steady red, give way and keep circling. Flashing red, the airport is unsafe, don't land." } ] },
+    { id: "lother", name: "White, and red and green", also: ["lgreen", "lred"], acs: "PA.III.A.K3", learn: "Flashing white: go back to where you started. Red and green: be very careful.",
+      more: "Flashing white is only for airplanes on the ground. It means go back to your starting point on the airport. Red and green taking turns means use extreme caution. It's the same on the ground or in the air.", src: "14 CFR 91.125",
+      oral: [
+        { id: "lother-oral1", q: "What do flashing white and alternating red and green mean?", a: "Flashing white, return to my starting point on the airport. Red and green, use extreme caution." } ] },
+    { id: "lack", name: "Answering the tower", also: ["radioout", "lgreen"], acs: "PA.III.A.K5", learn: "Answer light signals by rocking your wings. At night, blink your lights.",
+      more: "In the air by day, rock your wings. On the ground by day, move your ailerons or rudder. At night, blink your landing light or navigation lights. That tells the tower you saw it.", src: "AIM 4-2-13; AIM 4-3-13",
+      oral: [
+        { id: "lack-oral1", q: "How do you answer a light signal?", a: "Rock my wings in the day, or blink my lights at night. On the ground, I move the ailerons or rudder." } ] },
+    { id: "legs", name: "Parts of the pattern", also: ["patalt", "patentry", "selfann"], acs: "PA.III.B.K2", learn: "Departure, crosswind, downwind, base, final.",
+      more: "It's a rectangle. You take off straight ahead, turn crosswind, then fly downwind beside the runway going the opposite way. Turn base toward the runway's line, then final to land. Staying in the pattern, turn crosswind past the runway's end and within 300 feet of pattern altitude. Turn final at least a quarter mile out.", src: "AIM 4-3-2; AIM 4-3-3",
+      oral: [
+        { id: "legs-oral1", q: "Name the legs of a traffic pattern.", a: "Departure, crosswind, downwind, base and final." } ] },
+    { id: "patalt", name: "Pattern altitude", also: ["legs", "chsupp"], acs: "PA.III.B.K2", learn: "Usually 1,000 feet above the airport. Be there before you enter.",
+      more: "Small airplanes fly the pattern 1,000 feet above the ground, unless the Chart Supplement says something different. Add it to the airport's elevation. Big and turbine airplanes fly higher, at least 1,500. Everyone at the same height is easier to see. Coming down into the pattern can put you right on top of someone.", src: "AIM 4-3-3; AFH Ch. 8",
+      oral: [
+        { id: "patalt-oral1", q: "What's the normal pattern altitude for a small airplane?", a: "1,000 feet above the airport, unless the Chart Supplement says otherwise." } ] },
+    { id: "patleft", name: "Left or right turns", also: ["legs", "patentry", "chsupp"], acs: "PA.III.B.K2", weak: true, learn: "Turns are to the left, unless you see RP on the chart.",
+      more: "Left turns are the standard. Some runways use right turns. The chart shows it as RP and the runway number, like RP 18. On the ground, L-shaped markers by the windsock show it too. The tower can tell you either one.", src: "AIM 4-3-3; 14 CFR 91.126(b)(1)",
+      oral: [
+        { id: "patleft-oral1", q: "How do you know which way to turn in the pattern?", a: "Left, unless the chart says RP for that runway, markings show right, or the tower tells me." } ] },
+    { id: "patentry", name: "Joining the pattern", also: ["patalt", "selfann", "legs"], acs: "PA.III.B.K2", weak: true, learn: "Join at 45 degrees to downwind, at pattern altitude, toward midfield.",
+      more: "Aim for the middle of the runway and come in at a 45 degree angle, level at pattern altitude. If traffic is in the way, you can turn away and try again. Coming from the other side? Cross over the middle at least 500 feet above the pattern, go about 2 miles out, then come back to the 45.", src: "AFH Ch. 8; AIM 4-3-3",
+      oral: [
+        { id: "patentry-oral1", q: "How do you enter a pattern at a no-tower airport?", a: "At 45 degrees to the downwind, level at pattern altitude, aiming for midfield." } ] },
+    { id: "windsock", name: "Wind and landing markers", also: ["patleft", "windto"], acs: "PA.II.D.K4", learn: "The windsock's big end faces into the wind. Land toward the big end.",
+      more: "Wind blows in the big end and out the small end. So fly toward the big end to land into the wind. A tetrahedron is a pointed shape. Its small end points the way to land. Don't use it to read the wind. A segmented circle is a dashed ring on the ground that holds these markers.", src: "AIM 4-3-4",
+      oral: [
+        { id: "windsock-oral1", q: "How do you use a windsock to pick a runway?", a: "The big end faces into the wind. I land toward the big end." } ] },
+    { id: "straightin", name: "Straight-in landings", also: ["selfann", "patentry", "rowland"], acs: "PA.III.B.K2", learn: "Straight in is allowed, but you don't get priority at a no-tower airport.",
+      more: "The FAA discourages it at no-tower airports because of midair risk. If you do it, announce 8 to 10 miles out and fit in with everyone else. Airplanes in the pattern don't have to get out of your way. If it's busy, go join the pattern.", src: "AIM 4-1-9",
+      oral: [
+        { id: "straightin-oral1", q: "Can you fly straight in at a no-tower airport?", a: "Yes, but the FAA discourages it. I announce 8 to 10 miles out, and I don't have priority over the pattern." } ] },
+    { id: "rowconv", name: "Crossing paths", also: ["rowhead", "rowcat", "nomove"], acs: "PA.III.B.K3", weak: true, learn: "Same kind of aircraft crossing? The one on the right goes first.",
+      more: "If someone is off your right side at about your altitude, give way. If you're on their right, you have the right of way. Giving way means don't pass over, under or ahead of them unless you're well clear. Having the right of way never means stop looking.", src: "14 CFR 91.113(d)",
+      oral: [
+        { id: "rowconv-oral1", q: "Two airplanes are crossing at the same altitude. Who goes first?", a: "The one on the other's right." } ] },
+    { id: "rowhead", name: "Head-on, and passing", also: ["rowconv", "rowland"], acs: "PA.III.B.K3", weak: true, learn: "Head-on: both turn right. Passing someone: go by on the right.",
+      more: "Coming straight at each other, each pilot turns right. If you catch up to a slower airplane, they have the right of way. Turn right and pass well clear. They may not know you're there.", src: "14 CFR 91.113(e), (f)",
+      oral: [
+        { id: "rowhead-oral1", q: "What do you do if an airplane is coming head-on?", a: "Turn right. We both do." },
+        { id: "rowhead-oral2", q: "How do you pass a slower airplane?", a: "On the right, well clear. They have the right of way." } ] },
+    { id: "rowcat", name: "Different kinds of aircraft", also: ["rowconv"], acs: "PA.III.B.K3", learn: "The harder it is to steer, the more right of way it has.",
+      more: "A balloon goes before everything. A glider goes before anything with an engine. An airship, or anything towing or refueling, goes before regular airplanes. That covers different kinds crossing. And an aircraft in distress always goes first, over everyone.", src: "14 CFR 91.113(c), (d)",
+      oral: [
+        { id: "rowcat-oral1", q: "Who has the right of way: a balloon, a glider or an airplane?", a: "The balloon, then the glider, then the airplane. Anyone in distress goes ahead of all." } ] },
+    { id: "rowland", name: "Landing airplanes", also: ["rowconv", "straightin"], acs: "PA.III.B.K3", weak: true, learn: "Landing goes first. If two are landing, the lower one goes first.",
+      more: "An airplane on final or landing has the right of way over others flying or on the ground. With two coming in, it's the lower one. But you can't dive down and cut in front of someone on final. And you can't push someone off the runway who already landed.", src: "14 CFR 91.113(g)",
+      oral: [
+        { id: "rowland-oral1", q: "Two airplanes are coming in to land. Who has the right of way?", a: "The lower one. But it can't cut in front of someone on final." } ] },
+    { id: "wakewhat", name: "What wake turbulence is", also: ["wakeland", "waketake", "ground"], acs: "PA.III.B.R3", learn: "Big airplanes leave spinning air behind. It sinks and drifts with the wind.",
+      more: "The air spins off each wingtip whenever the wing is making lift. That's from liftoff to touchdown. It's worst when the big airplane is heavy, clean and slow. Clean means flaps and wheels up. It can roll a small airplane harder than the controls can fix. Light wind across or behind can keep it sitting right on the runway.", src: "AIM 7-4-3; AIM 7-4-4",
+      oral: [
+        { id: "wakewhat-oral1", q: "When is wake turbulence worst?", a: "When the other airplane is heavy, clean and slow. It sinks below and behind it." } ] },
+    { id: "wakeland", name: "Landing behind a big one", also: ["waketake", "wakewhat"], acs: "PA.III.B.R3", weak: true, learn: "Landing behind a big airplane: stay above its path, land past its spot.",
+      more: "Its wake starts when it lifts off and stops when it touches down. So if it just landed, stay above its path and touch down past where it did. If it just took off, touch down well before the spot where it lifted off. Not sure? Wait, or go around.", src: "AIM 7-4-6",
+      oral: [
+        { id: "wakeland-oral1", q: "How do you land behind a large jet that just landed?", a: "Stay above its path, and touch down beyond where it did." } ] },
+    { id: "waketake", name: "Taking off behind a big one", also: ["wakeland", "wakewhat"], acs: "PA.III.B.R3", weak: true, learn: "Taking off behind a big airplane: lift off before it did, stay above.",
+      more: "Note where it lifted off and be flying before that point. Then climb above its path until you can turn away. It'll climb better than you, so waiting is often smarter. If it landed or did a touch-and-go, give it at least 2 minutes. You can always ask the tower for more time.", src: "AIM 7-4-6",
+      oral: [
+        { id: "waketake-oral1", q: "How do you take off behind a large airplane?", a: "Lift off before its liftoff point and stay above its path. Or I wait." } ] },
+    { id: "ntsbacc", name: "What counts as an accident", also: ["ntsbcall"], acs: "PA.III.A.K8", learn: "Accident: death, serious injury, or major damage to the airplane.",
+      more: "It counts from when someone boards to fly until everyone is off. Serious injury includes more than 48 hours in the hospital, or most broken bones. Major damage hurts how the airplane flies or how strong it is. A bent landing gear, wingtip or prop on the ground isn't major damage under this rule.", src: "49 CFR 830.2",
+      oral: [
+        { id: "ntsbacc-oral1", q: "What's the difference between an accident and an incident?", a: "An accident has death, serious injury or major damage. An incident is anything else that affects safety." } ] },
+    { id: "ntsbcall", name: "When to call the NTSB", also: ["ntsbten", "ntsbacc"], acs: "PA.III.A.K8", weak: true, learn: "Call the NTSB right away for an accident, fire, or flight control failure.",
+      more: "Some things need a call right away, even with nobody hurt: an accident, a flight control failure, a fire in flight, a midair, a pilot too sick to fly, or over $25,000 damage to someone else's property. Also if an airplane is overdue and may have crashed. The written report comes later.", src: "49 CFR 830.5(a), (b)",
+      oral: [
+        { id: "ntsbcall-oral1", q: "When must you notify the NTSB immediately?", a: "An accident, flight control failure, in-flight fire, midair collision, a pilot who can't do their job, or an overdue airplane." } ] },
+    { id: "ntsbten", name: "The written report", also: ["ntsbcall"], acs: "PA.III.A.K8", learn: "After an accident, the written report is due in 10 days.",
+      more: "You call right away, then file the written report within 10 days. If an overdue airplane is still missing, it's after 7 days. For an incident, you only write a report if they ask you for one.", src: "49 CFR 830.15(a)",
+      oral: [
+        { id: "ntsbten-oral1", q: "How long do you have to file the NTSB report after an accident?", a: "10 days. For an incident, only if they ask." } ] }
   ],
 
   // small categories. The game asks a few from each, then more from the ones you miss
@@ -1218,7 +1466,18 @@ window.CONTENT = {
     { name: "Illusions", facts: ["spatial", "leans", "spiral", "accel", "narrow", "slopeill", "blackh"] },
     { name: "Eyes outside", facts: ["scan", "nomove", "nightv", "autok"] },
     { name: "Bad attitudes", facts: ["att5", "anti", "impuls", "invuln", "macho", "resign"] },
-    { name: "Good decisions", facts: ["decide", "srm", "gethome", "wload", "expect", "confirm"] }
+    { name: "Good decisions", facts: ["decide", "srm", "gethome", "wload", "expect", "confirm"] },
+    { name: "Airport signs", facts: ["redsign", "locsign", "dirsign", "distsign", "runwaynum"] },
+    { name: "Airport markings", facts: ["holdline", "clearrwy", "dispthr", "closedx", "markcolor", "moveline"] },
+    { name: "Airport lights", facts: ["papi", "vasi", "edgelts", "beacon", "pcl", "redlts", "reil"] },
+    { name: "Staying off runways", facts: ["taxiclr", "readback", "progtaxi", "incursion", "luaw", "crosslts", "lahso"] },
+    { name: "Who to talk to", facts: ["grndctl", "towerctl", "apprctl", "clrdel", "center", "ctaf", "atis", "fssradio"] },
+    { name: "Radio calls", facts: ["callfmt", "callsign", "words", "unable", "selfann", "squawk", "stuckmic"] },
+    { name: "Radio out, light signals", facts: ["radioout", "lgreen", "lred", "lother", "lack"] },
+    { name: "Traffic pattern", facts: ["legs", "patalt", "patleft", "patentry", "windsock", "straightin"] },
+    { name: "Who goes first", facts: ["rowconv", "rowhead", "rowcat", "rowland"] },
+    { name: "Wake turbulence", facts: ["wakewhat", "wakeland", "waketake"] },
+    { name: "After an accident", facts: ["ntsbacc", "ntsbcall", "ntsbten"] }
   ],
 
   /* ============================================================
@@ -3266,7 +3525,602 @@ window.CONTENT = {
       q: "The lake isn't where your chart says it should be. What now?",
       picks: [
         { say: "Maybe you're lost. Check again", how: "best", cash: 120, then: "Clues that don't fit are the important ones." },
-        { say: "The chart must be wrong", how: "bad", cash: -100, then: "That's confirmation bias. Believe the clue and check." } ] }
+        { say: "The chart must be wrong", how: "bad", cash: -100, then: "That's confirmation bias. Believe the clue and check." } ] },
+    { id: "ap-redsign1", fact: "redsign", src: "AIM 2-3-8", quiz: true, pic: "sg-hold",
+      q: "You see this sign while taxiing. What does it mean?",
+      picks: [
+        { say: "Stop. Runway ahead", how: "best", cash: 120, then: "White on red marks the spot to hold." },
+        { say: "You're on runway 15-33", how: "bad", cash: -100, then: "That sign would be black with yellow letters." } ] },
+    { id: "ap-redsign2", fact: "redsign", src: "AIM 2-3-8", quiz: true, pic: "sg-hold",
+      q: "Which way is the start of runway 33?",
+      picks: [
+        { say: "To the right", how: "best", cash: 120, then: "The numbers are arranged the way the runway ends are." },
+        { say: "To the left", how: "bad", cash: -100, then: "15 is on the left, so its start is to the left." } ] },
+    { id: "ap-locsign1", fact: "locsign", src: "AIM 2-3-9", quiz: true, pic: "sg-loc",
+      q: "What is this sign telling you?",
+      picks: [
+        { say: "You're on taxiway A", how: "best", cash: 120, then: "Black square, you're there." },
+        { say: "Turn here for taxiway A", how: "bad", cash: -100, then: "Signs that point the way are yellow with an arrow." } ] },
+    { id: "ap-locsign2", fact: "locsign", src: "AIM 2-3-9", quiz: true,
+      q: "You're lost on the airport. Which sign says where you are?",
+      picks: [
+        { say: "Black with yellow letters", how: "best", cash: 120, then: "It names the taxiway or runway you're on." },
+        { say: "Yellow with black letters", how: "bad", cash: -100, then: "Those point to other places." } ] },
+    { id: "ap-dirsign1", fact: "dirsign", src: "AIM 2-3-10; AIM 2-3-11", quiz: true, pic: "sg-dir",
+      q: "What does this sign mean?",
+      picks: [
+        { say: "Taxiway B is to the right", how: "best", cash: 120, then: "Yellow signs point the way." },
+        { say: "You're on taxiway B", how: "bad", cash: -100, then: "That would be a black sign with a yellow letter." } ] },
+    { id: "ap-dirsign2", fact: "dirsign", src: "AIM 2-3-10; AIM 2-3-11", quiz: true,
+      q: "Which sign leads you to fuel or parking?",
+      picks: [
+        { say: "Yellow with an arrow", how: "best", cash: 120, then: "It's called a destination sign." },
+        { say: "Red with white letters", how: "bad", cash: -100, then: "Red means stop or keep out." } ] },
+    { id: "ap-distsign1", fact: "distsign", src: "AIM 2-3-13", quiz: true, pic: "sg-dist",
+      q: "You're rolling down the runway and pass this. What is it?",
+      picks: [
+        { say: "3,000 feet of runway left", how: "best", cash: 120, then: "The number is thousands of feet." },
+        { say: "You're on runway 3", how: "bad", cash: -100, then: "A runway location sign has yellow numbers." } ] },
+    { id: "ap-runwaynum1", fact: "runwaynum", src: "AIM 2-3-3; AIM 4-3-6", quiz: true,
+      q: "A runway points 87 degrees magnetic. What's its number?",
+      picks: [
+        { say: "9", how: "best", cash: 120, then: "87 rounds to 90. Drop the zero." },
+        { say: "8", how: "bad", cash: -100, then: "Round to the nearest ten, so 87 becomes 90." } ] },
+    { id: "ap-runwaynum2", fact: "runwaynum", src: "AIM 2-3-3; AIM 4-3-6", quiz: true,
+      q: "You line up on runway 27. What should your compass show?",
+      picks: [
+        { say: "About 270", how: "best", cash: 120, then: "Check it every time. It catches wrong-runway mistakes." },
+        { say: "About 90", how: "bad", cash: -100, then: "That's the other end of the same runway." } ] },
+    { id: "ap-holdline1", fact: "holdline", src: "AIM 2-3-5", quiz: true, pic: "mk-hold",
+      q: "You're taxiing up to this. What do you do?",
+      picks: [
+        { say: "Stop before the lines", how: "best", cash: 120, then: "The solid side is toward you. Hold here." },
+        { say: "Roll across, it's only paint", how: "bad", cash: -100, then: "This marks the runway. You need to hold short." } ] },
+    { id: "ap-holdline2", fact: "holdline", src: "AIM 2-3-5", quiz: true,
+      q: "You just landed. The dashed lines are on your side. Now what?",
+      picks: [
+        { say: "Keep going across them", how: "best", cash: 120, then: "Dashed side means you're leaving the runway area." },
+        { say: "Stop right there", how: "bad", cash: -100, then: "You'd still be in the runway area. Cross all the way over." } ] },
+    { id: "ap-clearrwy1", fact: "clearrwy", src: "AIM 4-3-21", quiz: true,
+      q: "You turned off the runway, but your tail is over the hold line. Clear?",
+      picks: [
+        { say: "No. Pull all the way across", how: "best", cash: 120, then: "Every part has to be past the line." },
+        { say: "Yes, you left the runway", how: "bad", cash: -100, then: "The line is what counts. All of the airplane, past it." } ] },
+    { id: "ap-clearrwy2", fact: "clearrwy", src: "AIM 4-3-21", quiz: true,
+      q: "You've landed at a tower airport. When do you call ground?",
+      picks: [
+        { say: "When the tower says to", how: "best", cash: 120, then: "Stay with the tower until they send you over." },
+        { say: "As soon as you slow down", how: "bad", cash: -100, then: "The tower may still need you. Wait to be told." } ] },
+    { id: "ap-dispthr1", fact: "dispthr", src: "AIM 2-3-3", quiz: true, pic: "mk-disp",
+      q: "Can you touch down on the arrows?",
+      picks: [
+        { say: "No, land past the white bar", how: "best", cash: 120, then: "The landing part starts at the bar." },
+        { say: "Yes, it's runway", how: "bad", cash: -100, then: "Not for landing. It's for taking off and rolling out." } ] },
+    { id: "ap-dispthr2", fact: "dispthr", src: "AIM 2-3-3", quiz: true, pic: "mk-disp",
+      q: "Can you start your takeoff on the arrows?",
+      picks: [
+        { say: "Yes", how: "best", cash: 120, then: "That pavement counts for takeoff." },
+        { say: "No, never", how: "bad", cash: -100, then: "That's true of yellow chevrons, not white arrows." } ] },
+    { id: "ap-closedx1", fact: "closedx", src: "AIM 2-3-6; AIM 2-3-3", quiz: true, pic: "mk-x",
+      q: "You're on final and see this on the runway. What now?",
+      picks: [
+        { say: "Go around. It's closed", how: "best", cash: 120, then: "A yellow X means closed." },
+        { say: "Land past the X", how: "bad", cash: -100, then: "The whole runway is closed." } ] },
+    { id: "ap-closedx2", fact: "closedx", src: "AIM 2-3-6; AIM 2-3-3", quiz: true,
+      q: "The pavement before the runway has yellow chevrons. Can you taxi on it?",
+      picks: [
+        { say: "No", how: "best", cash: 120, then: "Chevrons mean no landing, takeoff or taxiing." },
+        { say: "Yes, slowly", how: "bad", cash: -100, then: "It isn't meant for airplanes at any speed." } ] },
+    { id: "ap-markcolor1", fact: "markcolor", src: "AIM 2-3-2; AIM 2-3-3", quiz: true,
+      q: "You're lined up for takeoff. The center line is yellow. What's wrong?",
+      picks: [
+        { say: "You're on a taxiway", how: "best", cash: 120, then: "Runway center lines are white." },
+        { say: "Nothing, go", how: "bad", cash: -100, then: "Yellow means taxiway. Pilots have taken off from them." } ] },
+    { id: "ap-markcolor2", fact: "markcolor", src: "AIM 2-3-2; AIM 2-3-3", quiz: true,
+      q: "What are the two big white blocks down the runway?",
+      picks: [
+        { say: "The aiming point", how: "best", cash: 120, then: "They're about 1,000 feet from the start." },
+        { say: "The end of the runway", how: "bad", cash: -100, then: "They're near the start, to aim at." } ] },
+    { id: "ap-moveline1", fact: "moveline", src: "AIM 2-3-6; AIM 4-3-18", quiz: true, pic: "mk-move",
+      q: "You're leaving the ramp at a tower airport. What's this line?",
+      picks: [
+        { say: "Call ground before crossing", how: "best", cash: 120, then: "Past it is the part the tower controls." },
+        { say: "A runway hold line", how: "bad", cash: -100, then: "That one has four lines, not two." } ] },
+    { id: "ap-papi1", fact: "papi", src: "AIM 2-1-2", quiz: true, pic: "papi-4r",
+      q: "You're on final and see this. What do you do?",
+      picks: [
+        { say: "Too low. Add power", how: "best", cash: 120, then: "All red means you're well below the path." },
+        { say: "Too high. Reduce power", how: "bad", cash: -100, then: "High is all white." } ] },
+    { id: "ap-papi2", fact: "papi", src: "AIM 2-1-2", quiz: true, pic: "papi-2",
+      q: "On final you see two white and two red. How are you doing?",
+      picks: [
+        { say: "Right on path", how: "best", cash: 120, then: "Keep it there." },
+        { say: "Too low", how: "bad", cash: -100, then: "Low would be three or four red." } ] },
+    { id: "ap-papi3", fact: "papi", src: "AIM 2-1-2", quiz: true, pic: "papi-3w",
+      q: "Three white and one red. What does that mean?",
+      picks: [
+        { say: "A little high", how: "best", cash: 120, then: "More white means higher." },
+        { say: "A little low", how: "bad", cash: -100, then: "Low shows more red." } ] },
+    { id: "ap-vasi1", fact: "vasi", src: "AIM 2-1-2; 14 CFR 91.129(e)(3)", quiz: true, pic: "vasi-on",
+      q: "You see this on final. What does it mean?",
+      picks: [
+        { say: "On path", how: "best", cash: 120, then: "Red over white, you're all right." },
+        { say: "Too low", how: "bad", cash: -100, then: "Too low is red over red." } ] },
+    { id: "ap-vasi2", fact: "vasi", src: "AIM 2-1-2; 14 CFR 91.129(e)(3)", quiz: true, pic: "vasi-low",
+      q: "Now you see this. What does it mean?",
+      picks: [
+        { say: "Too low", how: "best", cash: 120, then: "Red over red. Climb back to the path." },
+        { say: "Too high", how: "bad", cash: -100, then: "Too high is white over white." } ] },
+    { id: "ap-edgelts1", fact: "edgelts", src: "AIM 2-1-4; AIM 2-1-10", quiz: true,
+      q: "Night taxi. What do blue lights mark?",
+      picks: [
+        { say: "The taxiway edges", how: "best", cash: 120, then: "Blue is taxiway. White is runway." },
+        { say: "The runway edges", how: "bad", cash: -100, then: "Runway edge lights are white." } ] },
+    { id: "ap-edgelts2", fact: "edgelts", src: "AIM 2-1-4; AIM 2-1-10", quiz: true,
+      q: "You're landing and the edge lights turn yellow. What does that mean?",
+      picks: [
+        { say: "The end is getting close", how: "best", cash: 120, then: "It's the last 2,000 feet, or half the runway." },
+        { say: "You're on a taxiway", how: "bad", cash: -100, then: "Taxiway edges are blue." } ] },
+    { id: "ap-beacon1", fact: "beacon", src: "AIM 2-1-9", quiz: true,
+      q: "At night you see two quick white flashes, then green. What is it?",
+      picks: [
+        { say: "A military airport", how: "best", cash: 120, then: "Two whites set it apart from a civilian one." },
+        { say: "A civilian airport", how: "bad", cash: -100, then: "Civilian beacons flash one white, then green." } ] },
+    { id: "ap-beacon2", fact: "beacon", src: "AIM 2-1-9", quiz: true,
+      q: "The beacon is on at noon. What might that mean?",
+      picks: [
+        { say: "The weather may be below VFR", how: "best", cash: 120, then: "Often it's under 1,000 feet or 3 miles. Check." },
+        { say: "The airport is closed", how: "bad", cash: -100, then: "It's a hint about weather. Go check it." } ] },
+    { id: "ap-pcl1", fact: "pcl", src: "AIM 2-1-8", quiz: true,
+      q: "Night, no tower, dark runway. How do you turn the lights on?",
+      picks: [
+        { say: "Click the mic 7 times", how: "best", cash: 120, then: "Seven is full brightness. Then adjust." },
+        { say: "Call 121.5", how: "bad", cash: -100, then: "That's for emergencies. Click your mic on the airport's frequency." } ] },
+    { id: "ap-pcl2", fact: "pcl", src: "AIM 2-1-8", quiz: true,
+      q: "The runway lights are already on. You're about to land. What's smart?",
+      picks: [
+        { say: "Click 7 times again", how: "best", cash: 120, then: "That restarts the 15 minutes." },
+        { say: "Nothing, they're on", how: "bad", cash: -100, then: "They could go out while you're landing." } ] },
+    { id: "ap-redlts1", fact: "redlts", src: "AIM 2-1-6; AIM 2-1-10", quiz: true,
+      q: "Cleared to cross, but red lights glow in the pavement ahead. What now?",
+      picks: [
+        { say: "Stop and tell the tower", how: "best", cash: 120, then: "Something may be on that runway." },
+        { say: "Go, you're cleared", how: "bad", cash: -100, then: "The lights say it isn't safe. Stop and sort it out." } ] },
+    { id: "ap-redlts2", fact: "redlts", src: "AIM 2-1-6; AIM 2-1-10", quiz: true,
+      q: "The red lights go out. Can you go?",
+      picks: [
+        { say: "Only with a clearance", how: "best", cash: 120, then: "Lights going out isn't permission." },
+        { say: "Yes, right away", how: "bad", cash: -100, then: "The controller still has to clear you." } ] },
+    { id: "ap-reil1", fact: "reil", src: "AIM 2-1-3", quiz: true,
+      q: "City lights everywhere. Two lights flash together ahead. What are they?",
+      picks: [
+        { say: "The start of a runway", how: "best", cash: 120, then: "They're made for picking out the runway." },
+        { say: "Towers to avoid", how: "bad", cash: -100, then: "These flash as a pair, one on each side of the runway." } ] },
+    { id: "ap-taxiclr1", fact: "taxiclr", src: "AIM 4-3-18; 14 CFR 91.129(i)", quiz: true,
+      q: "“Taxi to runway 17 via Alpha.” Alpha crosses runway 9. Can you cross it?",
+      picks: [
+        { say: "No, hold short and ask", how: "best", cash: 120, then: "You need a clearance for each runway crossing." },
+        { say: "Yes, it's on the route", how: "bad", cash: -100, then: "They must tell you to cross. Ask if they didn't." } ] },
+    { id: "ap-taxiclr2", fact: "taxiclr", src: "AIM 4-3-18; 14 CFR 91.129(i)", quiz: true,
+      q: "You reach the runway you were told to taxi to. Now what?",
+      picks: [
+        { say: "Hold short of it", how: "best", cash: 120, then: "You need takeoff clearance, or line up and wait." },
+        { say: "Pull on and line up", how: "bad", cash: -100, then: "Taxi clearance gets you to it, not onto it." } ] },
+    { id: "ap-readback1", fact: "readback", src: "AIM 4-3-18; PHAK Ch. 14", quiz: true,
+      q: "“Hold short of runway 9.” What do you say?",
+      picks: [
+        { say: "“Hold short runway 9,” and your call sign", how: "best", cash: 120, then: "They need to hear it back." },
+        { say: "“Roger”", how: "bad", cash: -100, then: "That only says you heard something. Read it back." } ] },
+    { id: "ap-readback2", fact: "readback", src: "AIM 4-3-18; PHAK Ch. 14", quiz: true,
+      q: "You didn't catch part of the taxi instructions. What now?",
+      picks: [
+        { say: "Ask them to say again", how: "best", cash: 120, then: "Say “say again.” Never guess near a runway." },
+        { say: "Follow the airplane ahead", how: "bad", cash: -100, then: "It may be going somewhere else." } ] },
+    { id: "ap-progtaxi1", fact: "progtaxi", src: "AIM 4-3-18; PHAK Ch. 14", quiz: true,
+      q: "Big airport, and you're lost on a taxiway. What's best?",
+      picks: [
+        { say: "Ask for progressive taxi", how: "best", cash: 120, then: "They'll guide you turn by turn." },
+        { say: "Keep going and look for signs", how: "bad", cash: -100, then: "That's how pilots end up on runways." } ] },
+    { id: "ap-progtaxi2", fact: "progtaxi", src: "AIM 4-3-18; PHAK Ch. 14", quiz: true,
+      q: "What does “progressive taxi” get you?",
+      picks: [
+        { say: "Turn-by-turn directions", how: "best", cash: 120, then: "Ask whenever you need it." },
+        { say: "A faster route", how: "bad", cash: -100, then: "It isn't about speed. It's step-by-step help." } ] },
+    { id: "ap-incursion1", fact: "incursion", src: "PHAK Ch. 14; P/CG H", quiz: true,
+      q: "The airport diagram has a spot circled and marked HS1. What is it?",
+      picks: [
+        { say: "A hot spot. Be extra careful", how: "best", cash: 120, then: "It has a history of mix-ups." },
+        { say: "A warm parking area", how: "bad", cash: -100, then: "It marks where runway mistakes happen." } ] },
+    { id: "ap-incursion2", fact: "incursion", src: "PHAK Ch. 14; P/CG H", quiz: true,
+      q: "When should you run your checklist on the ground?",
+      picks: [
+        { say: "While stopped", how: "best", cash: 120, then: "Keep your eyes outside while rolling." },
+        { say: "While taxiing, to save time", how: "bad", cash: -100, then: "Looking down is how you miss a hold line." } ] },
+    { id: "ap-luaw1", fact: "luaw", src: "AIM 5-2-5; P/CG L", quiz: true,
+      q: "“Runway 17, line up and wait.” What do you do?",
+      picks: [
+        { say: "Get on the runway and stop", how: "best", cash: 120, then: "Then wait for “cleared for takeoff.”" },
+        { say: "Take off", how: "bad", cash: -100, then: "That phrase isn't takeoff clearance." } ] },
+    { id: "ap-luaw2", fact: "luaw", src: "AIM 5-2-5; P/CG L", quiz: true,
+      q: "You've waited on the runway for two minutes. Silence. What now?",
+      picks: [
+        { say: "Call the tower", how: "best", cash: 120, then: "They may have forgotten you." },
+        { say: "Keep waiting quietly", how: "bad", cash: -100, then: "Accident studies show two minutes is when trouble happens." } ] },
+    { id: "ap-crosslts1", fact: "crosslts", src: "AIM 4-3-24", quiz: true,
+      q: "You're cleared to cross a runway. What about your lights?",
+      picks: [
+        { say: "Turn them all on", how: "best", cash: 120, then: "It makes you easy to see." },
+        { say: "Turn them off to save the battery", how: "bad", cash: -100, then: "You want to be seen on a runway." } ] },
+    { id: "ap-crosslts2", fact: "crosslts", src: "AIM 4-3-24", quiz: true,
+      q: "You're cleared for takeoff. Which light goes on last?",
+      picks: [
+        { say: "The landing light", how: "best", cash: 120, then: "It tells others you're about to roll." },
+        { say: "The position lights", how: "bad", cash: -100, then: "Those should already be on." } ] },
+    { id: "ap-lahso1", fact: "lahso", src: "AIM 4-3-11", quiz: true,
+      q: "“Cleared to land 17, hold short of runway 9.” You're a student. What now?",
+      picks: [
+        { say: "“Unable”", how: "best", cash: 120, then: "The FAA says students shouldn't take part." },
+        { say: "Accept and brake hard", how: "bad", cash: -100, then: "You can say no. Students should." } ] },
+    { id: "ap-lahso2", fact: "lahso", src: "AIM 4-3-11", quiz: true,
+      q: "You accepted land and hold short. Can you go around?",
+      picks: [
+        { say: "Yes, if you need to", how: "best", cash: 120, then: "Tell the tower right away and stay clear of others." },
+        { say: "No, you must land", how: "bad", cash: -100, then: "Accepting it never takes away a go-around." } ] },
+    { id: "ap-grndctl1", fact: "grndctl", src: "AIM 4-3-14; AIM 4-3-18", quiz: true,
+      q: "You're parked at a tower airport, ready to taxi. Who do you call?",
+      picks: [
+        { say: "Ground", how: "best", cash: 120, then: "They handle the taxiways." },
+        { say: "Tower", how: "bad", cash: -100, then: "Tower handles the runways and the sky nearby." } ] },
+    { id: "ap-grndctl2", fact: "grndctl", src: "AIM 4-3-14; AIM 4-3-18", quiz: true,
+      q: "“Contact ground, point seven.” What do you tune?",
+      picks: [
+        { say: "121.7", how: "best", cash: 120, then: "They drop the 121 when it's a ground frequency." },
+        { say: "107.0", how: "bad", cash: -100, then: "Ground frequencies are mostly 121.6 to 121.9." } ] },
+    { id: "ap-towerctl1", fact: "towerctl", src: "AIM 4-3-2; AIM 4-3-14; 14 CFR 91.129(c)(1)", quiz: true,
+      q: "You finished your runup at a tower airport. Who clears you to take off?",
+      picks: [
+        { say: "Tower", how: "best", cash: 120, then: "Switch over when you're ready." },
+        { say: "Ground", how: "bad", cash: -100, then: "Ground handles taxiing. Tower owns the runway." } ] },
+    { id: "ap-towerctl2", fact: "towerctl", src: "AIM 4-3-2; AIM 4-3-14; 14 CFR 91.129(c)(1)", quiz: true,
+      q: "You're heading to a Class D airport. About when do you call?",
+      picks: [
+        { say: "About 15 miles out", how: "best", cash: 120, then: "You must be talking before you enter." },
+        { say: "When you enter the pattern", how: "bad", cash: -100, then: "Too late. You need contact before the airspace." } ] },
+    { id: "ap-apprctl1", fact: "apprctl", src: "AIM 4-1-8", quiz: true,
+      q: "You're 30 miles from a busy Class C airport. Who do you call?",
+      picks: [
+        { say: "Approach", how: "best", cash: 120, then: "They'll set you up, then hand you to the tower." },
+        { say: "Ground", how: "bad", cash: -100, then: "Ground only handles airplanes on the ground." } ] },
+    { id: "ap-apprctl2", fact: "apprctl", src: "AIM 4-1-8", quiz: true,
+      q: "Approach says “contact tower now.” What do you do?",
+      picks: [
+        { say: "Read it back and switch", how: "best", cash: 120, then: "They've passed you along." },
+        { say: "Stay, they have radar", how: "bad", cash: -100, then: "The tower is the one who clears you to land." } ] },
+    { id: "ap-clrdel1", fact: "clrdel", src: "AIM 4-3-18", quiz: true,
+      q: "You got your clearance from clearance delivery. Who do you call to taxi?",
+      picks: [
+        { say: "Ground", how: "best", cash: 120, then: "Clearance delivery doesn't move airplanes." },
+        { say: "Just start taxiing", how: "bad", cash: -100, then: "You still need ground's permission to move." } ] },
+    { id: "ap-center1", fact: "center", src: "AIM 4-1-1; AIM 4-2-3", quiz: true,
+      q: "Long trip, no big airport for 80 miles. Who can give flight following?",
+      picks: [
+        { say: "Center", how: "best", cash: 120, then: "They cover the areas between." },
+        { say: "Ground", how: "bad", cash: -100, then: "Ground is for taxiing at one airport." } ] },
+    { id: "ap-center2", fact: "center", src: "AIM 4-1-1; AIM 4-2-3", quiz: true,
+      q: "Who does center mostly work with?",
+      picks: [
+        { say: "Airplanes on IFR flight plans", how: "best", cash: 120, then: "They'll help you too, if they have time." },
+        { say: "Airplanes in the pattern", how: "bad", cash: -100, then: "That's the tower's job." } ] },
+    { id: "ap-ctaf1", fact: "ctaf", src: "AIM 4-1-9", quiz: true,
+      q: "The tower closes at 10 p.m. You arrive at 10:30. What now?",
+      picks: [
+        { say: "Use the CTAF and announce", how: "best", cash: 120, then: "Now it's a no-tower airport." },
+        { say: "You can't land there", how: "bad", cash: -100, then: "You can. Talk to other pilots on the CTAF." } ] },
+    { id: "ap-ctaf2", fact: "ctaf", src: "AIM 4-1-9", quiz: true,
+      q: "On the CTAF, who clears you to land?",
+      picks: [
+        { say: "Nobody. You decide", how: "best", cash: 120, then: "Announce, look, and work it out with others." },
+        { say: "The UNICOM operator", how: "bad", cash: -100, then: "They can give information, not clearances." } ] },
+    { id: "ap-atis1", fact: "atis", src: "AIM 4-1-13", quiz: true,
+      q: "You listened to ATIS information Bravo. What do you tell the controller?",
+      picks: [
+        { say: "“With information Bravo”", how: "best", cash: 120, then: "Now they don't have to repeat it." },
+        { say: "“Have numbers”", how: "bad", cash: -100, then: "That doesn't mean you heard the ATIS." } ] },
+    { id: "ap-atis2", fact: "atis", src: "AIM 4-1-13", quiz: true,
+      q: "When should you listen to ATIS?",
+      picks: [
+        { say: "Before your first call", how: "best", cash: 120, then: "Then they know what you already have." },
+        { say: "After you land", how: "bad", cash: -100, then: "You need the wind and runway before." } ] },
+    { id: "ap-fssradio1", fact: "fssradio", src: "AIM 4-1-3; AIM 4-2-14", quiz: true,
+      q: "In the air, you want a weather update and your flight plan opened. Who?",
+      picks: [
+        { say: "Flight service", how: "best", cash: 120, then: "Try 122.2. Call them “radio.”" },
+        { say: "Tower", how: "bad", cash: -100, then: "Tower is busy with traffic. This is flight service's job." } ] },
+    { id: "ap-fssradio2", fact: "fssradio", src: "AIM 4-1-3; AIM 4-2-14", quiz: true,
+      q: "Which frequency do most flight service stations listen to?",
+      picks: [
+        { say: "122.2", how: "best", cash: 120, then: "It's the common one." },
+        { say: "121.5", how: "bad", cash: -100, then: "That's the emergency frequency." } ] },
+    { id: "ap-callfmt1", fact: "callfmt", src: "AIM 4-2-3; AIM 4-2-2", quiz: true,
+      q: "What's the right order for your first call to a tower?",
+      picks: [
+        { say: "Them, you, where, what", how: "best", cash: 120, then: "“Tower, my call sign, ten south, landing.”" },
+        { say: "What, where, you, them", how: "bad", cash: -100, then: "Start with who you're calling so they listen." } ] },
+    { id: "ap-callfmt2", fact: "callfmt", src: "AIM 4-2-3; AIM 4-2-2", quiz: true,
+      q: "You just switched frequencies. What's first?",
+      picks: [
+        { say: "Listen", how: "best", cash: 120, then: "You might talk over someone." },
+        { say: "Press the button and talk", how: "bad", cash: -100, then: "You'd block whoever is already talking." } ] },
+    { id: "ap-callsign1", fact: "callsign", src: "AIM 4-2-4", quiz: true,
+      q: "First call to approach. Can you use just your last three?",
+      picks: [
+        { say: "No, use the whole thing", how: "best", cash: 120, then: "Shorten it only after they do." },
+        { say: "Yes, it's shorter", how: "bad", cash: -100, then: "They don't know you yet. Say it all." } ] },
+    { id: "ap-callsign2", fact: "callsign", src: "AIM 4-2-4", quiz: true,
+      q: "You hear an instruction for a call sign almost like yours. What now?",
+      picks: [
+        { say: "Ask if it was for you", how: "best", cash: 120, then: "Mixed-up call signs cause accidents." },
+        { say: "Do it to be safe", how: "bad", cash: -100, then: "You could be taking someone else's clearance." } ] },
+    { id: "ap-words1", fact: "words", src: "P/CG A; P/CG N; P/CG R; P/CG W", quiz: true,
+      q: "“Do you have the traffic in sight?” You do. What do you say?",
+      picks: [
+        { say: "“Affirmative”", how: "best", cash: 120, then: "Yes or no questions get affirmative or negative." },
+        { say: "“Roger”", how: "bad", cash: -100, then: "Roger only means you heard the question." } ] },
+    { id: "ap-words2", fact: "words", src: "P/CG A; P/CG N; P/CG R; P/CG W", quiz: true,
+      q: "Which word means “I understand and I'll do it”?",
+      picks: [
+        { say: "Wilco", how: "best", cash: 120, then: "It's short for will comply." },
+        { say: "Roger", how: "bad", cash: -100, then: "Roger only means you heard it." } ] },
+    { id: "ap-unable1", fact: "unable", src: "P/CG U; 14 CFR 91.123(a), (b)", quiz: true,
+      q: "A controller gives you a heading straight into a cloud. What now?",
+      picks: [
+        { say: "“Unable, clouds”", how: "best", cash: 120, then: "They can't always see clouds. They'll fix it." },
+        { say: "Fly it, they said so", how: "bad", cash: -100, then: "You'd be breaking the VFR rules, and it's dangerous." } ] },
+    { id: "ap-unable2", fact: "unable", src: "P/CG U; 14 CFR 91.123(a), (b)", quiz: true,
+      q: "You aren't sure what the clearance was. What does the rule say?",
+      picks: [
+        { say: "Ask right away", how: "best", cash: 120, then: "You have to clear it up immediately." },
+        { say: "Do your best guess", how: "bad", cash: -100, then: "The rule says to ask at once." } ] },
+    { id: "ap-selfann1", fact: "selfann", src: "AIM 4-1-9", quiz: true,
+      q: "No-tower airport. How far out is your first call?",
+      picks: [
+        { say: "About 10 miles", how: "best", cash: 120, then: "Then downwind, base, final and clear." },
+        { say: "On final", how: "bad", cash: -100, then: "Too late to help anyone plan." } ] },
+    { id: "ap-selfann2", fact: "selfann", src: "AIM 4-1-9", quiz: true,
+      q: "What's wrong with “any traffic in the area, please advise”?",
+      picks: [
+        { say: "The FAA says never use it", how: "best", cash: 120, then: "Just say where you are and listen." },
+        { say: "Nothing, it's polite", how: "bad", cash: -100, then: "It makes everyone talk at once. Don't use it." } ] },
+    { id: "ap-squawk1", fact: "squawk", src: "AIM 4-1-20; AIM 6-3-4; AIM 6-4-2; AIM 6-3-1", quiz: true,
+      q: "Your radios just died. What code do you set?",
+      picks: [
+        { say: "7600", how: "best", cash: 120, then: "Seventy-six, radio nix." },
+        { say: "7700", how: "bad", cash: -100, then: "That's for emergencies. Radio out is 7600." } ] },
+    { id: "ap-squawk2", fact: "squawk", src: "AIM 4-1-20; AIM 6-3-4; AIM 6-4-2; AIM 6-3-1", quiz: true,
+      q: "VFR, not talking to anyone. What code?",
+      picks: [
+        { say: "1200", how: "best", cash: 120, then: "It's the standard VFR code." },
+        { say: "7600", how: "bad", cash: -100, then: "That says your radios failed." } ] },
+    { id: "ap-squawk3", fact: "squawk", src: "AIM 4-1-20; AIM 6-3-4; AIM 6-4-2; AIM 6-3-1", quiz: true,
+      q: "Flight following ends. “Squawk VFR.” What do you set?",
+      picks: [
+        { say: "1200", how: "best", cash: 120, then: "Back to the regular VFR code." },
+        { say: "0000", how: "bad", cash: -100, then: "VFR is 1200." } ] },
+    { id: "ap-stuckmic1", fact: "stuckmic", src: "AIM 4-2-2", quiz: true,
+      q: "The radio goes silent. What do you check first?",
+      picks: [
+        { say: "Volume, frequency, stuck button", how: "best", cash: 120, then: "It's usually something simple." },
+        { say: "Nothing, squawk 7700", how: "bad", cash: -100, then: "Check the simple things first." } ] },
+    { id: "ap-stuckmic2", fact: "stuckmic", src: "AIM 4-2-2", quiz: true,
+      q: "You're low and far away, and the tower can't hear you. What helps?",
+      picks: [
+        { say: "Climb", how: "best", cash: 120, then: "Radio works by line of sight." },
+        { say: "Talk louder", how: "bad", cash: -100, then: "Distance and hills are the problem, not your voice." } ] },
+    { id: "ap-radioout1", fact: "radioout", src: "AIM 4-2-13; 14 CFR 91.129(d)(2); AIM 6-4-2; PHAK Ch. 14", quiz: true,
+      q: "Radios dead, heading to a Class D airport. What's first after 7600?",
+      picks: [
+        { say: "Watch the traffic from outside or above", how: "best", cash: 120, then: "Then join and look for light signals." },
+        { say: "Go straight in and land", how: "bad", cash: -100, then: "You need a light signal before landing." } ] },
+    { id: "ap-radioout2", fact: "radioout", src: "AIM 4-2-13; 14 CFR 91.129(d)(2); AIM 6-4-2; PHAK Ch. 14", quiz: true,
+      q: "No radio. What do you need before landing at the tower airport?",
+      picks: [
+        { say: "A steady green light", how: "best", cash: 120, then: "That's your clearance to land." },
+        { say: "Just a wing rock", how: "bad", cash: -100, then: "Rocking your wings answers them. It isn't a clearance." } ] },
+    { id: "ap-lgreen1", fact: "lgreen", src: "14 CFR 91.125", quiz: true, pic: "lg-g",
+      q: "In the air, the tower shines a steady green. What does it mean?",
+      picks: [
+        { say: "Cleared to land", how: "best", cash: 120, then: "Steady green is a yes." },
+        { say: "Return for landing", how: "bad", cash: -100, then: "That's flashing green." } ] },
+    { id: "ap-lgreen2", fact: "lgreen", src: "14 CFR 91.125", quiz: true, pic: "lg-gf",
+      q: "On the ground you get a flashing green. What now?",
+      picks: [
+        { say: "Taxi", how: "best", cash: 120, then: "Cleared for takeoff would be steady." },
+        { say: "Take off", how: "bad", cash: -100, then: "That's steady green." } ] },
+    { id: "ap-lgreen3", fact: "lgreen", src: "14 CFR 91.125", quiz: true, pic: "lg-gf",
+      q: "In the air, flashing green. What now?",
+      picks: [
+        { say: "Come back for landing", how: "best", cash: 120, then: "Then look for a steady green." },
+        { say: "Cleared to land", how: "bad", cash: -100, then: "Wait for a steady green before landing." } ] },
+    { id: "ap-lred1", fact: "lred", src: "14 CFR 91.125", quiz: true, pic: "lg-r",
+      q: "In the air, the tower shines a steady red. What now?",
+      picks: [
+        { say: "Give way and keep circling", how: "best", cash: 120, then: "Someone else goes first." },
+        { say: "Airport unsafe, leave", how: "bad", cash: -100, then: "That's flashing red." } ] },
+    { id: "ap-lred2", fact: "lred", src: "14 CFR 91.125", quiz: true, pic: "lg-rf",
+      q: "On final you get a flashing red. What does it mean?",
+      picks: [
+        { say: "Unsafe. Don't land", how: "best", cash: 120, then: "Go around." },
+        { say: "Keep circling, you're next", how: "bad", cash: -100, then: "That's steady red." } ] },
+    { id: "ap-lred3", fact: "lred", src: "14 CFR 91.125", quiz: true, pic: "lg-rf",
+      q: "On the ground, flashing red. What now?",
+      picks: [
+        { say: "Taxi off the runway", how: "best", cash: 120, then: "Get clear of the runway in use." },
+        { say: "Stop right there", how: "bad", cash: -100, then: "That's steady red." } ] },
+    { id: "ap-lother1", fact: "lother", src: "14 CFR 91.125", quiz: true, pic: "lg-w",
+      q: "You're taxiing with no radio. The tower flashes white. What now?",
+      picks: [
+        { say: "Go back to where you started", how: "best", cash: 120, then: "Flashing white is only for the ground." },
+        { say: "Cleared for takeoff", how: "bad", cash: -100, then: "That's steady green." } ] },
+    { id: "ap-lother2", fact: "lother", src: "14 CFR 91.125", quiz: true, pic: "lg-rg",
+      q: "Red and green take turns. What does it mean?",
+      picks: [
+        { say: "Use extreme caution", how: "best", cash: 120, then: "It's the same on the ground or in the air." },
+        { say: "Your choice", how: "bad", cash: -100, then: "It's a warning. Be very careful." } ] },
+    { id: "ap-lack1", fact: "lack", src: "AIM 4-2-13; AIM 4-3-13", quiz: true,
+      q: "Daytime, no radio. You see the tower's green light. How do you answer?",
+      picks: [
+        { say: "Rock your wings", how: "best", cash: 120, then: "On the ground, move your ailerons or rudder." },
+        { say: "Flash your landing light", how: "bad", cash: -100, then: "That's for night." } ] },
+    { id: "ap-lack2", fact: "lack", src: "AIM 4-2-13; AIM 4-3-13", quiz: true,
+      q: "How do you answer a light signal at night?",
+      picks: [
+        { say: "Blink your lights", how: "best", cash: 120, then: "They can't see your wings." },
+        { say: "Rock your wings", how: "bad", cash: -100, then: "It's dark. Use your landing or navigation lights." } ] },
+    { id: "ap-legs1", fact: "legs", src: "AIM 4-3-2; AIM 4-3-3", quiz: true,
+      q: "You're flying next to the runway, opposite to landing. Which leg?",
+      picks: [
+        { say: "Downwind", how: "best", cash: 120, then: "The wind is usually behind you there." },
+        { say: "Base", how: "bad", cash: -100, then: "Base crosses the runway's line, just before final." } ] },
+    { id: "ap-legs2", fact: "legs", src: "AIM 4-3-2; AIM 4-3-3", quiz: true,
+      q: "Staying in the pattern. When do you turn crosswind?",
+      picks: [
+        { say: "Past the runway end, near pattern altitude", how: "best", cash: 120, then: "Within 300 feet of pattern altitude." },
+        { say: "Right after liftoff", how: "bad", cash: -100, then: "Go straight until past the end of the runway." } ] },
+    { id: "ap-patalt1", fact: "patalt", src: "AIM 4-3-3; AFH Ch. 8", quiz: true,
+      q: "Airport elevation is 300 feet. What does your altimeter show in the pattern?",
+      picks: [
+        { say: "1,300 feet", how: "best", cash: 120, then: "1,000 above the ground, plus 300." },
+        { say: "1,000 feet", how: "bad", cash: -100, then: "That's only 700 above the airport." } ] },
+    { id: "ap-patalt2", fact: "patalt", src: "AIM 4-3-3; AFH Ch. 8", quiz: true,
+      q: "Should you descend into the pattern?",
+      picks: [
+        { say: "No, be level first", how: "best", cash: 120, then: "Descending in, you can land on top of someone." },
+        { say: "Yes, it saves time", how: "bad", cash: -100, then: "You can't see who's below you." } ] },
+    { id: "ap-patleft1", fact: "patleft", src: "AIM 4-3-3; 14 CFR 91.126(b)(1)", quiz: true,
+      q: "The chart shows RP 18. You're landing on runway 18. Which way?",
+      picks: [
+        { say: "Right turns", how: "best", cash: 120, then: "RP means right pattern for that runway." },
+        { say: "Left turns, always", how: "bad", cash: -100, then: "Left is standard, but RP 18 changes it." } ] },
+    { id: "ap-patleft2", fact: "patleft", src: "AIM 4-3-3; 14 CFR 91.126(b)(1)", quiz: true,
+      q: "Same airport, RP 18, but you're landing on runway 36. Which way?",
+      picks: [
+        { say: "Left turns", how: "best", cash: 120, then: "Only runway 18 is listed as right." },
+        { say: "Right turns", how: "bad", cash: -100, then: "RP 18 only covers runway 18." } ] },
+    { id: "ap-patentry1", fact: "patentry", src: "AFH Ch. 8; AIM 4-3-3", quiz: true,
+      q: "No-tower airport. What's the preferred way to join?",
+      picks: [
+        { say: "45 degrees to downwind, at midfield", how: "best", cash: 120, then: "You can see everyone, and turn away if needed." },
+        { say: "Dive onto base", how: "bad", cash: -100, then: "Descending into the pattern is how midairs happen." } ] },
+    { id: "ap-patentry2", fact: "patentry", src: "AFH Ch. 8; AIM 4-3-3", quiz: true,
+      q: "You arrive from the wrong side. How high do you cross over?",
+      picks: [
+        { say: "At least 500 feet above the pattern", how: "best", cash: 120, then: "Then go out and come back to the 45." },
+        { say: "At pattern altitude, always", how: "bad", cash: -100, then: "The safer way is above it, clear of traffic." } ] },
+    { id: "ap-windsock1", fact: "windsock", src: "AIM 4-3-4", quiz: true,
+      q: "The windsock's big end faces north. Which way do you land?",
+      picks: [
+        { say: "Toward the north", how: "best", cash: 120, then: "That's into the wind." },
+        { say: "Toward the south", how: "bad", cash: -100, then: "You'd have the wind behind you." } ] },
+    { id: "ap-windsock2", fact: "windsock", src: "AIM 4-3-4", quiz: true,
+      q: "What does the small end of a tetrahedron show?",
+      picks: [
+        { say: "The direction to land", how: "best", cash: 120, then: "Only use it for landing direction, not wind." },
+        { say: "Where the wind goes", how: "bad", cash: -100, then: "The FAA says not to use it for wind." } ] },
+    { id: "ap-straightin1", fact: "straightin", src: "AIM 4-1-9", quiz: true,
+      q: "You're flying straight in. Someone is on downwind. Do you have priority?",
+      picks: [
+        { say: "No", how: "best", cash: 120, then: "Announce early and fit in." },
+        { say: "Yes, you're on final", how: "bad", cash: -100, then: "A long straight-in doesn't put you ahead of the pattern." } ] },
+    { id: "ap-rowconv1", fact: "rowconv", src: "14 CFR 91.113(d)", quiz: true,
+      q: "An airplane is crossing from your right, same altitude. Who gives way?",
+      picks: [
+        { say: "You do", how: "best", cash: 120, then: "The one on the right goes first." },
+        { say: "They do", how: "bad", cash: -100, then: "You're on their left, so you yield." } ] },
+    { id: "ap-rowconv2", fact: "rowconv", src: "14 CFR 91.113(d)", quiz: true,
+      q: "An airplane is crossing from your left. Who has the right of way?",
+      picks: [
+        { say: "You do", how: "best", cash: 120, then: "You're on their right. Keep watching them anyway." },
+        { say: "They do", how: "bad", cash: -100, then: "The one on the right goes first, and that's you." } ] },
+    { id: "ap-rowhead1", fact: "rowhead", src: "14 CFR 91.113(e), (f)", quiz: true,
+      q: "An airplane is coming straight at you. What do you do?",
+      picks: [
+        { say: "Turn right", how: "best", cash: 120, then: "So do they. You pass left to left." },
+        { say: "Turn left", how: "bad", cash: -100, then: "If they turn right and you turn left, you still meet." } ] },
+    { id: "ap-rowhead2", fact: "rowhead", src: "14 CFR 91.113(e), (f)", quiz: true,
+      q: "You're catching a slower airplane. How do you pass?",
+      picks: [
+        { say: "On the right, well clear", how: "best", cash: 120, then: "The one being passed has the right of way." },
+        { say: "Over the top, close", how: "bad", cash: -100, then: "You must turn right and stay well clear." } ] },
+    { id: "ap-rowcat1", fact: "rowcat", src: "14 CFR 91.113(c), (d)", quiz: true,
+      q: "A glider is crossing from your left. Who gives way?",
+      picks: [
+        { say: "You do", how: "best", cash: 120, then: "Gliders go before powered airplanes, from any side." },
+        { say: "The glider", how: "bad", cash: -100, then: "It has no engine. You move." } ] },
+    { id: "ap-rowcat2", fact: "rowcat", src: "14 CFR 91.113(c), (d)", quiz: true,
+      q: "Who has the right of way over everyone?",
+      picks: [
+        { say: "An aircraft in distress", how: "best", cash: 120, then: "Ahead of balloons, gliders, all of them." },
+        { say: "An airliner", how: "bad", cash: -100, then: "Size doesn't matter. Trouble does." } ] },
+    { id: "ap-rowland1", fact: "rowland", src: "14 CFR 91.113(g)", quiz: true,
+      q: "You're ready for takeoff. Someone is on final. Who goes first?",
+      picks: [
+        { say: "The one landing", how: "best", cash: 120, then: "Hold short until they're down and clear." },
+        { say: "You, you're ready", how: "bad", cash: -100, then: "Landing airplanes have the right of way." } ] },
+    { id: "ap-rowland2", fact: "rowland", src: "14 CFR 91.113(g)", quiz: true,
+      q: "You're lower, on base. Someone is on final. Can you cut in front?",
+      picks: [
+        { say: "No", how: "best", cash: 120, then: "Lower goes first, but not by cutting in." },
+        { say: "Yes, you're lower", how: "bad", cash: -100, then: "The rule says you can't use it to cut in." } ] },
+    { id: "ap-wakewhat1", fact: "wakewhat", src: "AIM 7-4-3; AIM 7-4-4", quiz: true,
+      q: "When does a big airplane leave the strongest wake?",
+      picks: [
+        { say: "Heavy, clean and slow", how: "best", cash: 120, then: "Clean means flaps and wheels up." },
+        { say: "Light, flaps down, and fast", how: "bad", cash: -100, then: "It's the opposite." } ] },
+    { id: "ap-wakewhat2", fact: "wakewhat", src: "AIM 7-4-3; AIM 7-4-4", quiz: true,
+      q: "Where does wake turbulence go?",
+      picks: [
+        { say: "Down and behind", how: "best", cash: 120, then: "So stay above the big airplane's path." },
+        { say: "Straight up", how: "bad", cash: -100, then: "It sinks a few hundred feet a minute." } ] },
+    { id: "ap-wakeland1", fact: "wakeland", src: "AIM 7-4-6", quiz: true,
+      q: "A jet just landed ahead of you. Where do you touch down?",
+      picks: [
+        { say: "Past where it touched down", how: "best", cash: 120, then: "Its wake stops when it lands. Stay above it." },
+        { say: "Before where it touched down", how: "bad", cash: -100, then: "That's right in its wake." } ] },
+    { id: "ap-wakeland2", fact: "wakeland", src: "AIM 7-4-6", quiz: true,
+      q: "A jet just took off from your runway. Where do you touch down?",
+      picks: [
+        { say: "Well before it lifted off", how: "best", cash: 120, then: "Its wake starts at liftoff." },
+        { say: "Past where it lifted off", how: "bad", cash: -100, then: "That's where the wake begins." } ] },
+    { id: "ap-waketake1", fact: "waketake", src: "AIM 7-4-6", quiz: true,
+      q: "You're taking off right after a jet. Where should you lift off?",
+      picks: [
+        { say: "Before its liftoff point", how: "best", cash: 120, then: "Then stay above its path and turn away." },
+        { say: "After its liftoff point", how: "bad", cash: -100, then: "You'd fly right into its wake." } ] },
+    { id: "ap-waketake2", fact: "waketake", src: "AIM 7-4-6", quiz: true,
+      q: "The tower clears you right after a big jet's touch-and-go. What's smart?",
+      picks: [
+        { say: "Wait at least 2 minutes", how: "best", cash: 120, then: "Ask the tower. They'll understand." },
+        { say: "Go, you're cleared", how: "bad", cash: -100, then: "Avoiding the wake is your job." } ] },
+    { id: "ap-ntsbacc1", fact: "ntsbacc", src: "49 CFR 830.2", quiz: true,
+      q: "Hard landing. Nobody's hurt, but the landing gear is bent. An accident?",
+      picks: [
+        { say: "No, not by the rule", how: "best", cash: 120, then: "Landing gear damage isn't “substantial damage.”" },
+        { say: "Yes, something broke", how: "bad", cash: -100, then: "The rule leaves out landing gear, tires, wingtips and more." } ] },
+    { id: "ap-ntsbcall1", fact: "ntsbcall", src: "49 CFR 830.5(a), (b)", quiz: true,
+      q: "A small fire in flight. You land safely. Call the NTSB?",
+      picks: [
+        { say: "Yes, right away", how: "best", cash: 120, then: "A fire in flight is on the list." },
+        { say: "No, nobody was hurt", how: "bad", cash: -100, then: "Fire in flight must be reported at once." } ] },
+    { id: "ap-ntsbcall2", fact: "ntsbcall", src: "49 CFR 830.5(a), (b)", quiz: true,
+      q: "The elevator jammed in flight, but you landed fine. Call the NTSB?",
+      picks: [
+        { say: "Yes, right away", how: "best", cash: 120, then: "A flight control failure is on the list." },
+        { say: "Only if there's damage", how: "bad", cash: -100, then: "The failure itself has to be reported." } ] },
+    { id: "ap-ntsbten1", fact: "ntsbten", src: "49 CFR 830.15(a)", quiz: true,
+      q: "You had an accident and called it in. When is the written report due?",
+      picks: [
+        { say: "Within 10 days", how: "best", cash: 120, then: "Call first. Write later." },
+        { say: "Within 48 hours", how: "bad", cash: -100, then: "That's a different rule. This one is 10 days." } ] }
   ],
 
   /* ============================================================
@@ -3317,7 +4171,12 @@ window.CONTENT = {
     { id: "h-beer", fact: "bottle", label: "Pilot's last drink", src: "14 CFR 91.17(a)", bad: ["6 hours ago", "7 hours ago, feels fine"], good: ["3 days ago", "Doesn't drink"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight", "ifr"], why: "It must be at least 8 hours since any alcohol.", oops: "The FAA heard about it", fix: { say: "Send another pilot", cost: 40 }, hum: true },
     { id: "h-pill", fact: "otc", label: "Pilot's medicine today", src: "PHAK Ch. 17; 14 CFR 91.17(a)(3)", bad: ["Benadryl this morning"], good: ["None"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight", "ifr"], why: "Benadryl makes you drowsy for a long time.", oops: "The pilot nodded off", fix: { say: "Send another pilot", cost: 40 }, hum: true },
     { id: "h-nap", fact: "tired", label: "Pilot's sleep last night", src: "PHAK Ch. 17", bad: ["3 hours"], good: ["8 hours", "A full night"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight", "ifr"], why: "Too tired to fly. Only rest fixes that.", oops: "The pilot forgot the flaps", fix: { say: "Send another pilot", cost: 40 }, hum: true },
-    { id: "h-dive", fact: "scuba", label: "Last scuba dive (no stops)", src: "AIM 8-1-2", bad: ["6 hours ago"], trap: [["14 hours ago, flying at 3,000 feet", "Twelve hours is enough at 8,000 feet or below."]], good: ["Last week", "Never dives"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight", "ifr"], why: "Wait at least 12 hours after diving.", oops: "Joint pain in the air", fix: { say: "Send another pilot", cost: 40 }, hum: true }
+    { id: "h-dive", fact: "scuba", label: "Last scuba dive (no stops)", src: "AIM 8-1-2", bad: ["6 hours ago"], trap: [["14 hours ago, flying at 3,000 feet", "Twelve hours is enough at 8,000 feet or below."]], good: ["Last week", "Never dives"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight", "ifr"], why: "Wait at least 12 hours after diving.", oops: "Joint pain in the air", fix: { say: "Send another pilot", cost: 40 }, hum: true },
+    { id: "q-ctaf", fact: "ctaf", label: "Radio plan, no-tower airport", src: "AIM 4-1-9", bad: ["Call ground to taxi", "Wait for landing clearance"], good: ["Announce on the CTAF", "CTAF from 10 miles out"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight"], why: "No tower means nobody clears you. Announce on the CTAF.", oops: "Waited for a call that never came", fix: { say: "Look up the CTAF", cost: 25 }, apt: true, hide: ["ifr"] },
+    { id: "q-patt", fact: "patleft", label: "Pattern (chart: RP 18)", src: "AIM 4-3-3; 14 CFR 91.126(b)(1)", bad: ["Left turns, runway 18"], good: ["Right turns, runway 18"], trap: [["Left turns, runway 36", "RP 18 is only for runway 18. Runway 36 is still left."]], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight"], why: "RP 18 means right turns for runway 18.", oops: "Turned into other traffic", fix: { say: "Plan right turns", cost: 25 }, apt: true, hide: ["ifr"] },
+    { id: "q-code", fact: "squawk", label: "Transponder code, VFR", src: "AIM 4-1-20; AIM 6-3-4; AIM 6-4-2; AIM 6-3-1", bad: ["7600", "7700"], good: ["1200"], on: ["day", "lesson", "rday", "rpax", "night", "rnsolo", "rnight"], why: "VFR is 1200. That code sets off an alarm.", oops: "Set off an alarm at approach", fix: { say: "Set 1200", cost: 20 }, apt: true, hide: ["ifr"] },
+    { id: "q-lts", fact: "pcl", label: "Runway lights, no tower", src: "AIM 2-1-8", bad: ["Plan: hope they're on"], good: ["Plan: click the mic 7 times"], on: ["night", "rnsolo", "rnight"], needs: "night", why: "You may have to turn them on. Click the mic 7 times.", oops: "Arrived to a dark runway", fix: { say: "Look up the frequency", cost: 25 }, apt: true, hide: ["day", "lesson", "rday", "rpax", "ifr"] },
+    { id: "q-lahso", fact: "lahso", label: "Student's landing plan", src: "AIM 4-3-11", bad: ["Will land and hold short"], good: ["Full length only"], on: ["lesson"], needs: "lesson", why: "Student pilots shouldn't accept land and hold short.", oops: "Couldn't stop in time", fix: { say: "Ask for the full runway", cost: 25 }, apt: true, hide: ["day", "rday", "rpax", "night", "rnsolo", "rnight", "ifr"] }
   ],
 
   /* ============================================================

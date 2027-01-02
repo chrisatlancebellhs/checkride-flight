@@ -10,7 +10,23 @@
   // points on a dial, in degrees clockwise from the top
   const at = (r, d) => `${(100 + r * Math.sin(d * Math.PI / 180)).toFixed(1)} ${(85 - r * Math.cos(d * Math.PI / 180)).toFixed(1)}`;
   const arc = (r, a, b) => `M${at(r, a)}A${r} ${r} 0 ${b - a > 180 ? 1 : 0} 1 ${at(r, b)}`, ray = (a, b, d) => `M${at(a, d)}L${at(b, d)}`;
+  // airport signs, markings and lights, drawn from the figures in AIM 2-1 and 2-3
+  const sign = (bg, fg, t, edge) => box(200, 110, `<path d="M28 20H172V80H28Z" fill="${bg}" stroke="#0B1520" stroke-width="3"/>${edge ? `<path d="M35 27H165V73H35Z" fill="none" stroke="${fg}" stroke-width="3"/>` : ""}<path d="M55 80V100M145 80V100" stroke="#59636E" stroke-width="6"/><text x="100" y="66" fill="${fg}" font-family="Arial,sans-serif" font-weight="700" font-size="44" text-anchor="middle">${t}</text>`);
+  const plane = (x, y) => `<g transform="translate(${x} ${y})" fill="#fff"><path d="M-3 -15Q0 -20 3 -15V14H-3Z"/><path d="M-24 -6H24V1H-24ZM-9 9H9V14H-9Z"/></g>`;
+  const lamp = (c, x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c === "R" ? "#E02020" : "#fff"}"/><text x="${x}" y="${y + 5}" fill="${c === "R" ? "#fff" : "#0B1520"}" font-family="Arial,sans-serif" font-weight="700" font-size="14" text-anchor="middle">${c}</text>`;
+  const night = x => box(200, 110, `<path d="M0 0H200V110H0Z" fill="#14202B"/>${x}`);
+  const papi = s => night(`<path d="M128 110L146 8H166L190 110Z" fill="#3A434C"/>${[...s].map((c, i) => lamp(c, 20 + i * 29, 58, 12)).join("")}`);
+  const vasi = (far, near) => night(`<path d="M116 110L138 8H160L188 110Z" fill="#3A434C"/>${lamp(far, 48, 36, 12) + lamp(far, 80, 36, 12) + lamp(near, 34, 80, 12) + lamp(near, 66, 80, 12)}`);
+  const gun = (c, t, f) => night(`<circle cx="100" cy="42" r="26" fill="${c}"/>${f ? `<g stroke="${c}" stroke-width="5"><path d="M60 42H46M140 42H154M72 14L62 5M128 14L138 5M72 70L62 79M128 70L138 79"/></g>` : ""}<text x="100" y="100" fill="#fff" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle">${t}</text>`);
   window.PICS = {
+    "sg-hold": sign("#C8102E", "#fff", "15-33"), "sg-loc": sign("#0B1520", "#FFCB05", "A", 1), "sg-dir": sign("#FFCB05", "#0B1520", "B \u2192"), "sg-dist": sign("#0B1520", "#fff", "3"),
+    "mk-hold": box(200, 110, `<path d="M0 0H200V110H0Z" fill="#6B7480"/><path d="M0 0H200V16H0Z" fill="#2B333B"/><text x="100" y="13" fill="#fff" font-family="Arial,sans-serif" font-weight="700" font-size="12" text-anchor="middle">RUNWAY</text><g stroke="#FFD400" stroke-width="5"><path d="M0 28H200M0 38H200" stroke-dasharray="16 11"/><path d="M0 48H200M0 58H200M100 62V76"/></g>${plane(100, 92)}`),
+    "mk-move": box(200, 110, `<path d="M0 0H200V110H0Z" fill="#6B7480"/><g stroke="#FFD400" stroke-width="5"><path d="M0 36H200" stroke-dasharray="16 11"/><path d="M0 48H200"/></g>${plane(100, 84)}<text x="100" y="22" fill="#fff" font-family="Arial,sans-serif" font-weight="700" font-size="14" text-anchor="middle">TAXIWAY</text>`),
+    "mk-disp": box(200, 110, `<path d="M0 12H200V98H0Z" fill="#3A434C"/><g stroke="#fff" stroke-width="5" fill="none"><path d="M12 55H50M38 45L50 55L38 65M66 55H104M92 45L104 55L92 65"/></g><path d="M124 12H133V98H124Z" fill="#fff"/><g fill="#fff"><path d="M140 20H160V27H140ZM140 33H160V40H140ZM140 70H160V77H140ZM140 83H160V90H140Z"/></g><text x="180" y="55" fill="#fff" font-family="Arial,sans-serif" font-weight="700" font-size="24" text-anchor="middle" transform="rotate(90 180 55)" dy="8">17</text>`),
+    "mk-x": box(200, 110, `<path d="M0 0H200V110H0Z" fill="#8FA383"/><path d="M62 110L86 0H114L138 110Z" fill="#3A434C"/><path d="M76 42L124 92M124 42L76 92" stroke="#FFD400" stroke-width="11"/>`),
+    "papi-4r": papi("RRRR"), "papi-2": papi("WWRR"), "papi-3w": papi("WWWR"), "vasi-on": vasi("R", "W"), "vasi-low": vasi("R", "R"),
+    "lg-g": gun("#00A651", "STEADY GREEN"), "lg-gf": gun("#00A651", "FLASHING GREEN", 1), "lg-r": gun("#E02020", "STEADY RED"), "lg-rf": gun("#E02020", "FLASHING RED", 1), "lg-w": gun("#fff", "FLASHING WHITE", 1),
+    "lg-rg": box(200, 110, `<path d="M0 0H200V110H0Z" fill="#14202B"/><circle cx="66" cy="42" r="26" fill="#E02020"/><circle cx="134" cy="42" r="26" fill="#00A651"/><text x="100" y="98" fill="#fff" font-family="Arial,sans-serif" font-weight="700" font-size="17" text-anchor="middle">RED, THEN GREEN</text>`),
     b: ring(B), c: ring(M), d: ring(B, 1), e: ring(M, 1),
     veil: box(200, 110, `<path d="M10 100 A110 110 0 0 1 190 100" fill="none" stroke="${M}" stroke-width="3"/><text x="100" y="92" fill="${M}" font-family="Arial,sans-serif" font-weight="700" font-size="22" text-anchor="middle">30 NM</text>`),
     m7: band(M, "gm"), b12: band(B, "gb"), balt: frac(B, "90", "20"), calt: frac(M, "70", "15"),

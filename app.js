@@ -149,7 +149,7 @@ function sky(p, trip, clean) {
   const B = S.biz; p.wx = {};
   if (!B.sky || B.wn && Math.random() < (B.route ? .1 : .25)) return;
   B.wn = (B.wn || 0) + 1;
-  if (B.wn % 2 === 0 && Object.values(S.facts).filter(r => r.back).length <= 3) { const q = (B.route ? C.route.filter(q => (!q.air || B.air) && (!q.perf || B.perf) && (!q.sys || B.sys) && (!q.hum || B.hum)).concat(C.weather) : C.weather).find(q => !B.wkinds.includes(q.id) && has(q.needs)); if (q) { B.wkinds.push(q.id); B.wfresh = q.id; } }
+  if (B.wn % 2 === 0 && Object.values(S.facts).filter(r => r.back).length <= 3) { const q = (B.route ? C.route.filter(q => (!q.air || B.air) && (!q.perf || B.perf) && (!q.sys || B.sys) && (!q.hum || B.hum) && (!q.apt || B.apt)).concat(C.weather) : C.weather).find(q => !B.wkinds.includes(q.id) && has(q.needs)); if (q) { B.wkinds.push(q.id); B.wfresh = q.id; } }
   const some = B.wkinds.map(k => PAPER[k]).filter(q => q && has(q.needs) && !(q.hide || []).includes(trip) && (!q.cold || [11, 0, 1].includes(((B.month % 12) + 12) % 12)));
   // the plan and the sky take turns
   const plan = some.filter(q => q.route), can = plan.length && Math.random() < .6 ? plan : some;
@@ -251,10 +251,10 @@ function nextTurn() {
     const q = C.papers.find(q => !B.kinds.includes(q.id) && has(q.needs)); if (q) B.kinds.push(q.id);
   }
   if (B.n - B.talk >= 6) { const o = examiner(); if (o) { B.talk = B.n; return turn({ type: "oral", id: o.id, shown: false }); } }
-  const sweep = B.hum && C.groups.some(g => !standing(g.name).n);      // the first look around goes quicker
+  const sweep = B.apt && C.groups.some(g => !standing(g.name).n);      // the first look around goes quicker
   if (B.n - B.ev >= (sweep ? 1 : 2) && Math.random() < (sweep ? .7 : B.n > 25 ? .8 : .62)) {
     const e = nextEvent(C.events.filter(e => (S.used[e.id] === undefined || B.n - S.used[e.id] > 10 || S.used[e.id] > B.n)
-      && (B.sky || !isSky(e.fact)) && (B.route || !isRoute(e.fact)) && (B.air || !isAir(e.fact)) && (B.perf || !isPerf(e.fact)) && (B.sys || !isSys(e.fact)) && (B.hum || !isHum(e.fact)) && (e.fact !== "hundred" || has("lesson")) && (e.fact !== "flaps" || has("night"))));
+      && (B.sky || !isSky(e.fact)) && (B.route || !isRoute(e.fact)) && (B.air || !isAir(e.fact)) && (B.perf || !isPerf(e.fact)) && (B.sys || !isSys(e.fact)) && (B.hum || !isHum(e.fact)) && (B.apt || !isApt(e.fact)) && (e.fact !== "hundred" || has("lesson")) && (e.fact !== "flaps" || has("night"))));
     if (e) { B.ev = B.n; (B.catAt = B.catAt || {})[GROUP[e.fact].name] = B.n; S.used[e.id] = B.n; return turn({ type: "event", id: e.id, order: shuffle(e.picks.map((_, i) => i)) }); }
   }
   if (B.n >= 9 && B.met && !B.sky) { B.sky = true; B.wn = 0; B.wkinds = ["w-ceil", "w-vis"]; return turn({ type: "meet", sky: true }); }
@@ -262,7 +262,8 @@ function nextTurn() {
   if (B.route && !B.air && B.n >= Math.max(34, (B.routeAt || 0) + 8)) { B.air = true; B.airAt = B.n; B.wkinds.push("a-b"); B.wfresh = "a-b"; return turn({ type: "meet", air: true }); }
   if (B.air && !B.perf && B.n >= Math.max(42, (B.airAt || 0) + 8)) { B.perf = true; B.perfAt = B.n; B.wkinds.push("f-wt"); B.wfresh = "f-wt"; return turn({ type: "meet", perf: true }); }
   if (B.perf && !B.sys && B.n >= Math.max(50, (B.perfAt || 0) + 8)) { B.sys = true; B.sysAt = B.n; B.wkinds.push("s-fuel"); B.wfresh = "s-fuel"; return turn({ type: "meet", sys: true }); }
-  if (B.sys && !B.hum && B.n >= Math.max(58, (B.sysAt || 0) + 8)) { B.hum = true; B.wkinds.push("h-nap"); B.wfresh = "h-nap"; return turn({ type: "meet", hum: true }); }
+  if (B.sys && !B.hum && B.n >= Math.max(58, (B.sysAt || 0) + 8)) { B.hum = true; B.humAt = B.n; B.wkinds.push("h-nap"); B.wfresh = "h-nap"; return turn({ type: "meet", hum: true }); }
+  if (B.hum && !B.apt && B.n >= Math.max(66, (B.humAt || 0) + 8)) { B.apt = true; B.wkinds.push("q-ctaf"); B.wfresh = "q-ctaf"; return turn({ type: "meet", apt: true }); }
   // renters start walking in once the airplane side makes sense
   if (B.n >= 5) {
     if (!B.met) { B.met = true; B.rn = 0; B.rkinds = ["p-review", "p-med40", "p-land"]; return turn({ type: "meet" }); }
@@ -532,7 +533,7 @@ function wireFlag(id, info) {
   };
 }
 /* the shared result screen */
-const isSky = fact => FACTS[fact].acs.startsWith("PA.I.C"), isRoute = fact => FACTS[fact].acs.startsWith("PA.I.D"), isAir = fact => FACTS[fact].acs.startsWith("PA.I.E"), isPerf = fact => FACTS[fact].acs.startsWith("PA.I.F"), isSys = fact => FACTS[fact].acs.startsWith("PA.I.G"), isHum = fact => FACTS[fact].acs.startsWith("PA.I.H");
+const isSky = fact => FACTS[fact].acs.startsWith("PA.I.C"), isRoute = fact => FACTS[fact].acs.startsWith("PA.I.D"), isAir = fact => FACTS[fact].acs.startsWith("PA.I.E"), isPerf = fact => FACTS[fact].acs.startsWith("PA.I.F"), isSys = fact => FACTS[fact].acs.startsWith("PA.I.G"), isHum = fact => FACTS[fact].acs.startsWith("PA.I.H"), isApt = fact => /^PA\.III?\./.test(FACTS[fact].acs);
 const oops = q => q.oops || (q.id === "w-frost" ? "Barely got off the ground" : "Turned back by weather");
 const isRenter = fact => FACTS[fact].acs.startsWith("PA.I.A");
 function outcome(o) {
@@ -569,6 +570,10 @@ const SCREEN = {
   },
 
   meet(t) {
+    if (t.apt) {
+      app.innerHTML = `<div class="mid left"><p class="tag">NEW</p><h1 class="q">Now getting around the airport.</h1><p class="lead">Signs, lights, radio calls, and who goes first. One wrong turn can put you on a runway.</p></div><button class="big" id="next">HEAD OUT TO THE RAMP</button>`;
+      return tapOn(nextTurn);
+    }
     if (t.hum) {
       app.innerHTML = `<div class="mid left"><p class="tag">NEW</p><h1 class="q">Now check the pilot.</h1><p class="lead">Tired, sick, hungover or in a hurry? The airplane can be perfect and the pilot can still be the problem.</p></div><button class="big" id="next">CHECK THE PILOT</button>`;
       return tapOn(nextTurn);
@@ -627,7 +632,7 @@ const SCREEN = {
         flag: { id: e.id, info: { q: e.q, a: good.say + ". " + good.then, src: e.src, fact: e.fact } } });
     }
     const top = e.picks.find(x => x.how === "best");
-    app.innerHTML = `<div class="mid left">${standing(GROUP[e.fact].name).is === "weak" && !isRenter(e.fact) ? `<p class="tag">EXTRA PRACTICE: ${esc(GROUP[e.fact].name.toUpperCase())}</p>` : isRenter(e.fact) ? `<p class="tag">A RENTER IS AT THE COUNTER</p>` : isSky(e.fact) ? `<p class="tag">WEATHER DESK</p>` : isRoute(e.fact) ? `<p class="tag">PLANNING TABLE</p>` : isAir(e.fact) ? `<p class="tag">CHART TABLE</p>` : isPerf(e.fact) ? `<p class="tag">LOADING THE AIRPLANE</p>` : isSys(e.fact) ? `<p class="tag">IN THE HANGAR</p>` : isHum(e.fact) ? `<p class="tag">CHECK THE PILOT</p>` : ""}<h1 class="q">${esc(e.q)}</h1>${PICS[e.pic] ? `<div class="pic">${PICS[e.pic]}</div>` : ""}${t.asked ? told([top.then, FACTS[e.fact].learn].filter((x, i, a) => a.indexOf(x) === i).join(" ")) : ""}</div><div class="picks">${t.asked ? "" : askButton(e.fact)}${t.order.map(i => `<button class="big pick" data-k="${i}">${esc(e.picks[i].say)}</button>`).join("")}</div>`;
+    app.innerHTML = `<div class="mid left">${standing(GROUP[e.fact].name).is === "weak" && !isRenter(e.fact) ? `<p class="tag">EXTRA PRACTICE: ${esc(GROUP[e.fact].name.toUpperCase())}</p>` : isRenter(e.fact) ? `<p class="tag">A RENTER IS AT THE COUNTER</p>` : isSky(e.fact) ? `<p class="tag">WEATHER DESK</p>` : isRoute(e.fact) ? `<p class="tag">PLANNING TABLE</p>` : isAir(e.fact) ? `<p class="tag">CHART TABLE</p>` : isPerf(e.fact) ? `<p class="tag">LOADING THE AIRPLANE</p>` : isSys(e.fact) ? `<p class="tag">IN THE HANGAR</p>` : isHum(e.fact) ? `<p class="tag">CHECK THE PILOT</p>` : isApt(e.fact) ? `<p class="tag">AT THE AIRPORT</p>` : ""}<h1 class="q">${esc(e.q)}</h1>${PICS[e.pic] ? `<div class="pic">${PICS[e.pic]}</div>` : ""}${t.asked ? told([top.then, FACTS[e.fact].learn].filter((x, i, a) => a.indexOf(x) === i).join(" ")) : ""}</div><div class="picks">${t.asked ? "" : askButton(e.fact)}${t.order.map(i => `<button class="big pick" data-k="${i}">${esc(e.picks[i].say)}</button>`).join("")}</div>`;
     if ($("#ask")) $("#ask").onclick = () => ask(e.fact, e.id);
     $$(".pick").forEach(b => b.onclick = () => {
       mark(); t.k = +b.dataset.k; const k = e.picks[t.k];
@@ -716,7 +721,7 @@ function jobResult(t) {
   outcome(q ? { tone: "meh", icon: WARN, head: q.wx ? "It was fine to go" : "It was legal", row, why: legalWhy(q, r.show), note: "Someone else took the " + $$$(t.pay) + ".", src: q.src, flag }
     : { tone: "meh", icon: WARN, head: "It was good to go", why: "Everything on the clipboard was legal.", note: "Someone else took the " + $$$(t.pay) + "." });
 }
-const AREAS = [["PA.I.A", "Pilot qualifications"], ["PA.I.B", "Airworthiness"], ["PA.I.C", "Weather"], ["PA.I.D", "Cross-country planning"], ["PA.I.E", "Airspace"], ["PA.I.F", "Performance and limits"], ["PA.I.G", "How the airplane works"], ["PA.I.H", "Your body and mind"]];
+const AREAS = [["PA.I.A", "Pilot qualifications"], ["PA.I.B", "Airworthiness"], ["PA.I.C", "Weather"], ["PA.I.D", "Cross-country planning"], ["PA.I.E", "Airspace"], ["PA.I.F", "Performance and limits"], ["PA.I.G", "How the airplane works"], ["PA.I.H", "Your body and mind"], ["PA.II.D", "Signs, markings and lights"], ["PA.III.A", "Radio and who to call"], ["PA.III.B", "Pattern and right of way"]];
 const STAND = { weak: "Needs work", mid: "Getting there", strong: "Strong", new: "Still checking" };
 const weakest = () => C.groups.filter(g => ["weak", "mid"].includes(standing(g.name).is) && standing(g.name).miss).sort((a, b) => standing(b.name).miss - standing(a.name).miss).slice(0, 5);
 const catBoards = area => C.groups.filter(g => FACTS[g.facts[0]].acs.startsWith(area)).map(g => { const k = standing(g.name).is; return `<h3 class="cat">${esc(g.name)} <em class="${k}">${STAND[k]}</em></h3>${board(g.facts)}`; }).join("");
